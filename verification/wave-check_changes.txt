@@ -1,0 +1,10 @@
+SymPy 1.14.0
+Annulus: squared excess h*(4*t^2/(1+t^2)-h), t=tan(alpha/2)
+Distance slope at 0+ = t/sqrt(t**2 + 1) > 0. II(tangent,tangent)=-1.
+t = 1/10 h = 1/1000 squared excess = 3899/101000000
+t = 1/50 h = 1/125000 squared excess = 497499/39078125000000
+Normal conjugation and reversed reflected transport derivative OK
+Annulus: full polar product rule OK. Coefficient slope = k/r**2 + 2*m**2/r**3 > 0.
+Plateau control at r=1, k=3, m=2, tau=1, V=2, phase=0: exp(-3)
+Derivative-only expression at that point: 0
+Local identities and sign controls only. See the manuscript for the estimates.

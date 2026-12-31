@@ -1,0 +1,7 @@
+Exact dual derivatives and exact leading curvature cancellation OK
+Exact speed choice, longitudinal perturbation signs OK
+Exact envelope Hessian against arbitrary trial parameter speed OK
+Exact normal first-derivative conjugation OK
+Near-time local sample diagnostics, including both tips: 256 min normalized gap 0.944676697592
+Exact unequal-axis derivatives, angular loss and cancellation identities OK
+Increasing comparison base samples, min normalized gap, max |speed|, max cancellation remainder 448 0.99171875 1.0 1.0

@@ -1,0 +1,265 @@
+\section{Exact transfer between real oscillatory modes}\label{app:layer}
+This appendix proves \lem{lem:layer}. A radial cutoff of the two
+oscillations leaves a component of the error in each of the two
+modes. We choose the potential to remove the resonant components,
+solve for all remaining frequencies to a high fixed order, and then
+correct along short integral curves. The last step avoids division
+by the real field at its zeros.
+
+\subsection{Removal of resonant modes}
+Keep the notation of \eqref{eq:angular}--\eqref{eq:radial}.
+We use trigonometric polynomials invariant under
+$y\mapsto-y$. The wave is odd under translation by $(\pi,\pi)$
+and the potential is even under that translation. Let
+\[
+ (V_0,\mathcal L)=
+ \begin{cases}
+ (b^2-\mu,\ \mu(1+\partial_\alpha^2+\partial_\beta^2+
+                                    2c\partial_{\alpha\beta}))&\text{in (1)},\\
+ (1,\ 2c_*\partial_{\alpha\beta})&\text{in (2)} .
+ \end{cases}
+\]
+Then $\mathcal P-V_0=\mathcal L+\eps\mathcal B$ exactly, with
+$\mathcal B$ a differential operator with uniformly bounded coefficients
+and fixed-order derivatives. These may depend on $\eps$.
+Take $m=80$ and seek
+\[
+ h=h_0+\sum_{j=1}^m\eps^j h_j,\qquad
+ v=V_0+\sum_{j=1}^m\eps^j v_j.
+\]
+The successive equations are
+\begin{equation}\label{eq:homological}
+ \mathcal L h_j+f_j-v_j h_0=0,\qquad
+ f_j=\mathcal B h_{j-1}-\sum_{i=1}^{j-1} v_i h_{j-i}.
+\end{equation}
+Let $\Pi$ be the orthogonal projection onto the kernel of
+$\mathcal L$ in the stated wave polynomials, with normalized torus
+measure. At each step we choose $v_j$ and $h_j$ so that
+\[
+                     \Pi(v_jh_0)=\Pi f_j,\qquad \Pi h_j=0 .
+\]
+The product $v_jh_0$ has the wave symmetry since $v_j$ is even
+and $h_0$ is odd under translation by $(\pi,\pi)$.
+In both cases first match the component along $h_0$ by a constant
+multiplier. The norm of $h_0$ is bounded below uniformly in $A$.
+
+\step{(1)}
+Irrationality of $c$ implies that the kernel is spanned by
+$\cos\alpha,\cos\beta$, since the eigenvalue on frequency $(p,q)$
+is $\mu(1-p^2-q^2-2cpq)$. For the remaining kernel projection
+use a multiplier $h_0(d_1\cos\alpha+d_2\cos\beta)$. The matrix for
+the two pairings is the Gram matrix of $h_0\cos\alpha,h_0\cos\beta$.
+It is positive definite since $h_0$ is nonzero on an open set where
+the two cosines are independent, and uniformly so by compactness
+of $0\le A\le1$.
+
+\step{(2)}
+The kernel consists of all pure odd cosine harmonics. Write its
+remaining target as $f_\alpha(\alpha)+f_\beta(\beta)$. For $A>3/5$
+use $v_j$'s additional term $U(\alpha)+\cos\alpha\,Z(\beta)$, with
+$U$ an even-frequency cosine polynomial and $Z$ an odd-frequency
+one. Averaging over the other variable, denoted by angle brackets,
+gives the two equations
+\[
+ A U+B\langle Z\cos\beta\rangle=f_\alpha/\cos\alpha,\qquad
+ B\langle U\rangle\cos\beta+A Z/2=f_\beta .
+\]
+The quotient is a polynomial in $\cos\alpha$ since every odd
+Chebyshev polynomial is divisible by its argument. Substituting
+the second equation into the first and averaging gives coefficient
+$A-B^2/A$ for $\langle U\rangle$, bounded away from zero. This
+determines $U,Z$ with smooth bounded dependence on $A$. For $B>3/5$
+interchange the variables.
+
+
+When both $A,B>1/4$, to obtain $\cos(j\alpha)$, $j\ge3$ odd, use
+$(2/B)\cos(j\alpha)\cos\beta$ as multiplier. Its product with $h_0$
+has exactly the required pure projection. Use the symmetric rule for
+$\cos(j\beta)$. For the two fundamentals $\cos(2\alpha)$ and
+$\cos(2\beta)$ as multipliers give, respectively, $A/2$ and $B/2$
+times the sum of the corresponding first and third harmonics.
+Remove the third harmonic by the preceding rule. A smooth partition
+in $A$ combines these inverses on the three overlapping intervals.
+
+In each case invert $\mathcal L$ on the complementary frequencies.
+Only finitely many occur at each step and the number of steps is fixed.
+The divisors are thus bounded away from zero on the required finite
+list, uniformly in the allowed parameters. The symmetries are preserved
+and all fixed derivatives stay bounded by induction. On either pure
+end $f_1$ is a multiple of the single cosine, so the constant
+multiplier suffices, $h_j=0$ for $j\ge1$ and $v_j=0$ for $j\ge2$.
+Thus
+\begin{equation}\label{eq:tiny}
+   F=\mathcal P h-vh=O_{C^l}(\eps^{81})\quad\text{for each fixed }l,
+       \qquad F=0\ \text{near the ends}.
+\end{equation}
+Moreover $h-h_0=O_{C^l}(\eps)$, improving to $o(\eps)$ in each
+fixed derivative along sequences approaching a pure region,
+because the $h_j$ and their derivatives vanish there with uniformly
+bounded next derivatives.
+
+\subsection{A finite order bound along the gradient}
+We need to control how long the field can remain small on an integral
+curve. Put
+\begin{equation}\label{eq:flowdef}
+ D=(\eps\partial_s,\partial_\alpha,\partial_\beta),\quad
+ J=\operatorname{diag}(1,G),\quad w=Dh,\qquad
+ X=(Jw-bh e_0)\cdot D ,
+\end{equation}
+where $e_0$ is the radial coordinate vector. Thus the physical
+gradient product satisfies
+$G_{\rm phys}(d(ah),d\psi)=aK^2 X\psi$ after the phase substitution,
+with $G_{\rm phys}$ the spatial Euclidean product minus the temporal
+one.
+
+\begin{lemma}\label{lem:finiteorder}
+For both types of layers, with the profiles in \eqref{eq:tiny},
+there is a uniform $c_1>0$ such that
+\begin{equation}\label{eq:fotype}
+                     \max_{0\le j\le3}|X^j h|\ge c_1\eps^2 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Suppose that along a sequence $\eps\downarrow0$ all four quantities
+are $o(\eps^2)$. Pass to limits of the points, cutoffs and matrices.
+We give the derivative formulas needed at small gradients, then
+distinguish a regular limiting zero, a critical limiting zero, and the
+pure ends.
+
+\step{Step 1. The differentiated identities.}
+Let $H=D^2h$, $T_3=D^3 h$, $v=Jw$. At the sequence,
+\begin{equation}\label{eq:flowdiff}
+\begin{aligned}
+ Xh&=w^\top Jw-bh w_0,\\
+ X^2h&=2 H[v,v]+O(\eps^2 |w|^3)+o(\eps^2),\\
+ X^3h&=2 T_3[v,v,v]+4(Hv)^\top J(Hv)
+                        +O(\eps^2 |w|^3)+o(\eps^2).
+\end{aligned}
+\end{equation}
+Indeed $D J=O(\eps^2)$ and $D^2J=O(\eps^3)$ since the leading
+matrices are constant on a layer. In applying the product rule,
+terms containing $h,Xh,X^2h$ as factors are $o(\eps^2)$.
+The other terms involving derivatives of $J$ have at least three
+gradient factors, since $Xw=H(v-bh e_0)$ and
+$XJ=(v-bh e_0)\cdot DJ$. For example before any estimates,
+\[
+ X^2h=2 H[v-bh e_0,v]+w^\top(XJ)w-X(bh w_0).
+\]
+Differentiating this identity once gives \eqref{eq:flowdiff},
+using $Xv=(XJ)w+JXw$.
+
+\step{Step 2. Both modes present and nonzero angular gradient.}
+Use limiting values
+\[
+ C=A\cos\alpha,\quad D'=B\cos\beta,\quad
+ p=\partial_y h_0,\quad G_0=\lim G,\quad v'=G_0p .
+\]
+Suppose $0<A<1$ and $p\ne0$ in the limit.
+The equations give $C+D'=0$, $p^\top G_0p=0$ and
+$-C(v'_1)^2-D'(v'_2)^2=0$. For both possible $G_0$ no nonzero
+null vector of $G_0^{-1}$ has equal squared components, by
+substitution of $(1,\pm1)$. Thus $C=D'=0$.
+Now $p_1,p_2$ are nonzero, excluding case (2) since the limiting
+quadratic there is $2c_*p_1p_2$. In case (1) the limiting Hessian
+is zero, while the third iterate in \eqref{eq:flowdiff} is
+\[
+                   -2(p_1(v'_1)^3+p_2(v'_2)^3)\ne0
+\]
+since $p\cdot v'=0$, both components of $v'$ are nonzero and
+their squares differ. This is a contradiction.
+
+
+\step{Step 3. A critical limiting zero.}
+If $0<A<1$ and $p=0$ in the limit, the cosines are opposite signs,
+$A=B=1/2$ and $|C|=1/2$. The strict decrease of the cutoff gives
+$|h_s|\ge c>0$ nearby. Thus $w\to0$ but $|w|\ge c\eps$.
+Pass to a limit $w_*$ of $w/|w|$ and write
+$J_0=\operatorname{diag}(1,G_0)$,
+$H_0=\operatorname{diag}(0,-C,-D')$, $v_*=J_0 w_*$.
+Dividing \eqref{eq:flowdiff} by $|w|^2$ gives
+\[
+ w_*^\top J_0 w_*=0,\qquad H_0[v_*,v_*]=0,\qquad
+                    (H_0v_*)^\top J_0(H_0v_*)=0 .
+\]
+The middle identity implies that the two angular components of $v_*$
+have equal squares. Their signed multiples in $H_0v_*$ cannot be
+null for $G_0$ unless both vanish. The first identity then excludes
+a nonzero radial component, contradicting $|w_*|=1$.
+
+\step{Step 4. Pure ends.}
+In case (1) a zero of the surviving cosine has nonzero sine and
+non-null gradient, so $Xh$ cannot tend to zero.
+In case (2) suppose $A\to1$ and use the actual $p=\partial_y h$,
+$v'=Gp$ along the sequence. We have
+$|p_1|\to1$, $p_2\to0$, $\eps h_s=o(\eps)$, and $h-h_0=o(\eps)$
+with all needed derivatives. From $Xh=o(\eps^2)$ we obtain
+\[
+ p_2=\eps p_1/(2c_*)+o(\eps),\qquad
+             v'_1=O(\eps),\qquad v'_2=c_*p_1+o(1).
+\]
+Indeed the diagonal terms are $(-\eps+O(\eps^2))p_1^2$ and
+$(\eps+O(\eps^2))p_2^2$, and the off-diagonal term first gives
+$p_2=O(\eps)$ and then the formula. All scaled radial entries of
+$H$ are $o(\eps)$, as is its mixed angular entry. The second
+iterate now gives $-2 B\cos\beta\,(v'_2)^2=o(\eps)$.
+Hence $B\cos\beta=o(\eps)$ and $A\cos\alpha=o(\eps)$, so the
+whole Hessian is $o(\eps)$. In the third iterate only
+$-2p_2(v'_2)^3+o(\eps)$ remains, inconsistent with the displayed
+first-order value of $p_2$. When $B\to1$ interchange the indices.
+The small derivative is then $p_1=-\eps p_2/(2c_*)+o(\eps)$,
+again giving the contradiction. These cases exhaust all limits.
+\end{proof}
+
+\subsection{Integration on short arcs}
+We finish the layer construction by a real multiplication of the
+trial wave. The derivatives along the vector field in
+\eqref{eq:flowdef} allow us to correct the error by integration.
+
+\begin{proof}[Proof of \lem{lem:layer}]
+Choose a smooth nonnegative $\chi$ supported in $(-1,1)$,
+positive near zero and of integral one. Write $l=\eps^3$,
+$\chi_l(t)=l^{-1}\chi(t/l)$ and let $\Phi_t$ be the local flow
+of $X$ on the auxiliary cylinder. Time in this formula is a flow
+parameter. The coefficients and fixed derivatives are uniformly
+bounded, and the small end extensions suffice for these arcs.
+With $f=-F/2$, put
+\[
+ D_0(z)=\int\chi_l(t)h(\Phi_t z)^2\,dt,\qquad
+ c(z)=\frac{\int\chi_l(t) f(\Phi_t z)\,dt}{D_0(z)}.
+\]
+Taylor expansion in $t$ through degree three and equivalence of
+coefficient norm with the weighted $L^2(\chi\,dt)$ norm of cubics
+give by \lem{lem:finiteorder}
+\[
+               \sqrt{D_0(z)}\ge c_2\eps^2 l^3-C l^4
+                                             \ge c_3\eps^{11}.
+\]
+The first two derivatives of $D_0$ are bounded, so
+$\|1/D_0\|_{C^2}\le C\eps^{-66}$. Define
+\begin{align*}
+ \Psi_s(z)&=\int_{-l}^s\chi_l(t)
+               \big(f(\Phi_t z)-c(z)h(\Phi_t z)^2\big)\,dt,\\
+ \psi(z)&=\int_{-l}^l\Psi_s(\Phi_{-s}z)\,ds,\qquad
+ C_0(z)=\int_{-l}^l\chi_l(s)c(\Phi_{-s}z)\,ds .
+\end{align*}
+Both end values of $\Psi_s$ are zero. Differentiating
+$\Psi_s(\Phi_{-s}z)$ with respect to $s$ and integrating gives
+$X\psi=f-h^2 C_0$. By \eqref{eq:tiny} both $\psi,C_0$ are
+$O(\eps^{15})$ in $C^2$ and vanish on smaller pure end neighborhoods.
+These identities hold on the torus, so the expressions pull back
+to single-valued functions of polar angle and time.
+
+Set $u=e^\psi a h$ and let $v$ again denote the scalar approximation
+in \eqref{eq:tiny}. The additional first-derivative term in
+$e^{-\psi}P u$ is $2aK^2 X\psi$. Hence $Pu=Vu$ for
+\begin{equation}\label{eq:arcfinal}
+              V=K^2(v-2h C_0)+P\psi+G_{\rm phys}(d\psi,d\psi).
+\end{equation}
+The last two terms divided by $K^2$ are $O(\eps^{15})$, by
+\eqref{eq:radial} with the radial amplitude replaced by one and the
+corresponding quadratic form. This proves \eqref{eq:layercost} and
+the stated end formulas. The correction is smooth for each fixed
+choice of parameters.
+\end{proof}
+

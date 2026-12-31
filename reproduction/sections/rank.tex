@@ -1,0 +1,247 @@
+\section{Full row rank of the two-jet matrix near reflection}\label{sec:rank}
+We prove the right inverse estimate of \lem{lem:packet} on the
+retained rows. For each direction and dilation we
+retain the real and imaginary parts of the field constructed in
+\secname{sec:packets}. We will choose finitely many parameters by a
+mesh. The main issue is uniformity as the evaluation point approaches
+the wall, including destructive interference of the two phases.
+
+Divide the derivatives of a column at $z$ by $H_i(z)$ after
+differentiation and scale a derivative of order $j$ by $\lambda^{-j}$.
+Connection terms and changes to orthonormal frames give triangular
+coordinate changes with bounded coefficients in these scaled rows.
+In a wall chart retain all rows except the second normal derivative,
+and in an interior chart omit one pure spatial second derivative. Throughout
+take $\dist(z,z_0)\le\mu^{-C_0}$ for a sufficiently large $C_0$.
+The leading direct amplitude divided by $H_i(z)$ is bounded above
+and below in magnitude by positive constants. Indeed at the center
+the label is zero, the cutoffs are one and the transport factor is
+$1+O(\delta^2)$. In the small ball use the polynomial estimates on
+the derivatives and on $d\log H_i$. The reflected amplitude, where
+present, is bounded above after the same division, by
+\eqref{eq:refldecay}.
+
+\subsection{Two finite-dimensional bounds}
+The scaled leading response to a linear functional on the retained
+rows is a polynomial on the light cone. The following estimates allow
+both a small angular patch and a reflected exponential.
+
+\begin{lemma}\label{lem:polys}
+Let $J$ be a polynomial of degree at most two on space-time covectors,
+with one pure spatial square omitted. Use the Euclidean coefficient
+norm in an orthonormal frame. For a spherical ball $\mathcal V$ of
+radius $\rho\in(0,1/2)$ and $\epsilon=\pm1$,
+\begin{equation}\label{eq:polyangle}
+ \sup_{v\in\mathcal V,\ 1\le s\le2}|J(is(-\epsilon,v))|
+                        \ge c\rho^4\|J\|_{\rm coeff}.
+\end{equation}
+For univariate complex polynomials $P_1,P_2$ of degree at most two
+and any real $\alpha\ne0$,
+\begin{equation}\label{eq:polydilate}
+ \|P_1(s)+e^{i\alpha s}P_2(s)\|_{L^2(1,2)}
+ \ge c\min(1,|\alpha|)^C(\|P_1\|_{\rm coeff}+\|P_2\|_{\rm coeff}).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For \eqref{eq:polyangle}, vanishing on the patch and all dilations
+implies vanishing of each homogeneous part separately. By continuation
+on the connected sphere it vanishes for all directions. The linear
+part and constant are zero. Testing opposite points and then basis
+vectors and their pairwise normalized sums shows that the quadratic
+part is a multiple of the Lorentz form. The omitted square excludes
+that multiple. In stereographic coordinates centered on the patch,
+multiplication by $(1+|y|^2)^2$ gives a polynomial of degree at most
+four in $y$ and two in $s$. The coefficient map is injective with a
+uniform lower bound by compactness of rotations and of the omitted
+unit spatial directions. Dilation of a ball of radius $c\rho$ to
+unit size and equivalence of polynomial norms give \eqref{eq:polyangle}.
+
+For \eqref{eq:polydilate} the six functions are independent when
+$\alpha\ne0$. Applying $(\partial_s-i\alpha)^3$ leaves its action on
+$P_1$, invertible on quadratic polynomials. The Gram determinant is
+real analytic in $\alpha$, so its zero at zero has finite order.
+At infinity the cross terms tend to zero by integration by parts.
+Boundedness of the matrix and compactness away from zero give the
+stated estimate.
+\end{proof}
+
+\subsection{Separation by dilation}
+In a wall tube put $R=\lambda r$, with $r$ the actual inward distance.
+First consider $R\ge\mu^{-B_0}$ for a fixed $B_0$ to be chosen below,
+or any direct interior tube. A unit functional on the retained scaled
+rows has, after removing the direct unit phase, leading response
+\begin{equation}\label{eq:rankresponse}
+ A_1(v)J(is\pi(v))+
+     e^{is\lambda(\varphi'-\varphi)}A_2(v)J(is\pi'(v)).
+\end{equation}
+Here $\pi,\pi'$ are the actual phase differentials at $z$, and
+$A_1,A_2$ include the normalized leading amplitudes and cutoffs.
+The second term is absent in a direct tube. The direct covectors
+cover an angular patch of radius $c\mu^{-B}$, since the direction map
+is the identity at the center in the initial frame and its derivative
+remains invertible nearby. The phase difference vanishes at the wall
+and its normal derivative there is bounded away from zero. Thus
+$|\lambda(\varphi'-\varphi)|\ge cR$ in the common small chart.
+The reflected phase is defined in that chart even where its amplitude
+vanishes.
+
+By \eqref{eq:polyangle} some direction gives a first polynomial of
+coefficient norm at least $c\mu^{-4B}$. By \eqref{eq:polydilate} the
+supremum of \eqref{eq:rankresponse} over the parameters is at least
+$c\mu^{-C_6}$ with $C_6$ depending on $B_0$ but independent of $A$.
+Errors from differentiating an amplitude or a phase differential,
+or using a higher transport term, cost $C\mu^{C_7}/\lambda$
+by \eqref{eq:leadingerror}, with $C_7$ independent of $A$.
+The normal correction can be made smaller than the required fixed
+inverse power by \eqref{eq:budget}. This comparison does not use
+a lower bound on the reflected amplitude.
+
+
+\subsection{Distances smaller than the wavelength}
+We treat $0<R<\mu^{-B_0}$ by changing the rows before making any
+approximation. In coordinates scaled by $\lambda$ about the normal
+foot of $z$, let $U$ denote a column multiplied before scaling by
+\[
+ \mathcal J(x',r)=\exp\left(\tfrac12\int_0^r c(x',s)\,ds\right),
+ \qquad c=\Delta_g r .
+\]
+Here $c$ is the coefficient in $P-V_0=\partial_r^2+c\partial_r+L_T$
+from \secname{sec:packets}. The coefficient of $\partial_r$ in
+$\mathcal J(P-V_0)\mathcal J^{-1}$ is
+$c-2\mathcal J_r/\mathcal J=0$.
+Write $y$ for the scaled tangential
+coordinates, including time. At $R=0$, $U=0$ and to every normal
+Taylor order
+\begin{equation}\label{eq:normal}
+                   U_{RR}=L(R)U ,
+\end{equation}
+where $L(R)$ is a second-order operator in $y$. This is exact for the
+corrected columns because their residuals are flat at the wall.
+In tangential coordinates orthonormal at the foot the frozen principal
+operator has symbol
+$P_T(\xi)=\xi_t^2-|\xi_{\rm spatial}|^2$ on real exponentials, extended
+as a polynomial to complex arguments. On a bounded scaled chart the
+coefficients of $L$ differ from those of this constant operator by
+$O(\mu^{C}/\lambda)$ in each needed fixed derivative. This follows
+from smoothness, scaling of lower orders and \eqref{eq:vpoly}, with
+the potential carrying $\lambda^{-2}$. Here and below the exponents
+in errors divided by $\lambda$ are independent of $A$.
+
+Put $L_j=\partial_R^jL(0)$, as tangential operators, and
+$g_1=U_R(0,\cdot)$. Differentiating \eqref{eq:normal} gives
+\begin{equation}\label{eq:wallseries}
+ U=R g_1+\tfrac16R^3L_0g_1+\tfrac1{12}R^4L_1g_1+
+ R^5\big(\tfrac1{120}L_0^2g_1+\tfrac1{40}L_2g_1\big)+O(R^6).
+\end{equation}
+Use the following rows, where $a,j$ are tangential indices and
+the pair in the pure tangential second derivatives is unordered,
+\begin{equation}\label{eq:wallrows}
+ \begin{gathered}
+ U_R,\quad U_{Ra},\quad U_{aj}/R,\quad (U_a-RU_{Ra})/R^3,\\
+ \frac{U-RU_R+(R^2/3)L_0 U+(R^3/4)L_1 U}{R^5}.
+ \end{gathered}
+\end{equation}
+These are linear combinations of the retained rows at the evaluation
+point with coefficients bounded by $C(1+R^{-5})$. In particular
+$L_0,L_1$ use the tangential coordinates at that point and normal
+coefficient data at its foot. By \eqref{eq:wallseries} the limits
+of the rows, in order, are
+\[
+ g_1,\quad (g_1)_a,\quad (g_1)_{aj},\quad
+           -\tfrac13(L_0g_1)_a,\quad
+                    \tfrac1{45} L_0^2g_1-\tfrac1{10}L_2g_1 .
+\]
+The $L_1$ term in \eqref{eq:wallrows} cancels the entire fourth-order
+contribution.
+
+To control the comparison uniformly as $R\to0$, replace each divided
+numerator $B(R)/R^j$ by
+\begin{equation}\label{eq:integralrows}
+              \int_0^1 \frac{(1-\theta)^{j-1}}{(j-1)!}
+                                  B^{(j)}(\theta R)\,d\theta .
+\end{equation}
+Indeed $B^{(i)}(0)=0$ for $0\le i<j$ by \eqref{eq:wallseries}.
+In the last row we use, in particular, the exact identities
+\[
+       U^{(4)}(0)=2L_1g_1,\qquad U^{(5)}(0)=(L_0^2+3L_2)g_1
+\]
+for normal derivatives, obtained by differentiating
+\eqref{eq:normal} twice and three times at the wall.
+An error of size $\epsilon$ in the last numerator before these
+cancellations would give only $O(\epsilon R^{-5})$ in the row.
+We therefore remove the normal correction inside the integrals
+in \eqref{eq:integralrows}, at an arbitrarily prescribed fixed
+power cost $\mu^{-J}$ after division by $H_i(z)$. Indeed the
+segment to the foot has length at most $\lambda^{-1}$, on which
+the envelope is comparable by its logarithmic derivative bound.
+The integrals use finitely many scaled derivatives, with no negative
+power of $R$.
+
+On the scaled segment compare the two branches with their constant
+amplitudes and linear phases at the foot. The travel and transverse
+cutoffs are one there, because the label at the center is zero and
+both $\mu^{-C_0}$ and $\lambda^{-1}$ are small compared with
+$\delta^2$. Each scaled phase $\lambda\varphi$ differs from its
+linearization, through the fixed derivatives of \eqref{eq:integralrows},
+by $O(1/\lambda)$. Leading amplitudes divided by $H_i(z)$ differ
+from their foot values by $O(\mu^C/\lambda)$ in the corresponding
+scaled norms. The higher transport errors have this same bound
+by \eqref{eq:leadingerror}. Replacing $L_0,L_1$ and the conjugating
+factor by their frozen leading expressions also costs $O(\mu^C/\lambda)$.
+Thus we may use the frozen wave, up to a common factor bounded above
+and below in modulus,
+\[
+           e^{\xi\cdot y}\big(e^{b'R}-e^{-b'R}\big),
+\]
+where $(\xi,b')=is\,d\varphi$ in tangential and normal components
+at the foot. Here $|b'|\ge c$ by transversality. This wave solves the
+frozen equation, so its integral rows are its actual rows. They differ
+by $O(R)$ from the following list up to fixed nonzero row factors,
+\begin{equation}\label{eq:frozen}
+       2b'\big(1,\ \xi_a,\ \xi_a\xi_j,\ \xi_a P_T(\xi),\
+                                                       P_T(\xi)^2\big).
+\end{equation}
+The groups of polynomials are independent by degree and injectivity
+of multiplication by $P_T$. The vectors $\xi/i$ range over a ball
+of radius $c\mu^{-B}$ in the full real tangential covector space.
+In fact $s$ determines the time component, and projection of a unit
+spatial direction onto the wall has nonsingular differential at
+transverse incidence. The incident direction map at the nearby foot
+is a small smooth perturbation of the one at the center.
+Polynomial norm equivalence after translation and dilation of the
+ball gives a lower bound $c\mu^{-C_8}$ on the supremum for every unit
+combination of the rows in \eqref{eq:frozen}. Choose $B_0>C_8+2$.
+Then choose $A$ large enough for the scaled comparison errors in
+both distance regimes. Finally impose the finite smallness requirements
+on \eqref{eq:borel}. The resulting rows \eqref{eq:wallrows} have the
+same lower bound up to a constant.
+
+\subsection{A finite choice of parameters}
+In the first distance regime the derivatives in direction and
+dilation of \eqref{eq:rankresponse} cost only a fixed power of $\mu$.
+This follows from the phase charts, the factor $\lambda=\mu^A$,
+and the leading data bounds with \eqref{eq:directdecay} and
+\eqref{eq:refldecay}, valid also when the reflected label varies.
+In the second regime it suffices to mesh \eqref{eq:frozen} after
+removing its common phase and amplitude, using the uniform errors
+just proved. An inverse polynomial mesh in the parameter ball and
+$[1,2]$ therefore preserves at least half the leading bounds
+simultaneously for all unit functionals and all evaluation points
+in the specified ball. Include real and imaginary parts separately.
+For each unit real functional some column has absolute response at
+least the required bound divided by $\sqrt2$.
+
+This lower bound for the adjoint map gives a linear right inverse
+by singular values. The number of rows in \eqref{eq:wallrows} is
+unchanged. If the new row matrix is $MB$, where $B$ is the original
+one, a right inverse $S$ for $MB$ gives $SM$ for $B$, since the
+square $M$ must be invertible. The cost is at most the extra factor
+$C(1+R^{-5})$. Restoring the original derivative units and charts
+costs at most powers of $\mu/\bar r$. The finite parameter mesh and
+the radius exponent $C_0$ may now be fixed, enlarging $C_0$ for all
+preceding comparisons. Only the fixed-order errors needed for rank
+have been used. The later choice of additional error powers in
+\eqref{eq:colbound} leaves these exponents unchanged. This completes
+\lem{lem:packet}.
+

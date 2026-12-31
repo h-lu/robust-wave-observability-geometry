@@ -1,0 +1,262 @@
+\section{Assembly and the observation converses}\label{sec:assembly}
+We now prove \prop{prop:realize}. We cut off the interior fields
+where the side columns of \lem{lem:packet} are available. The
+combined defect must satisfy \eqref{eq:globalcols}. To obtain the
+lower bound \eqref{eq:globalgen} we use a polynomially bounded right
+inverse on the retained normalized jet rows, from \lem{lem:packet}
+or \lem{lem:core}. In the region dominated by the positive interior
+field in part (1), we instead bound $|g_0|/h$ directly for the trial
+field $g_0$ and weight $h$ defined below.
+
+\subsection{Separating the levels}
+On the time interval of construction, with clearance beyond the
+desired interval, use the following two choices of the function
+$\vartheta$.
+\[
+ \vartheta=d_* \quad\text{in part (1)},\qquad
+ \vartheta=m(x) \quad\text{in part (2)} .
+\]
+In both cases $d_*\ge\vartheta$. Fix
+$0<a_1<a_2<a_3<a_4$, taking $a_4<\delta_0/2$ in part (1) and
+$a_4<a$ in part (2). Take a smooth cutoff $0\le\chi\le1$ zero
+through $\vartheta=a_1$ and one from $\vartheta=a_2$ onwards, with
+its transition in a closed subband of $a_1<\vartheta<a_2$.
+Choose a smooth $\Phi_0$ with
+\[
+ -M_0\le\Phi_0\le0,\quad
+ \Phi_0=-M_0\ \text{through }\vartheta=a_2,\qquad
+ \Phi_0=0\ \text{from }\vartheta=a_3,\qquad M_0>a_1^{-p}+2 .
+\]
+The constant regions may be slightly enlarged. Use spatial functions
+in part (2). The functions can be obtained by smooth uniform
+approximation of the continuous height, followed by scalar cutoffs
+with clearance. For $\Phi_0$ we first make the approximation constant
+along sufficiently short normals near the wall by smooth retraction
+onto the wall there, changing it uniformly by as little as desired.
+
+Keep \eqref{eq:scales} and set $Q_0=e^{\kappa N\Phi_0}$ and
+$h=H+\chi Q_0$ on $U$. Then $h>0$. Uniformly on the chosen slab,
+\begin{equation}\label{eq:weights}
+ \frac{Q_0}{H}\le e^{-2\kappa N}\quad(a_1\le\vartheta\le a_2),
+ \qquad
+ \frac{H}{Q_0}\le C e^{-c\kappa N}\quad(\vartheta\ge a_3).
+\end{equation}
+Indeed $H\ge e^{-L a_1^{-p}}$ in the first region and $d_*$ is
+bounded above in the second. The first gap suffices on a neighborhood
+of the actual cutoff transition.
+
+\subsection{Interior fields for the two assertions}
+For part (1) there is no prescribed background. We give an elementary
+positive interior field, which also avoids a separate rank argument
+where it dominates. Let $\phi$ be smooth and positive inside $D$,
+comparable with $\bar r$, and vanishing at the wall with
+$\Delta_g\phi=0$ there. For example in a small collar take
+\[
+ \phi(y,r)=r-\tfrac12(\Delta_g r)(y,0)r^2
+\]
+and interpolate to a positive constant away from the wall. On a
+closed manifold take $\phi=1$. Then $q=\phi Q_0$ solves
+$(P-V_0)q=0$ with
+\begin{equation}\label{eq:movebg}
+ V_0=\frac{\Delta_g\phi}{\phi}+L P\Phi_0+L^2G(d\Phi_0,d\Phi_0)
+                       +2L\frac{\langle d_x\phi,d_x\Phi_0\rangle_g}{\phi}.
+\end{equation}
+Both quotients extend smoothly by simple vanishing of $\phi$
+and vanishing of the numerators on the wall. In particular
+\eqref{eq:vpoly} holds. For part (2) use the exact columns of
+\lem{lem:core}, now with $V_0=N^2$.
+
+In either case multiply each interior field by $\chi$. Its only
+defect is the commutator on the transition. By \eqref{eq:weights}
+and \eqref{eq:corebounds}, its derivatives of order $l$ cost at most
+\[
+          C_{l,\kappa}H\mu_0^{C(l+1)}e^{-2\kappa N},
+          \qquad \mu_0=N e^{\kappa^2N}.
+\]
+Here and in what follows constants denoted $C_{l,\kappa}$ may depend
+on the fixed $\kappa$ but the polynomial exponents do not.
+Apply the normal correction \eqref{eq:borel} to this defect, with
+data supported in the transition and collars staying in a slightly
+larger closed subband of $a_1<\vartheta<a_2$. In place of monotonicity
+of an individual $H_i$, use $H\ge e^{-La_1^{-p}}$ there and
+$Q_0=e^{-LM_0}$, including on the short normal segments.
+Equivalently use $Q_0$ as the constant weight for the Taylor
+extension and compare with $H$ afterwards. Thus the residual divided
+by $H$ has any prescribed finite powers of $\bar r/\mu_0$ in any
+prescribed finite orders, by \eqref{eq:budget}. It is flat at the
+wall for every fixed $N$. No change occurs where $\vartheta\ge a_2$.
+
+\subsection{Covering and selecting columns}
+For $z\in U$ write
+\[
+         \delta(z)=\min(d_*(z),\delta_0),\qquad
+           \mu(z)=\mu_0/\delta(z),\qquad \Lambda(z)=\mu(z)/\bar r(z)
+\]
+with $\Lambda$ used in the physical interior only.
+Use the side groups of \lem{lem:packet} at centers in
+$\{\vartheta\le a_4\}\cap U$. Divide the positive heights below
+$\delta_0$ into bands $s/2\le d_*\le s$, $s=2^{-j}\delta_0$,
+$j\ge0$, and include one band $d_*\ge\delta_0$.
+In a band take a net in the set of centers, of mesh
+$(\mu_0/s)^{-C_1}$, with $s=\delta_0$ on the capped band.
+The number of centers is at most a fixed power of $\mu_0/s$ by
+packing. Take $C_1$ larger than the radius exponent in
+\lem{lem:packet} with room for the comparability of neighboring
+scales. Each center uses an attaining branch.
+
+
+A point in the support of a column has capped height comparable to
+that at the center, by Lipschitz continuity of $d_*$ and the support
+radius $C\delta^2$, taking $\delta_0$ small. Thus only a bounded
+number of neighboring bands contribute at a point, with polynomially
+many columns. At each covered point some nearest group has
+$H_i\ge cH$. Indeed $H_i$ is maximal at its center and on this mesh
+the changes of $L D_i^{-p}$ and $L d_*^{-p}$ are bounded by
+$C L s^{-p-1}(\mu_0/s)^{-C_1}$, small after increasing $C_1$.
+This also applies where different time signs of a spatial graph tie.
+We use the side columns with their own travel cutoffs, without
+another cutoff at the edge of the cover.
+
+Let $g_0$ be the sum of the side columns with independent real
+coefficients in $[-1,1]$ and the corrected interior fields. For
+part (1) keep the single interior coefficient equal to one.
+For part (2) choose independent coefficients also for all interior
+columns. Uniformly in these choices,
+\begin{equation}\label{eq:globalcols}
+ \begin{aligned}
+ |\nabla^l g_0|+|\nabla^l h|&\le C_{l,\kappa} h\mu^{C_l},\\
+ |\nabla^l(P-V_0)g_0|&\le C_{l,J,\kappa} h\Lambda^{-J}.
+ \end{aligned}
+\end{equation}
+The second inequality has the finite uniform and fixed-$N$ meanings
+of \lem{lem:packet}. Indeed the number of contributing columns costs
+only a fixed additional power of $\mu$. On the core transition use
+\eqref{eq:weights}, where $\mu$ is comparable to $\mu_0$.
+For derivatives of $H$ use the elementary bound for $0<D_i\le d_*$,
+\[
+ D_i^{-m}e^{-L D_i^{-p}}\le C_m d_*^{-m}e^{-L d_*^{-p}}
+\]
+for large $L$, since $d_*$ is bounded. Thus branches approaching
+their own zero while another is positive cause no loss. For
+derivatives of $\chi$ use the first inequality of \eqref{eq:weights}.
+
+\begin{proof}[Proof of \prop{prop:realize}]
+We verify the jet requirement for each assertion and then complete
+both constructions by the same correction.
+
+\step{(1) The positive interior field.}
+Let $g_p$ be the sum of the side columns. On $\vartheta\ge a_2$
+we have $g_0=q+g_p$ and
+$|\nabla^l g_p|\le C_l H\mu_0^{C_l}$, since the capped height is
+bounded below there. Where $H/Q_0<\mu_0^{-B_2}$ with $B_2$ large
+enough, $|g_0|\ge c\bar r Q_0$. To check this up to the wall, take
+a collar of width $\mu_0^{-B_3}$ on which $H/Q_0$ varies by at most
+a fixed factor on normal segments from such a point to the wall.
+This holds for fixed $B_3$ large since the logarithmic derivative
+costs a power of $\mu_0$ for $\vartheta\ge a_2/2$. Integrate the normal
+derivative of $g_p/Q_0$ from its zero boundary value there. Outside
+this thin collar the value bound alone suffices after taking
+$B_2>B_3+C$ for the derivative and value losses. Since
+$q/Q_0=\phi\ge c\bar r$, the assertion follows. This region already
+has the required lower bound for the first expression in
+\eqref{eq:choice}, for every choice of coefficients.
+
+On the remaining region $H/h\ge c\mu^{-C}$, by \eqref{eq:weights}
+on the cutoff transition and the definition of the region elsewhere.
+It lies in $\vartheta\le a_4$ for large $N$, since
+$C e^{-c\kappa N}<\mu_0^{-B_2}$ for sufficiently small $\kappa$.
+Use the nearest side group of \lem{lem:packet}, whose normalization
+by $h$ therefore costs only a fixed power.
+
+\step{(2) The massive interior waves.}
+Where $\vartheta<a_2$, $H/h\ge1/2$ by \eqref{eq:weights} and the
+support of $\chi$. Where $\vartheta\ge a_2$ and $H\ge Q_0$ the same
+bound holds and $\vartheta<a_3$. Use the nearest side group in both
+cases. At all remaining points $\chi=1$ locally, $Q_0/h\ge1/2$,
+and \lem{lem:core} supplies a group with the required inverse.
+The columns in that group have zero defect there. This use of
+space-only $\vartheta=m$ is why \eqref{eq:spatialcond} was required
+throughout an interval of levels.
+
+\step{Common correction.}
+Subdivide the relevant height bands also into dyadic bands of
+$\bar r$ with representative $r'$, including the capped value.
+On each resulting set $\Lambda$ is comparable to $\mu_0/(sr')$,
+and the sum of inverse squares of these parameters is at most
+$C\mu_0^{-2}$. Derivative bounds in \eqref{eq:globalcols} give
+those of \lem{lem:choose} on inverse polynomial neighborhoods in
+the larger slab. In fact $d_*$ and $\bar r$ are Lipschitz, so a
+sufficiently small such neighborhood remains at comparable scales.
+Nets for the two probability estimates can be taken in the subset
+under consideration even when it is not open. The defect of the
+selected columns in \eqref{eq:colbound} is small enough for the
+Hessian condition of \lem{lem:choose} on prescribing a fixed finite
+power. We obtain a realization with
+\begin{equation}\label{eq:globalgen}
+                \sum_{j=1}^4 |G_j|/h^j\ge\Lambda^{-C_4}
+\end{equation}
+everywhere in the physical interior of $U$, increasing $C_4$ to
+absorb fixed constants and the positive-field region of part (1).
+
+\step{Uniform estimates at fixed order.}
+The exponents for rank and group size in \lem{lem:packet},
+then for the nets, sums and
+the two exclusions in \lem{lem:choose}, depend only on polynomial
+bounds and fixed geometry. The same is true of $C_4$.
+Apply \lem{lem:small} with $J_0=2$ and the desired $k$ (take $k=0$
+in part (1)), also preserving half of \eqref{eq:globalgen}.
+It prescribes finitely many residual orders and powers. Include
+the additional powers for the column counts and those needed for
+rank. Select $\kappa$ small enough for these requirements by
+\eqref{eq:budget} and for the comparison in part (1), and then take
+$N$ large, including for the constants depending on $\kappa$.
+No new uniform powers are required after this choice.
+
+Equations \eqref{eq:repair}--\eqref{eq:gauge} now give the desired
+pair on $U$ away from the wall. In part (2),
+$\Lambda^{-2}\le e^{-2\kappa^2 N}$, so reducing $c_k$ absorbs any
+fixed norm constants.
+
+\step{Smooth extension at fixed parameters.}
+Now hold $\kappa$ and $N$ fixed. In \eqref{eq:globalcols} we can
+use any derivative order $l$ and power $J$ as $\Lambda\to\infty$,
+with constants allowed to depend on $l,J,\kappa,N$.
+The proof of \lem{lem:small} therefore gives
+flatness of $u-g_0$ and $V-V_0$ at both the wall and $\{d_*=0\}$.
+The trial field itself has zero wall value. At the exposed sides
+$\chi=0$ nearby and $H\le C e^{-Ld_*^{-p}}$, so the trial field
+is also flat there. These extensions by zero are smooth even at
+intersections of sides. Indeed $d_*$ is Lipschitz and bounded by
+a constant times the distance from each point of $U$ to $\{d_*=0\}$.
+Thus every derivative approaching a side is smaller than any power
+of that distance.
+Successive difference quotients give the derivatives of the extensions.
+The same reasoning uses $\bar r$ at the wall for the changes.
+The equation extends by continuity, with $V=V_0$ outside $U$.
+Finally the preserved lower bound rules out an open subset of $U$
+on which $u$ vanishes identically. At either temporal endpoint of
+the restricted slab any active zero is approached by positive points
+at that same time, since $d_xD_i\ne0$ in the interior and $\pin D_i>0$
+at the wall. Positive points in turn are limits of positive points
+at interior times and spatial positions. Thus $\supp u=\overline U$
+also after restriction.
+\end{proof}
+
+\begin{proof}[Completion of the proofs of Theorems~\ref{thm:stationary}
+and~\ref{thm:moving}]
+If \eqref{eq:static} has no solution, take a witness by
+\prop{prop:altern}. For any compact $Z\subset W$ choose an open
+neighborhood $O$ of $K$ with $\overline O\cap Z=\varnothing$.
+Part (2) of \prop{prop:front} and part (2) of \prop{prop:realize}
+give \eqref{eq:upperfailure}, with room at both time ends.
+Taking $Z=\overline{W_0}$ rules out (3) in \thm{thm:stationary}.
+
+For \thm{thm:moving}, a witness is disjoint from both compact
+observation sets by \eqref{eq:movingK} and \eqref{eq:avoids}.
+Apply part (1) of the same two propositions in a neighborhood with
+closure disjoint from them. Both the field and all its derivatives
+vanish near the two sets. The specified middle point belongs to the
+open support region, so the state is nonzero by uniqueness.
+This excludes all the asserted estimates on every pair of subwindows.
+\end{proof}
+

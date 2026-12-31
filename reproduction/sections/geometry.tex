@@ -1,0 +1,223 @@
+\section{From a witness to short geodesic segments}\label{sec:game}
+A witness need have no interior and no differentiable boundary.
+We first replace the test on this closed set by a two-sided condition
+on short segments in any prescribed neighborhood. We then use a
+comparison function to give the enlarged set strictly curved sides.
+The two-sided step is related to the direction and sign games for
+curvature flows in \cite{KS}. Here one sign changes the space and time
+coordinates together, time can reverse repeatedly, and the number of
+steps is unbounded.
+
+\subsection{Projection near the physical boundary}
+Use a smooth extension of $g$ to a collar and let $R(x,y)$ be the
+distance for pairs in a uniform normal neighborhood of the diagonal
+in the extension. For nearby $x,y\in D$ the short minimizing geodesic
+stays in $D$. Indeed the signed distance $\psi_0$ of
+\prop{prop:altern} has Hessian nonnegative at the wall, with zero
+normal row. On an exterior subsegment with endpoints on the wall its
+restriction $q$ to a unit speed geodesic would satisfy
+$q>0$, $q''\ge-Cq$. Multiplication by $q$ and integration give
+$\int |q'|^2\le C\int q^2$, impossible on a sufficiently short segment
+by the interval Poincar\'e inequality.
+
+Let $\Pi$ be the identity in $D$ and the nearest normal projection in
+the outer collar. For nearby $p$ and $y\in D$,
+\begin{equation}\label{eq:proj}
+                             R(\Pi p,y)\le R(p,y).
+\end{equation}
+Indeed the outward derivative of $R^2(\cdot,y)$ at a boundary point
+is nonnegative by first variation and the preceding geodesic property.
+Its Hessian in the first variable is positive definite near the diagonal
+since it equals $2g$ there. Integrate along the outward normal.
+We shall also use convexity of $R(\cdot,y)$ along short geodesics
+in this neighborhood. Its radial Hessian row is zero and its transverse
+block is $R^{-1}g+O(1)$ by the Taylor expansion of $R^2$ in a parallel
+frame. Convexity through the center follows from the absolute value
+on radial segments.
+
+The sign in \eqref{eq:proj} can reverse arbitrarily close to a
+nonconvex wall. In the Euclidean annulus $1\le |x|\le3$, take
+$p=(1-h,0)$ and $y=(\cos\alpha,\sin\alpha)$. For small $\alpha>0$
+and $0<h<2(1-\cos\alpha)$, $\Pi p=(1,0)$ and
+\[
+ R(\Pi p,y)^2-R(p,y)^2=h\big(2(1-\cos\alpha)-h\big)>0.
+\]
+For fixed such $\alpha$ the distance increase is of order $h$.
+The second fundamental form on the inner circle is $-1$ on unit
+tangents.
+
+\subsection{Comparison on a product}
+For space-time variables $z=(t,x)$ and $z'=(s,y)$, denote the two
+differentials by $d_1,d_2$. We call a covector $(p_0,p_x)$ spacelike
+if $|p_x|_g>|p_0|$. A smooth function of distance $\ell(x,y)$ below
+is nonnegative, equals $R$ on an intermediate annulus, has radial
+derivative in $[0,1]$, and is constant outside a small normal
+neighborhood. Near the diagonal it is a convex nondecreasing smoothing
+of $R$. Each construction can use its own smoothing.
+
+The comparison must transfer a single tangent direction at the first
+point to a suitable tangent direction at the second point. Its
+second derivative involves the \emph{relative} velocities at the two
+points. We state both versions here and give their joint calculation
+in Appendix~\ref{app:profiles}.
+
+\begin{lemma}\label{lem:profiles}
+For arbitrarily small $\eta>0$ there are smooth functions
+$\Phi(z,z')=\ell(x,y)-\rho(t,s)$ of each of the following types.
+The input time $t$ ranges over $\R$ and the output time $s$ over the
+indicated closed interval. In both cases $\rho_{tt}<0$. If $\Phi\le0$,
+the distance is in the unsaturated region with $R<\eta$, and the
+indicated strict bounds on $t$ hold.
+\begin{enumerate}
+\item Given $b>0$ there is $b_1>b$ such that for $|s|\le b_1$,
+$\Phi\le0$ implies $|t|<b$ and $|t-s|<\eta$. Also
+$\Phi((0,x),(0,x))<0$.
+\item Given $b_+>b>0$, one can take $-c_0\le s\le b+c_0$ for some
+$c_0>0$, with $|t|<b_+$ whenever $\Phi\le0$. Here $\rho_s>0$ on
+the full range and $\Phi((0,x),(-c_0,x))<0$.
+\end{enumerate}
+At every zero $d_1\Phi\ne0$. For every unit $v$ at $x$ with
+$d_1\Phi(k_v)=0$, the covector $d_2\Phi$ is spacelike and there
+are a unit $w$ at $y$ and $\lambda\in[-3,3]$ with
+\begin{equation}\label{eq:pair}
+ d_2\Phi(k_w)=0,\qquad
+ \Hess\Phi[(\lambda k_v,k_w),(\lambda k_v,k_w)]<0 .
+\end{equation}
+All strict bounds at the specified contacts have uniform margins on
+compact ranges. The localization, nonvanishing and tangent conclusions
+hold also for sufficiently small $C^2$ perturbations on those ranges.
+Both points may be in the collar extension.
+\end{lemma}
+
+Allowing $\lambda$ to differ from one is useful when the metric has
+negative sectional curvature. The speed is used only for the second
+variation, so it can be negative or zero. Part (1) will first be used
+to obtain the segments and then to construct the sides for a moving
+window. Part (2) allows the time coordinates to be far apart. Its
+monotonicity will give spatial graphs for the stationary problem.
+
+\subsection{A direction with two admissible successors}
+Let $F$ be a witness with $(0,x_0)\in F$. At every wall contact it
+satisfies at least the tests with $\pnu S<0$. Fix a closed
+$\eta$-neighborhood $H$ of $F$ in $\R\times D$, using product distance.
+Given a half-time $a\ge b$ and a small step $h>0$, put
+\[
+ B_a=\{(s,y): |s|\ge a\},\qquad
+ Z_\pm(s,y;w)=(s\pm h,\Pi\exp_y(\pm hw)),\qquad |w|_g=1 .
+\]
+Define the decreasing sets
+\begin{equation}\label{eq:game}
+ A_0=B_a\cup H,\quad
+ A_{j+1}=B_a\cup
+ \{(s,y)\in H:\ \exists\, w,\ |w|=1,\quad Z_+,Z_-\in A_j\},
+ \qquad A_\infty=\bigcap_{j\ge0} A_j .
+\end{equation}
+All sets are closed, by continuity and compactness of the unit spheres
+in local frames. For a point of $A_\infty$ with $|s|<a$, compactness
+of the decreasing sets of admissible directions gives a single $w$
+with both successors in $A_\infty$.
+No propagation law for the linear wave at reflection is being assumed.
+
+\begin{proposition}\label{prop:game}
+For each $\eta>0$ there exists $a_1>b$ such that, for any fixed
+$a\in[b,a_1]$ and all sufficiently small $h>0$, $(0,x_0)\in A_\infty$.
+\end{proposition}
+
+
+\begin{proof}
+We argue by contradiction at the first iteration at which the
+excluded set touches a comparison level. On $F$, an admissible
+test needs one tangent as in \eqref{eq:test}. On the limiting
+excluded set we will obtain the Hessian inequality for every
+tangent when the differential is spacelike and the wall sign holds
+at boundary contacts. We combine the tests at a product minimum.
+
+\step{Step 1. First contact.}
+For the neighborhood radius $\eta$ in \eqref{eq:game}, use
+\lem{lem:profiles}(1) with localization tolerance less than $\eta/4$.
+Set $a_1=b_1$ and add $\theta(\psi_0(x)+\psi_0(y))$ to $\Phi$
+for fixed sufficiently small $\theta>0$. Continue to denote the
+result by $\Phi$. By the wall derivative of distance and radial
+monotonicity, $-\Phi$ has strictly negative outward derivative in
+each variable at wall contacts of the zero level. The perturbed
+function is positive on $F$ paired with points at distance at least
+$\eta$ from $F$ in the output slab, and negative at the pair of
+equal specified middle points.
+
+Suppose the middle point is lost along a sequence $h\downarrow0$.
+The sets $L_j^h=\overline{(\R\times D)\setminus A_j}$ are compact
+in $[-a,a]\times D$ and increasing. Off $L_0^h$, every point of
+$L_j^h$, $j\ge1$, has for \emph{every} direction at least one successor
+in $L_{j-1}^h$. This follows on the open complement from
+\eqref{eq:game} and on its closure by approximating directions and
+passing to a fixed sign along a subsequence. The set $L_0^h$ is
+independent of $h$ and is separated from $F$ as above.
+Choose the first $j=j(h)$ for which $L_j^h$ is nonempty and
+$\min_{F\times L_j^h}\Phi\le0$. Such a $j$ exists because the
+middle point is eventually excluded for this $h$. The minimum is at least $-Ch$.
+Indeed a minimizing second point lies off $L_0^h$ and has a successor
+at distance $O(h)$ in the preceding set. Passing to a Hausdorff limit
+$L$ of $L_{j(h)}^h$, we obtain
+\begin{equation}\label{eq:firstcontact}
+                          \min_{F\times L}\Phi=0 .
+\end{equation}
+Near a minimizing pair the input time is interior and the output
+point avoids the initial excluded set.
+
+\step{Step 2. The maximum property of $L$.}
+Near that output point, let $S$ have a local maximum on $L$ with
+spacelike differential and with $\pnu S<0$ at a wall contact. Then
+\begin{equation}\label{eq:alltan}
+ \Hess S[k_w,k_w]\le0
+        \quad\text{for every unit } w\text{ with }dS(k_w)=0 .
+\end{equation}
+First make the maximum strict by subtracting a small squared distance.
+Maximizers on $L_{j(h)}^h$ in a compact patch converge to the contact.
+For each specified tangent, choose unit directions at these points
+converging to $w$ and \emph{exactly} tangent to the test there.
+This is possible by the spacelike inequality and the implicit function
+theorem on the sphere. One of the two successors stays in
+$L_{j(h)}^h$. Projection, if needed, increases $S$ by the strict wall
+sign. Hence the unprojected endpoint value cannot exceed the maximum.
+The first derivative in the geodesic Taylor expansion is zero, so
+either sign gives the required second derivative bound. Let the
+strictifying perturbation tend to zero. The proof also applies at
+$|s|=a$ since $S$ is ambient.
+
+\step{Step 3. The joint second derivative.}
+We use the elliptic theorem on sums of Crandall, Ishii and Lions
+\cite[Theorem~3.2, (3.8)]{CIL} in the following form. For two locally
+compact subsets of Euclidean spaces and a $C^2$ function $\Phi$ with
+a relative minimum on their product, put $H_\Phi=D^2\Phi$ at the
+minimum. For each $\tau>0$ there are symmetric matrices $X,Y$ with
+\begin{equation}\label{eq:cil}
+ \begin{gathered}
+ (d_1\Phi,X),\ (d_2\Phi,Y)\quad\text{closed upper second jets
+ of zero on the respective sets},\\
+           \operatorname{diag}(X,Y)\le H_\Phi+\tau H_\Phi^2 .
+ \end{gathered}
+\end{equation}
+This is the cited theorem applied to two identically zero functions.
+Appendix~\ref{app:sums} derives this special case.
+An upper jet $(p,Q)$ means that for displacements $h'$ in the set,
+$0\le p\cdot h'+Q[h',h']/2+o(|h'|^2)$. Closed jets are limits at
+nearby points. Thus the \emph{negative} jet is used in a maximum
+test, first subtracting a small positive squared distance from the
+negative quadratic and then passing to limits.
+
+Apply \eqref{eq:cil} at \eqref{eq:firstcontact} in separate normal
+coordinates, so $H_\Phi$ is the product covariant Hessian there.
+The Christoffel corrections at nearby points tend to zero, and the
+strict wall signs persist whenever required. Since $d_1\Phi\ne0$,
+\eqref{eq:test} and compactness of directions give some tangent
+$k_v$ with $X[k_v,k_v]\ge0$. By \lem{lem:profiles}, $d_2\Phi$ is
+spacelike. Hence \eqref{eq:alltan} gives $Y[k_w,k_w]\ge0$ for
+every tangent at the second point, since each can be approximated
+at the nearby jets. Choose $\lambda,w$ from \eqref{eq:pair}. On
+$(\lambda k_v,k_w)$ the left side of the matrix inequality is
+nonnegative and the right side strictly negative for small enough
+$\tau$. The uniform strict margin and the bound on $\lambda$ allow
+for dependence of the jets on $\tau$. This contradiction proves
+the proposition.
+\end{proof}
+

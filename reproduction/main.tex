@@ -1,0 +1,97 @@
+% Both diagrams use TikZ. No EPS conversion or shell access is needed.
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\input{unicode.tex}
+\usepackage[a4paper,left=28mm,right=28mm,top=25mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usepackage[bookmarksnumbered=true,unicode=true,hidelinks]{hyperref}
+\usepackage{bookmark}
+\hypersetup{pdftitle={Robust wave observability for time-dependent potentials and the geometry of invisible solutions},pdfauthor={Haibo Lu},pdfsubject={Hyperbolic equations and control}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\setlist[enumerate,1]{label=\textup{(\arabic*)},ref=\arabic*,leftmargin=*}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{construction}[theorem]{Construction}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\into}{\hookrightarrow}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Hess}{\operatorname{Hess}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\II}{\mathrm{II}}
+\newcommand{\pnu}{\partial_\nu}
+\newcommand{\pin}{\partial_{\mathrm{in}}}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\id}{\mathrm{Id}}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\pair}[2]{\langle #1,#2\rangle}
+\newcommand{\step}[1]{\par\noindent\textbf{#1}\enspace}
+\newcommand{\secname}[1]{Section~\ref{#1}}
+\newcommand{\thm}[1]{Theorem~\ref{#1}}
+\newcommand{\lem}[1]{Lemma~\ref{#1}}
+\newcommand{\prop}[1]{Proposition~\ref{#1}}
+\newcommand{\cor}[1]{Corollary~\ref{#1}}
+\newcommand{\defn}[1]{Definition~\ref{#1}}
+\begin{document}
+\title[Robust wave observability]{Robust wave observability for time-dependent potentials and the geometry of invisible solutions}
+\author{Haibo Lu}
+\address{Shanghai Institute of Technology}
+\date{30 December 2026}
+\begin{abstract}
+We study displacement observation for waves on compact Riemannian manifolds of dimension at least two with empty or weakly convex Dirichlet boundary. We characterize when one open subregion with closure in the observation region gives uniform estimates on every bounded family of measurable time-dependent potentials. The criterion consists of four strict linear inequalities on a smooth function. If it fails, each compact subregion misses a nonzero smooth real wave with potential within $e^{-cN}$ of $N^2$ in a prescribed $C^k$ norm for all large $N$. We determine exact times outside interior Euclidean convex bodies. Connected windows on the unit disk that meet the circle and contain a central disk of radius $a$ in their convex hull have worst time $\pi/a+O(1)$ as $a\downarrow0$. For Euclidean windows satisfying the criterion and missing a ball, the logarithm of the worst cost grows as $M^{2/3}$ for potential bound $M$, even under either sign restriction.
+\end{abstract}
+\maketitle
+\input{sections/intro}
+\input{sections/alternative}
+\input{sections/propagation}
+\input{sections/geometry}
+\input{sections/fronts}
+\input{sections/correction}
+\input{sections/packets}
+\input{sections/rank}
+\input{sections/core}
+\input{sections/assembly}
+\input{sections/transfer}
+\input{sections/convex}
+\input{sections/disk}
+\input{sections/cost}
+\input{sections/discussion}
+\appendix
+\input{sections/jets}
+\input{sections/comparison}
+\input{sections/layers}
+\input{sections/references}
+\end{document}

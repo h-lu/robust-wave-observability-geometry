@@ -1,0 +1,325 @@
+\section{Approximate waves along the sides}\label{sec:packets}
+We call each approximate field along a side a \emph{side column}.
+We construct groups of these columns for \lem{lem:choose}.
+Each column is localized by the increase
+of a defining function along a tangent geodesic. This permits a
+real phase, with a second, reflected phase near a Dirichlet wall.
+We prove the defect estimate in \eqref{eq:colbound} here and the
+jet assertion in \secname{sec:rank}.
+
+\subsection{Scales and the local assertion}
+Use the geometry of \prop{prop:realize}, with a small additional
+time interval for the constructions. Let $N$ be a large real number
+and put
+\begin{equation}\label{eq:scales}
+ p=12,\qquad L=\kappa N,\qquad
+ H_i(z)=
+ \begin{cases}\exp(-L D_i(z)^{-p})& D_i(z)>0,\\
+ 0& D_i(z)\le0,\end{cases}
+ \qquad H=\sum_i H_i .
+\end{equation}
+We take $0<\kappa<1$ small after prescribing a finite number of
+error powers. The coefficient $V_0$ is smooth and real and satisfies
+\begin{equation}\label{eq:vpoly}
+                    |\nabla^l V_0|\le C_l N^{C(l+1)},\quad l\ge0 ,
+\end{equation}
+with exponents independent of $\kappa$. In the stationary construction
+$V_0=N^2$. Let $\bar r$ be the distance to the physical wall capped
+at a fixed small positive collar radius, or one on a closed manifold.
+
+At a center $z_0=(t_0,x_0)$ in $U$, including possible wall points,
+choose an active branch $D_i$ and write
+\begin{equation}\label{eq:mu}
+ d_0=d_*(z_0),\qquad \delta=\min(d_0,\delta_0),\qquad
+                  \mu=e^{\kappa^2 N} N/\delta ,
+\end{equation}
+where $\delta_0<1$ is a sufficiently small fixed cap.
+The distinction between $L=\kappa N$ and the term $\kappa^2 N$
+in $\log\mu$ will be used in \eqref{eq:budget}. For any fixed
+finite list of powers of $\mu$, we first take $\kappa$ small and
+then $N$ large. The all-order extension at fixed $N,\kappa$ is a
+separate step in \secname{sec:assembly}.
+
+For part (1) of \prop{prop:realize} use centers with $d_0\le\delta_0$.
+For part (2) fix $0<a_4<a$ and use the centers with $m(x_0)\le a_4$.
+On the enlarged slab we keep $|t|< b+a/2$. Thus
+$m(x_0)>-b-a/2$ for the latter centers. By \eqref{eq:spatialcond}
+the same strict tangent and wall bounds are available there even at
+heights $d_0\ge\delta_0$. All chart and direction choices in what
+follows are uniform by compactness of the corresponding closed bands
+and \eqref{eq:sides}.
+
+\begin{lemma}\label{lem:packet}
+At each such center there is a group of at most $C\mu^C$ smooth
+real Dirichlet fields, supported in a ball of radius $C\delta^2$
+and in $d_0/2<D_i<2d_0$. They satisfy
+\begin{equation}\label{eq:colbound}
+ \begin{aligned}
+ |\nabla^l f|&\le C_l H_i\mu^{C_l},\\
+ |\nabla^l(P-V_0) f|&\le C_{l,J} H_i(\bar r/\mu)^J .
+ \end{aligned}
+\end{equation}
+In a ball of radius $\mu^{-C_0}$ at the center, at each point with
+$\bar r>0$, their two-jets divided by $H_i$ map onto the retained
+rows after deletion of one specified pure spatial second derivative
+in an orthonormal frame. A right inverse on these rows costs at most
+$C(\mu/\bar r)^{C_0}$. Near the wall we may omit the second normal
+derivative.
+
+The first bound holds for each fixed $l$. The second holds uniformly
+for any prescribed finite list of $l,J$ by choosing $\kappa$ small
+enough and then $N$ large. For fixed such $N,\kappa$ it holds for
+all $l,J$, with constants allowed to depend on $N,\kappa$.
+The exponents in the first bound, group size, radius and inverse
+can be fixed before specifying the finite list.
+\end{lemma}
+
+The distinction between finite uniform estimates and all orders at
+fixed $N$ is needed for the $C^k$ estimate and smooth extension,
+respectively.
+
+\subsection{Direct and reflected phases}
+Write $D'=D_i$. At the center choose a tangent $(\epsilon,v)$ from
+the end of \secname{sec:fronts}, and allow its spatial direction to
+vary in a spherical ball of radius $\mu^{-B}$ with $B=p+10$.
+For a direction in this ball use a real phase
+\begin{equation}\label{eq:rayphase}
+ \varphi=-\epsilon t+\phi(x),\qquad |d_x\phi|=1 .
+\end{equation}
+One may take signed distance to a small hypersurface obtained by
+exponentiating the perpendicular hyperplane at $x_0$, with the chosen
+normal. The normal geodesic coordinates give smooth dependence on
+positions and directions and bounded derivatives on uniform charts
+in the extension. The raised covector $(d\varphi)^\sharp$ generates
+a geodesic flow with time speed $\epsilon$. Write $(a',y)$ for signed
+travel and the spatial label at $t=t_0$, with label $0$ at $x_0$.
+These are smooth coordinates with uniformly bounded derivatives and
+inverse derivatives on small fixed patches.
+
+For $|a'|,|y|\le C\delta^2$ the height $D'$ stays between
+$d_0/2$ and $2d_0$. The tangent Hessian bound and Taylor's formula
+on the geodesics imply
+\begin{equation}\label{eq:tangentrise}
+ D'(a',y)-D'(0,y)\ge c(a')^2-C(|y|+\mu^{-B})|a'|.
+\end{equation}
+Use the transverse profile
+\begin{equation}\label{eq:profiledata}
+ b_0(y)=H_i(0,y)\exp(-C_1 L d_0^{-p-1}|y|^2).
+\end{equation}
+Here $H_i(0,y)$ is evaluated at travel zero, in the extended chart
+if needed. By the mean value theorem for $-D'^{-p}$, completing the
+square in \eqref{eq:tangentrise} and taking $C_1$ large gives
+\begin{equation}\label{eq:directdecay}
+ b_0(y)\le C H_i(a',y)
+       \exp\big(-cL d_0^{-p-1}((a')^2+|y|^2)\big).
+\end{equation}
+In this estimate $L d_0^{-p-1}\mu^{-2B}=o(1)$. Each derivative of
+order $l$ of $b_0$ is bounded by $C_l\mu^{C(l+1)} b_0$.
+Use data $b_0$ multiplied by a transverse cutoff supported in
+$|y|\le c_y\delta^2$, equal to one in half that ball. Differentiated
+data satisfy the same bounds relative to the original $b_0$.
+
+
+For $\bar r(z_0)\ge c_0\delta^2$ use a direct tube entirely at
+distance at least $c_0\delta^2/2$ from the wall. Take both lengths
+of signed travel and the transverse radius to be sufficiently small
+fixed multiples of $\delta^2$. The small $c_0>0$ is fixed by the
+following construction.
+
+When $\bar r(z_0)<c_0\delta^2$ the direct direction points transversely
+inward. The lines with transverse labels in the support meet the wall
+at smooth travel parameters $a_b(y)$ with $|a_b(y)|\le\delta^2/8$
+if $c_0,c_y$ are small enough. This follows by the implicit function
+theorem and the uniform normal component. Their space-time feet on
+the wall form another section with label $y$ and bounded smooth
+coordinate changes, since both sections are transverse to the flow.
+For the direct branch use travel $a'=a_b(y)+w$, $w\ge0$, from that
+section, prescribing the cut-off data $b_0(y)$ at the wall.
+Formula \eqref{eq:profiledata} makes sense even if the point of
+travel zero for a label lies outside $D$.
+
+For the reflected phase $\varphi'$ prescribe the same boundary value,
+the same tangential differential and the opposite normal differential.
+To see existence, take the spatial unit covector with these data at
+each foot, move by geodesics in the negative of its raised direction
+for travel $w'\ge0$, and assign the initial spatial phase minus $w'$.
+Transversality gives a smooth coordinate chart. First variation along
+each geodesic gives the assigned differential, transported parallel
+along it. Indeed the derivative against variations of the foot is
+constant along this unit speed family, since the variation of the
+squared speed is zero. Restoring $-\epsilon t$ gives a null phase
+with the same uniform bounds as \eqref{eq:rayphase}.
+
+At the foot write $k=(\epsilon,v)$ for the direct velocity.
+For increasing $w'$ the reflected velocity is
+$k'=-k+2\langle v,-\nu\rangle(0,-\nu)$. Hence
+\[
+ dD'(k')=-dD'(k)+2\langle v,-\nu\rangle\pin D'\ge c>0
+\]
+by near tangency of $k$, transverse incidence and $\pin D'>0$.
+This derivative stays positive through travel $2\delta^2$ for small $\delta_0$.
+Using \eqref{eq:directdecay} at the foot and then the mean value
+theorem along the reflected ray gives
+\begin{equation}\label{eq:refldecay}
+ b_0(y)\le C H_i(z)\exp\big(
+          -c L d_0^{-p-1}(a_b(y)^2+|y|^2+w')\big).
+\end{equation}
+Use a smooth travel cutoff on each wall branch, equal to one through
+$\delta^2/2$ and zero from $\delta^2$ onwards. In an interior tube
+use the corresponding shorter cutoffs on both ends. On their derivative
+supports the two estimates give a gain of at least
+\begin{equation}\label{eq:endgain}
+              \exp(-c L\delta^{3-p}).
+\end{equation}
+For $d_0\ge\delta_0$ this uses only a fixed positive multiple of $L$
+in the exponent, by boundedness of $d_0$ and fixed cap, with $c$
+decreased accordingly.
+
+
+\subsection{Transport and truncation}
+With $\lambda=\mu^A$ for a fixed large $A$, vary a dilation
+$s\in[1,2]$. On a branch with phase $\varphi$ form
+\begin{equation}\label{eq:wkb}
+ e^{is\lambda\varphi}\sum_{j=0}^{J}(is\lambda)^{-j}a_j,\qquad
+ \mathcal T a=2G(d\varphi,da)+(P\varphi)a,\quad
+ \mathcal T a_0=0,\quad
+ \mathcal T a_{j+1}=-(P-V_0)a_j .
+\end{equation}
+These are scalar transport equations on the labeled geodesics, with
+reverse travel for the reflected phase. The eikonal equation cancels
+the quadratic frequency term. At the initial section use the
+transverse data for $a_0$ and zero data for $j\ge1$. At a wall use
+opposite signs of the leading data for the two branches. Their
+phases agree on the wall, so the sum vanishes there exactly.
+The leading amplitude is the initial function times a real factor
+$1+O(\delta^2)$ from integrating the scalar zeroth order term.
+Each transport preserves the transverse support. Multiply by the
+travel cutoffs only after solving \eqref{eq:wkb}.
+
+Before travel cutoff the amplitudes on either branch satisfy
+\begin{equation}\label{eq:ampbound}
+              |\nabla^l a_j|\le C_{jl}\mu^{C_2(l+4j+1)}b_0(y)
+\end{equation}
+with $C_2$ independent of $A,j,l$. In fact the initial derivative
+bounds were proved after \eqref{eq:directdecay}. Each recursion
+takes at most two derivatives or multiplies by $V_0$, then integrates
+against a smooth factor on a bounded travel interval. In ray
+coordinates $b_0(y)$ is constant on that interval. Differentiating
+the integral and its upper limit uses no more than the indicated
+additional derivatives of the integrand, and \eqref{eq:vpoly}
+is absorbed by the increment $4C_2$ on taking $C_2$ large.
+Smooth coordinate changes in these fixed charts cost constants
+depending on the order.
+
+We detail the truncation to allow arbitrary smooth geometry. Choose
+$A>20C_2$, with a further lower bound in \secname{sec:rank}. For
+each fixed $j\ge1$, include that term only when $\mu\ge M_j$ with
+$M_j$ increasing to infinity. By \eqref{eq:ampbound} we may require
+the term without its exponential, through $j$ derivatives, to be
+bounded by
+$2^{-j}\mu^{-j(A-8C_2)} b_0(y)$ there. For any fixed higher derivative
+order the remaining finitely many small indices are bounded directly
+by \eqref{eq:ampbound}. If $J$ is the largest included index, the
+uncut residual is just
+\[
+        e^{is\lambda\varphi}(is\lambda)^{-J}(P-V_0)a_J .
+\]
+For all sufficiently large $J$ increase $M_J$ so that this residual
+and all its derivatives through $\lfloor J/4\rfloor$ are bounded
+by $\mu^{-J}b_0(y)$. Indeed each derivative on the exponential costs
+at most $\mu^A$ and \eqref{eq:ampbound} gives a strictly negative
+linear exponent after subtracting $AJ$. The bounds are uniform in
+the direction and dilation. The index is fixed for a whole column,
+so no derivative falls on a truncation index.
+
+It follows that, after travel cutoff, all fixed derivatives of order
+$l$ of a column cost at most $C_l\mu^{C_3(l+1)}H_i$. For its residual
+the corresponding bound is
+\begin{equation}\label{eq:resraw}
+ C_l H_i\,\mu^{C_3(l+1)}
+       \big(E_\infty(\mu)+e^{-c\kappa N\delta^{3-p}}\big),
+ \qquad E_\infty(\mu)\le C_j\mu^{-j}\quad(j\ge0).
+\end{equation}
+For example take $E_\infty=\mu^{-J}$ with the current largest index,
+enlarging fixed-order constants on the bounded ranges with $J<4l$.
+The second term follows from \eqref{eq:endgain} where a derivative
+hits a travel cutoff. Finally in derivatives scaled by $\lambda^{-1}$
+per order, the difference between the sum and the leading term,
+through any fixed order $l$, costs
+\begin{equation}\label{eq:leadingerror}
+                       C_l H_i\mu^{C'_l}/\lambda ,
+\end{equation}
+with $C'_l$ independent of $A$. This follows by separating $j<l+1$
+in \eqref{eq:ampbound}, summing the higher indices as above, and
+using bounded scaled derivatives of the exponential. In these estimates
+real and imaginary parts give separate real fields.
+
+\subsection{Making the defect flat at the wall}
+A small absolute error is insufficient very near the wall because the
+jet inverse will lose powers of the wall distance. We describe the
+normal correction also for later use on a cutoff of an interior
+solution. In inward normal coordinates $(x',r)$, with time included
+in $x'$, write
+\[
+          P-V_0=\partial_r^2+c(x',r)\partial_r+L_T(x',r,\partial_{x'})
+\]
+with tangential order at most two. Let $F$ be the residual of the
+trial column, and $E_0$ the parenthesis in \eqref{eq:resraw}.
+Prescribe $\partial_r^j f_{\rm add}|_{r=0}=\mathfrak b_j$ with
+$\mathfrak b_0=\mathfrak b_1=0$ and solve recursively for
+$\mathfrak b_{j+2}$ by imposing
+\[
+             \partial_r^j\big(F+(P-V_0)f_{\rm add}\big)|_{r=0}=0 .
+\]
+The leading coefficient is one. Tangential derivatives of order $l$
+of these data are bounded by
+\begin{equation}\label{eq:normaldata}
+      C_{jl} H_i(x',0)\,\mu^{C_4(j+l+1)}E_0 .
+\end{equation}
+Indeed each two additional normal orders require at most two
+tangential derivatives, or multiplication by a derivative of a
+coefficient in \eqref{eq:vpoly} with the remaining number of normal
+derivatives decreased accordingly. Induction with $C_4$ sufficiently
+large, using \eqref{eq:resraw} at the wall, gives \eqref{eq:normaldata}.
+All data are supported on the wall portion of the tube.
+
+Let $\chi_0$ be a fixed smooth cutoff equal to one near zero and
+supported in $(-1,1)$. Use the extension
+\begin{equation}\label{eq:borel}
+ f_{\rm add}=\sum_{j\ge2}\chi_0(r/\epsilon_j)\frac{r^j \mathfrak b_j(x')}{j!},
+ \qquad \epsilon_j=c_j\mu^{-C_5}.
+\end{equation}
+Choose $C_5$ large compared with $C_4,p$, then $c_j$ small.
+Through total order $\lfloor j/2\rfloor$ there remain at least
+$j/2$ powers of $\epsilon_j$ from the monomial and cutoff. Hence
+the terms through these orders are bounded by
+$2^{-j}\mu^{-j}H_i(x',0)E_0$. In each fixed higher order only finitely
+many lower degrees require the direct polynomial estimate. Thus
+\eqref{eq:borel} is smooth, has the prescribed jets, and costs at
+each fixed order at most $C_l\mu^{C_l}H_i(x',0)E_0$.
+The collars fit in the stated support bounds, and $H_i$ increases
+along these short inward normals by the strict wall sign.
+
+For the corrected residual all wall jets vanish. Integrating its
+$J$th additional normal derivative gives the extra factor $r^J$
+in a short wall tube, with only a change of the fixed polynomial
+power. Along the integration segment the same weight comparison
+holds by monotonicity wherever the tube contributes. For direct
+interior tubes use $\bar r\ge c\delta^2$ and pay an additional
+polynomial. The same extension argument applies with finitely many
+charts, using a partition in the wall variables on the prescribed
+jets before extending their sum.
+
+For any fixed $J'>0$ the cutoff gain in \eqref{eq:resraw} is bounded
+by $\mu^{-J'}$ after taking $\kappa$ sufficiently small and then $N$
+large. Indeed
+\begin{equation}\label{eq:budget}
+             \log\mu=\kappa^2 N+\log(N/\delta),\qquad
+          \delta^{3-p}=\delta^{-9}\ge c(1+|\log\delta|).
+\end{equation}
+For fixed $N,\kappa$ all powers are available as $\delta\downarrow0$.
+Together with the normal integration this proves \eqref{eq:colbound}.
+The normal correction \eqref{eq:borel} itself can be made smaller than any
+prescribed finite power of $\mu^{-1}$ relative to $H_i$ in any fixed
+finite list of derivatives, with this same order of choices.
+

@@ -1,0 +1,232 @@
+\section{Localized massive waves in the interior of the support}\label{sec:core}
+The side columns have small relative defect by \eqref{eq:colbound}
+because the height increases along a selected ray. Where the height
+is large there need be no such direction. For stationary supports
+we construct interior columns that solve the equation with potential
+$N^2$ exactly before the cutoff in \secname{sec:assembly}. A spatial
+heat factor localizes them even on a nonanalytic manifold.
+
+\subsection{A Gaussian off-diagonal estimate}
+Let $A=-\Delta_g$ as in \secname{sec:intro} and use intrinsic spatial
+distance. For $N\ge2$ define
+\begin{equation}\label{eq:heat}
+  C_N(t)=e^{-A/N}\cos(t\sqrt{N^2+A}),\qquad
+  S_N(t)=e^{-A/N}\frac{\sin(t\sqrt{N^2+A})}{\sqrt{N^2+A}} .
+\end{equation}
+They yield exact solutions of $(P-N^2)u=0$, smooth and with all powers
+of $A$ having zero boundary trace, by spectral expansion and elliptic
+regularity.
+
+\begin{lemma}\label{lem:heat}
+On a fixed bounded time interval, if $\|f\|_2\le1$ and $\supp f\subset E_0$,
+then for all fixed space-time derivative orders $l$,
+\begin{equation}\label{eq:gauss}
+ |\nabla^l(C_N(t)f)(x)|+|\nabla^l(S_N(t)f)(x)|
+ \le C_l N^{C(l+1)} e^{-cN\dist(x,E_0)^2}
+\end{equation}
+with $c>0$ independent of $l$.
+\end{lemma}
+
+\begin{proof}
+First include $j$ time derivatives and a factor $A^m$ in either
+multiplier. Denote by $F(\xi)$ the resulting scalar function at
+$A=\xi^2$. It is even and entire. For $\xi=s+i\eta$, $|\eta|\le N/2$,
+the square root with positive real part satisfies
+\[
+ |\Im\sqrt{N^2+\xi^2}|\le 2|s\eta|/N
+\]
+since its real part is at least $\sqrt{N^2-\eta^2}$. Integrating the
+cosine in time for the sine quotient if necessary gives
+\[
+ |F(s+i\eta)|\le C_{jm}(N+|s|)^{2m+j+1}
+                          \exp(-s^2/(2N)+C_T\eta^2/N).
+\]
+For the Fourier transform with kernel $e^{-ia\xi}$ shift the contour
+by $\eta=-c'N\operatorname{sgn}(a)\min(1,|a|)$ for small $c'>0$.
+The vertical edges tend to zero by the Gaussian bound. Integration
+on the shifted line yields
+\begin{equation}\label{eq:fouriertail}
+ |\widehat F(a)|\le C_{jm}N^{C(j+2m+1)}
+                      e^{-c_T N\min(a^2,|a|)} .
+\end{equation}
+By the spectral theorem,
+$F(\sqrt A)=(2\pi)^{-1}\int \widehat F(a)\cos(a\sqrt A)\,da$.
+The cosine has norm at most one and speed of propagation at most one.
+For the latter assertion integrate the free local energy identity over
+a shrinking distance ball. The moving face contributes nonpositive
+flux since $2|u_t\partial_n u|\le |u_t|^2+|\nabla u|^2$, and the
+Dirichlet face contributes zero. Equivalently use smooth monotone
+cutoffs of distance plus elapsed time, with $|\nabla\dist|\le1$
+almost everywhere, and pass to the limit. Approximation by smooth
+data supported in successively smaller enlargements gives the
+assertion for $L^2$ data. Thus on a region separated from $E_0$ by
+$R$, only $|a|\ge R$ contributes. The integral tail of
+\eqref{eq:fouriertail} gives the same polynomial bound in $L^2$
+times $e^{-c N R^2}$, since $R$ is bounded by the diameter of $D$.
+
+To pass to pointwise derivatives use balls or boundary half-balls
+of radius $1/N$. Let $m$ be the least integer with $2m>l+d/2$.
+Take a smooth spatial function $v$ with
+$A^i v|_{\partial D}=0$ for $0\le i<m$ when a wall is present.
+On a smaller chart we have
+\begin{equation}\label{eq:ell}
+ |\nabla_x^l v(x)|\le C_l N^{l+d/2}
+       \sum_{i=0}^{m}N^{-2i}\|A^i v\|_{L^2(B(x,C_l/N)\cap D)} .
+\end{equation}
+Indeed rescale by $N$, apply the interior or zero-Dirichlet elliptic
+estimate on nested charts successively to $A^i v$, and use Sobolev
+embedding. The local estimate used here bounds $H^{j+2}$ on an
+inner patch by the $H^j$ norm of the rescaled operator on the
+outer one and the $L^2$ norm of the function. In a flattened chart
+the constants are uniform by uniform ellipticity and bounded
+coefficient derivatives. One obtains the first derivative bound by
+testing against a cut-off copy of the function. Applying tangential
+difference quotients to the divergence equation and testing with
+their cut-off copies gives all derivatives with at most one normal
+index at the next order, moving one tangential difference onto the
+test if needed. Commutators have a derivative on a smooth coefficient
+and involve only previously bounded derivatives. The equation solved
+for the second normal derivative gives the remaining derivatives
+successively in order of normal degree. In the interior all directions
+are available. This proves the local estimate by induction, with the
+homogeneous traces needed at each iteration. We use the $L^2$ bound
+with the time derivatives already included. Replacing $R$ by
+$(R-C_l/N)_+$ costs at most
+a halving of $c$ and fixed factors. This proves \eqref{eq:gauss}.
+\end{proof}
+
+
+\subsection{Compatible data spanning the retained two-jet rows}
+We next show that the heat factor in \eqref{eq:heat} leaves enough
+freedom for \lem{lem:choose}, with a polynomial loss at the wall.
+Let $\Phi_0$ be a fixed smooth spatial function and put
+$Q_0=e^{\kappa N\Phi_0}$. Set $\mu_0=N e^{\kappa^2 N}$.
+
+\begin{lemma}\label{lem:core}
+For each sufficiently small fixed $\kappa>0$ and all large $N$
+there are at most $C_\kappa N^{C}$ real Dirichlet waves $f_{\rm col}$
+solving $(P-N^2)f_{\rm col}=0$ on the fixed slab such that
+\begin{equation}\label{eq:corebounds}
+ |\nabla^l f_{\rm col}|\le C_{l,\kappa}\mu_0^{C(l+1)}Q_0 .
+\end{equation}
+At every point with $\bar r>0$ their two-jets divided by $Q_0$
+map onto all rows except the omitted pure time second derivative,
+with a right inverse of norm at most $C_\kappa(\mu_0/\bar r)^C$.
+The exponents are independent of $\kappa$.
+\end{lemma}
+
+\begin{proof}
+We construct local data before applying the spectral multipliers.
+In a wall collar it is essential to use the compatibility equations
+before estimating perturbations of those data.
+
+\step{Step 1. Local data.}
+Use spatial patches of diameter at most $\kappa$.
+Away from the wall take coordinate polynomials through degree two,
+cut off to the patch and unaltered on a smaller chart. At the wall
+use coordinates $(y,r)$ with $y$ now spatial tangential variables.
+Use the spatial version of the factor preceding \eqref{eq:normal},
+\[
+ \mathcal J(y,r)=\exp\left(\tfrac12\int_0^r(\Delta_g r)(y,s)\,ds\right),
+ \qquad \mathcal J\Delta_g\mathcal J^{-1}=\partial_r^2+L(r),
+\]
+with $L(r)$ a spatial tangential operator.
+For conjugated data $f$, vanishing of the traces of all powers
+starting with order zero gives
+\begin{equation}\label{eq:compat}
+      f=0,\qquad f_{rr}=0,\qquad
+                 \partial_r^4 f=-2L'(0)\partial_r f\quad(r=0).
+\end{equation}
+The last equality follows by expanding $(\partial_r^2+L(r))^2 f$
+at zero. At every subsequent step the highest even derivative has
+coefficient one and all others have smaller normal order. Thus we
+may prescribe odd derivatives freely and determine the even ones
+recursively.
+
+For each pair $(j,m)=(1,2),(3,1),(5,0)$ prescribe
+$\partial_r^j f|_{r=0}$ successively as each tangential monomial
+of degree at most $m$, cut off to the chart and unchanged on the
+smaller patch. In each prescription set all other odd derivatives
+to zero. The resulting jets
+are smooth and supported in the chosen wall patch. They are realized
+by a series as in \eqref{eq:borel}, now choosing the widths simply
+so that each term of sufficiently large degree $j$ has norm below
+$2^{-j}$ through $\lfloor j/2\rfloor$ derivatives. After inverse
+conjugation the data are smooth, supported in the patches, and in
+the domains of all powers of $A$.
+
+\step{Step 2. Recovering the rows at small distance.}
+At a time of prescription, displacement must supply value and spatial
+derivatives through order two, and velocity value and spatial derivatives
+through order one. For displacement write $g_j(y)=\partial_r^j f(y,0)/j!$,
+so $g_4=-L'(0)g_1/12$. From rows at $r>0$ we recover, up to $O(r)$
+errors,
+\begin{equation}\label{eq:recover}
+       g_1,\ \partial_y g_1,\ \partial_y^2 g_1,\quad
+                      g_3,\ \partial_y g_3,\quad g_5 .
+\end{equation}
+Here and below the bounds are uniform on bounded sets of compatible
+functions in $C^{10}$.
+
+In detail, $f_{yy}/r$ gives $(g_1)_{yy}$ up to $O(r^2)$.
+The two rows $f_y/r,f_{yr}$ for the powers $j=1,3$ have coefficient
+columns $(1,j)^\top r^{j-1}$. Inversion gives $(g_1)_y,(g_3)_y$
+with errors $O(r^3),O(r)$, respectively, since the next term is of
+order $r^3$ in these rows. The three rows $f/r,f_r,r f_{rr}$ have
+coefficient columns
+\[
+                        (1,j,j(j-1))^\top r^{j-1}.
+\]
+For $j=1,3,5$ the constant matrix before scaling the columns is
+invertible. Ignoring $j=4$ initially gives $g_1$ up to $O(r^3)$.
+We can thus estimate $g_4$ from $g_1$ and its recovered derivatives
+up to $O(r^2)$. Subtract its contribution in the three rows. The
+error there is $O(r^5)$, including the Taylor remainder starting at
+$j=6$. Inversion gives $g_5$ up to $O(r)$ and the lower coefficients
+with at least this accuracy. For velocity use $f/r,f_r$ with
+$j=1,3$ and $f_y/r$ to recover $g_1,g_3,(g_1)_y$. All operations
+are linear in the rows with size $O_\kappa(r^{-C})$.
+
+The prescribed polynomial data span \eqref{eq:recover} and the
+velocity list separately, uniformly on the smaller closed patches.
+The recovered rows therefore have full rank for small $r>0$.
+Use finitely many boundary patches first and then cover the remaining
+compact spatial region by the interior patches. Norm constants and
+collar sizes may depend on $\kappa$ but the powers of $r^{-1}$ do not.
+
+
+\step{Step 3. Exact evolution and weighting.}
+Take times $t_i$ in a mesh of spacing at most $N^{-D_0}$ with
+$O(N^{D_0})$ points. For each datum $f$ use both
+\[
+                   C_N(t-t_i)f,\qquad S_N(t-t_i)f .
+\]
+At $t=t_i$ their displacement and velocity lists are separate and
+equal to heat-smoothed data in the corresponding slots. For fixed
+$\kappa$ these converge in $C^{10}$ to the chosen data, by convergence
+in the domains of all powers of $A$ and the elliptic estimates of
+\lem{lem:heat}. For $|t-t_i|\le N^{-D_0}$ the additional change of
+both lists in $C^{10}$ tends to zero by \eqref{eq:gauss}, choosing
+$D_0$ large independently of $\kappa$. All time slices remain
+compatible. Hence Step 2 applies uniformly to the perturbed data,
+first on a small fixed collar and then on its compact complement.
+This gives the asserted rank before weighting at every positive
+wall distance. The argument does not multiply an absolute approximation
+error by an arbitrarily large inverse power of $r$.
+
+Finally choose a point $y_i$ of the spatial patch for each column
+and multiply that column by $e^{\kappa N\Phi_0(y_i)}$.
+If $R$ is the distance to its support at prescription before heat
+smoothing, the weight ratio relative to $Q_0(x)$ in
+\eqref{eq:gauss} costs at most
+\[
+ \exp\big(N(\kappa\|\nabla\Phi_0\|_\infty(R+\kappa)-cR^2)\big)
+                         \le e^{C_1\kappa^2 N}.
+\]
+For inversion use the patch containing $x$, so
+$\dist(x,y_i)\le\kappa$ and the inverse ratio also costs at most
+$e^{C_2\kappa^2 N}$. The constants $C_1,C_2$ are independent of
+$\kappa$. These are fixed powers of $\mu_0$, giving
+\eqref{eq:corebounds} and the inverse estimate.
+\end{proof}
+

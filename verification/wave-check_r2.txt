@@ -1,0 +1,16 @@
+R01 ball, R=1, L^2=4, T=2. Free/full, all balls/full, all balls/margin: (False, False, False)
+R01 equilateral, R=1, L^2=3, T=2. Free/full, all balls/full, all balls/margin: (True, True, False)
+R01 P(a*carrier)/carrier=P(a) for a general amplitude translated along this unit line.
+R02 line e=(3/5,4/5). Interior contact derivatives 0,-2. Top t and bottom -t give +1,-1.
+R04 cos, sigma=1. Initial factor/first derivative 1,0. Normalized curvature=-1. Cutoff identity and range endpoints verified.
+R04 cosh, sigma=-1. Initial factor/first derivative 1,0. Normalized curvature=1. Cutoff identity and range endpoints verified.
+R04 unshifted half-odd-integer phase at -1 checked in units of pi.
+R03 endpoint gain minus the limiting mesh loss = 13/10 in units of zeta*h^2.
+R07 nine rational normalizations and generator splits, including G4 alone, match.
+R20 Taylor jets: D4=2 L1 g1, D5=(L0^2+3 L2)g1.
+R20 numerator orders 0..4 vanish, order 5 is (L0^2/45-L2/10)g1.
+R17 cos(2 alpha) alone has zero wave projection. Its product gives A/2 times
+    cos(alpha) in case 1 and cos(alpha)+cos(3 alpha) in case 2, at three amplitudes.
+R22 diagram angles 125 + 55 degrees, y>0, z<-D0, x inside circle, P0 at cut endpoint.
+    D0 is exaggerated. The schematic does not supply data for the estimates.
+R2 affected controls complete. No inference of a uniform analytic estimate from samples.

@@ -1,0 +1,272 @@
+\section{Strictly curved sides and nested spatial fronts}\label{sec:fronts}
+We now use both successors of each segment to prevent an exposed end.
+This produces an open set on which to build the solution. In the
+stationary problem we need a stronger property throughout a band of
+levels, since the solution in the interior of the set will be cut off
+in space alone.
+
+\begin{definition}\label{def:sides}
+Let $D_i$ be finitely many smooth real functions on a time slab times
+$D$, let $d_*=\max_i D_i$, and put $U=\{d_*>0\}$. A branch is active
+where $D_i=d_*$. We require at each active zero $D_i=d_*=0$ that
+\begin{equation}\label{eq:sides}
+ \begin{gathered}
+ |d_xD_i|>|\partial_tD_i|,\qquad
+ \exists\,v,\quad |v|=1,\quad dD_i(k_v)=0,\quad
+                        \Hess D_i[k_v,k_v]>0,\\
+ \pin D_i>0,\qquad v_{\rm in}\ne0\quad\text{at the wall}.
+ \end{gathered}
+\end{equation}
+Here $\pin=-\pnu$ and $v_{\rm in}=\langle v,-\nu\rangle$.
+We call the sets cut out by such functions admissible. The
+differential inequalities refer to each active branch separately.
+\end{definition}
+
+The following proposition gives the two support geometries. All
+neighborhoods are relative to the physical space.
+
+\begin{proposition}\label{prop:front}
+Suppose that $F$ is a witness containing $(0,x_0)$.
+\begin{enumerate}
+\item In any open neighborhood of $F$ in $\R\times D$ there is,
+on a slightly enlarged closed time slab, an admissible $U$ with
+$(0,x_0)\in U$ and $\{d_*\ge0\}$ contained in the neighborhood.
+\item If $F\subset J\times K$ for a compact spatial $K$, then in
+any open $O\supset K$ there exist $a>0$ and a finite maximum
+$m=\max_i m_i$ of smooth spatial functions such that
+\begin{equation}\label{eq:spatialfront}
+       m(x_0)>a,\qquad \{m\ge-b-a\}\subset O.
+\end{equation}
+At every $-b-a\le m=m_i\le a$,
+\begin{equation}\label{eq:spatialcond}
+ \begin{gathered}
+ |dm_i|>1,\qquad \exists\,v,\quad |v|=1,\quad dm_i(v)=-1,\quad
+                         \Hess_g m_i[v,v]>0,\\
+ \pin m_i>0,\qquad v_{\rm in}\ne0\quad\text{at the wall}.
+ \end{gathered}
+\end{equation}
+In particular $d_*=|t|+m(x)$, with branches $\pm t+m_i(x)$,
+gives an admissible $U$ on any slightly enlarged slab
+$|t|\le b+\sigma$, $0<\sigma<a$.
+\end{enumerate}
+\end{proposition}
+
+\subsection{Envelopes of short segments}
+The two constructions share the same finite covering argument.
+Apply \prop{prop:game} in a small neighborhood of $F$. Write
+$a_g$ for the terminal half-time in \eqref{eq:game}. We then
+choose a fresh comparison from \lem{lem:profiles}. Its input time
+$t$ at $\Phi\le0$ and its output time $s$ have the following ranges.
+\[
+\begin{array}{c|c|c|c}
+ \text{part of \prop{prop:front}} & a_g & \text{input }t & \text{output }s\\ \hline
+ (1) & b & |t|<b & |s|\le b_1,\quad b_1>b\\
+ (2) & b_+>b & |t|<b_+ & -c_0\le s\le b+c_0
+\end{array}
+\]
+In (1) the comparison enlarges the output slab while keeping $t$
+close to $s$. In (2) we first choose $b_+$ as allowed by
+\prop{prop:game}, then use $\rho_s>0$ to invert levels in $s$.
+Both comparisons localize in space. We choose $h$ last.
+
+For a retained state $(t_i,x_i)\in A_\infty$, $|t_i|<a_g$,
+choose a direction $v_i$ with both successors retained. Define
+\begin{equation}\label{eq:tubes}
+ \begin{aligned}
+  X_i(t)&=\exp_{x_i}((t-t_i)v_i),\\
+  D_i(s,y)&=\max_{|t-t_i|\le h}
+  \{\rho(t,s)-\ell(X_i(t),y)-\theta\psi_0(y)
+                                +\zeta(h^2-2(t-t_i)^2)\}.
+ \end{aligned}
+\end{equation}
+Here $t_i$ is fixed, $t$ varies along the segment and $s$ is the
+time at which we evaluate the branch. We use the geodesic in the
+extension without projection. Choose
+$\theta>0$ small, then $\zeta>0$ small enough for the perturbation
+conclusions of \lem{lem:profiles}. The wall term is absent on a closed
+manifold. There exists $\gamma>0$ such that every nonnegative candidate
+inside the braces has $|t|<a_g-3\gamma$ and is in the short distance
+region. These choices are uniform for small $h$.
+
+Select a finite net in $A_\infty\cap\{|t_i|\le a_g-\gamma\}$, including
+the specified middle point, with mesh $\delta_h<\zeta h^2/10$.
+If an endpoint $t=t_i\pm h$ contributes a nonnegative value, the
+projected successor belongs to the compact set covered by the net.
+Choose a state $(t_j,x_j)$ within $\delta_h$ of it and use the
+\emph{same} $t$ in $D_j$. By \eqref{eq:proj},
+\[
+ \ell(X_j(t),y)\le\ell(\Pi X_i(t),y)+2\delta_h
+                 \le\ell(X_i(t),y)+2\delta_h .
+\]
+The last term of \eqref{eq:tubes} increases from $-\zeta h^2$ to
+at least $\zeta h^2/2$. Thus the endpoint cannot give a maximum
+at an active zero of $D_*=\max_i D_i$. The quadratic gain
+would not in general absorb a projection loss of order $h$,
+as in the annulus following \eqref{eq:proj}.
+
+At any such zero, the maximizing parameter of the active branch is
+interior. The entire short segment is in the region of convexity of
+$\ell(\cdot,y)$ along geodesics, by the localization at the maximum
+and smallness of $h$. Strict concavity in $t$ gives uniqueness and
+smooth dependence of the maximizer. The first derivative in $t$
+is zero, precisely the first tangency in \lem{lem:profiles} for the
+perturbed comparison. Thus $dD_i$ is spacelike and annihilates $k_w$
+from \eqref{eq:pair}. To estimate its Hessian, move the second point
+along the geodesic with velocity $k_w$ and the input parameter with
+speed $\lambda$. The trial value in braces agrees with $D_i$ at
+the contact and is bounded above by it nearby. Its second derivative
+is positive by \eqref{eq:pair}. Thus $\Hess D_i[k_w,k_w]>0$.
+At an output wall point,
+\[
+ \pin D_i=\partial_{\nu_y}\ell(X_i(t),y)+\theta\ge\theta-Ch>0 .
+\]
+Here $\partial_{\nu_y}\ell(x_i,y)\ge0$ and $\ell$ has fixed smooth
+bounds. Every inequality in \eqref{eq:sides} except possibly
+transversality has been obtained.
+
+
+\subsection{Smoothing the branches and inverting the levels}
+The local smoothness at active zeros is sufficient to obtain a finite
+family of globally smooth defining functions. We first work without
+the condition $v_{\rm in}\ne0$, leaving clearance for a perturbation.
+
+\begin{proof}[Proof of \prop{prop:front} up to transversality]
+\textbf{(1)}
+Take a closed output slab slightly smaller than $[-b_1,b_1]$ and still
+strictly larger than $J$. For the net in \eqref{eq:tubes} the open set
+\[
+             \{D_*>0\}=\bigcup_i\{D_i>0\}
+\]
+contains $(0,x_0)$ by taking $t=0$ at the middle state.
+To keep $\{D_*\ge0\}$ in the prescribed neighborhood, choose
+successively a small neighborhood radius in \eqref{eq:game}, a
+small localization tolerance in \lem{lem:profiles} and a small
+step. Indeed a contributing
+state is near $F$, its moving point differs by $O(h)$, and both time
+and spatial distances to the output are small.
+
+For each $i$, the set $\{D_i=D_*=0\}$ is compact. Cut $D_i$ off to a
+negative constant outside its smooth neighborhood, by interpolation
+equal to $D_i$ near this compact set. Empty active sets need only the
+negative constant. No new nonnegative point is introduced. By finiteness
+the positive union agrees with the old one near $\{D_*=0\}$. The
+remaining uncovered part of the old positive set has closure compact
+in that open set. Cover it by finitely many positive regions of smooth
+bumps minus positive constants, with even their nonnegative regions
+contained in the old open set. The new union now agrees with the old
+one and all its active zeros have the required jets.
+
+\step{(2)}
+With the increasing comparison, every function in \eqref{eq:tubes}
+and their maximum are strictly increasing in $s$ with difference
+quotients bounded above and below by positive constants. This follows
+by comparing the same trial parameters, using the bounds on $\rho_s$
+on the compact range. Also $D_*(-c_0,x_0)>0$, and $D_*<0$ outside
+$O$ for all $s$ by spatial localization. Define the clipped height by
+\[
+ m_*(y)=-\inf\{s\in[-c_0,b+c_0]:D_*(s,y)\ge0\},
+\]
+setting $m_*(y)=-b-c_0$ if the set is empty. The uniform lower
+bound on the difference quotients gives continuity also at the
+clipping levels. We have $m_*(x_0)=c_0$ and $m_*=-b-c_0$ off $O$.
+
+On $-b-3c_0/4\le m_*\le3c_0/4$ the zeros are interior. Each active
+function gives a smooth local root $D_i(-m_i(y),y)=0$ since
+$\partial_s D_i>0$. Locally $m_*=\max_i m_i$, as inactive functions
+have a strict gap and the family is finite. Near the contact
+\[
+                   D_i(s,y)=(s+m_i(y))L_i(s,y),\qquad L_i>0 .
+\]
+On tangent vectors at the zero the Hessian is $L_i$ times that of
+$s+m_i$. We obtain \eqref{eq:spatialcond} except for transversality.
+
+Use a finite cover of the closed band by smaller root charts. On each
+larger chart $m_i\le m_*$. Interpolate to a common constant
+$C_-<-b-c_0-1$ by $(1-\alpha^2)m_i+\alpha^2 C_-$ with smooth
+$0\le\alpha\le1$ vanishing on the smaller patch and one near the
+chart edge. At equality with $m_*$ in the band we have $\alpha=0$
+and $d\alpha=0$, so the first two jets are unchanged. Add a plateau
+equal to $c_0/2$ on $\{m_*\ge3c_0/4\}$ and equal to $C_-$ outside
+$\{m_*>c_0/2\}$, with values between the two constants. In its
+transition the other branches already attain $m_*$. Denote the
+resulting finite maximum by $m$ and put $a=c_0/4$. The plateau
+gives $m(x_0)\ge c_0/2>a$, and off $O$ we have
+$m\le m_*=-b-c_0<-b-a$. This proves \eqref{eq:spatialfront}.
+On $-b-a\le m\le a$ and even on a slightly wider band, the root
+branches attain $m_*$ and the plateau is inactive. Thus $m=m_*$
+there and the active branches satisfy \eqref{eq:spatialcond}
+except for transversality.
+\end{proof}
+
+
+\subsection{Obtaining transverse incidence}
+The later reflection argument needs a tangent light direction that
+is transverse to the physical wall. At a glancing contact we change
+the defining functions, using the available clearance.
+
+\begin{proof}[Completion of the proof of \prop{prop:front}]
+We treat \eqref{eq:sides} first. Call a unit tangent direction good
+if it gives the strict Hessian inequality. Since the differential
+is spacelike, a good direction can be continued locally under small
+$C^2$ perturbations, by the implicit function theorem on the sphere.
+Transversality is open if it holds.
+
+At a wall contact with no transverse good direction choose a glancing
+one $K'=\partial_t+v$. For $d=2$ extend $v$ as a local unit tangent
+field on the boundary curve. For $d>2$ the space-time differential
+of the branch restricted to the wall must be zero. Indeed the good
+directions contain a relatively open part of the $(d-2)$-sphere cut
+out by $d_xD_i(v)=-D_{i,t}$ in the unit sphere. That part spans
+its affine hyperplane. If all these vectors lie in the tangent
+hyperplane of the wall, the two hyperplanes coincide. This gives
+$D_{i,t}=0$ and $d_xD_i$ normal. In this case extend $v$ by any
+smooth local unit tangent field on the wall, independent of time.
+In either case, differentiating on the wall gives
+\begin{equation}\label{eq:tilt}
+ K'(K'D_i)=\Hess D_i[K',K']+dD_i(\nabla_{K'}K')>0.
+\end{equation}
+The tangential acceleration vanishes in dimension two, and in higher
+dimensions its pairing with the differential is zero. The normal
+acceleration is weakly inward by $\II\ge0$.
+
+Use a patch where \eqref{eq:tilt} persists, with a smaller closed
+subpatch. In dimension two retain a good direction so close to the
+chosen one that, if glancing, it must equal $K'$. For any current
+branch $D'$ sufficiently $C^2$-close to $D_i$ replace it by both
+functions
+\begin{equation}\label{eq:tiltcopy}
+                  D'\ \pm\ \eps\chi\,\widetilde{K'D'} .
+\end{equation}
+Here $\chi=1$ near the closed subpatch, is supported in the chosen
+patch, and the tilde denotes smooth extension of the restriction to
+the wall along normals. On the closed subpatch each maximizing copy
+has $K'$ derivative of absolute value at least $c\eps$. The maximizing
+sign agrees with that of $K'D'$ when it is nonzero, and either sign
+works at zero by \eqref{eq:tilt}. This excludes the glancing-only
+possibility in both dimensions.
+
+For each original branch cover its compact active wall locus by the
+interiors of finitely many such closed subpatches and closed patches
+where transversality already holds. Process the required perturbations
+in turn, at each step for all descendants of the relevant branch.
+Take the new perturbation small enough to preserve all properties
+already obtained on earlier closed patches. This is possible by
+compactness, since limits of maximizing copies under vanishing
+perturbations are maximizers before the change. The same argument
+keeps all active zeros inside the chosen neighborhoods and preserves
+the other strict conditions, the specified positive point and the
+required separation. For \eqref{eq:spatialcond} apply the argument to
+$s+m_i$ with spatial patches and cutoffs. In \eqref{eq:tiltcopy} use
+the extension of $1+v m_i$, which is independent of $s$. Thus the
+graph form persists throughout the band. Decrease $a$ to retain
+clearance and use time reversal for the other sign of $t$.
+\end{proof}
+
+The inequalities in \eqref{eq:sides} persist with uniform strict
+bounds and suitable local choices of direction at active points with
+$0<d_*$ sufficiently small. For the spatial graphs they hold whenever
+the active spatial height is in the reserved band. Near the wall one
+can choose the direction with normal component bounded away from
+zero. By reversing the entire tangent if necessary we shall use
+$(\epsilon,v)$, $\epsilon=\pm1$, with $v$ pointing inward there.
+

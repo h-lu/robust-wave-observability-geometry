@@ -1,0 +1,351 @@
+\section{Propagation from the observations}\label{sec:prop}
+We show that a certificate gives the estimates in
+Theorems~\ref{thm:stationary} and~\ref{thm:moving}. The proof is local
+until the entire middle slice is covered. In particular we shall not
+need a free observation theorem for the proposed windows.
+
+\subsection{Evolution, traces and duality}
+We record the estimates that will close the local argument. The norms on
+$H^{\pm1}$ are given by $(1+A)^{\pm1/2}$, with the Dirichlet convention
+for the positive index. The spectral theorem gives the free evolution
+on $E$ and on $X$, with respective forcing spaces $L^1_t L^2_x$ and
+$L^1_t H^{-1}_x$. On a mode of frequency $\omega$ its displacement is
+$a\cos(\omega t)+b'\sin(\omega t)/\omega$ from data $(a,b')$ at zero,
+with the quotient equal to $t$ at $\omega=0$. The resulting bounded group
+on finite intervals, together with the integral of the group applied to
+$(0,F-Vu)$, defines the solution for forcing $F$. The successive terms
+of the Volterra iteration on either space are bounded by a fixed multiple
+of $(CMT)^j/j!$ times the free inhomogeneous bound. Only multiplication
+on $L^2$ is needed. States are continuous and evolution is invertible
+in both time directions.
+
+For $\mu=(1+M)^{1/2}$ set $B=(A+\mu^2)^{1/2}$. In the homogeneous
+equation regard $(\mu^2-V)u$ as a source for $\partial_t^2+B^2$.
+In the norms
+\[
+ (\|Bu\|^2+\|u_t\|^2)^{1/2},\qquad
+ (\|u\|^2+\|B^{-1}u_t\|^2)^{1/2}
+\]
+the free shifted group is isometric and the perturbation has norm
+at most $2\mu$. Each norm and its usual counterpart differ by at
+most a factor $\mu$. Consequently, for $Y=E$ or $X$,
+\begin{equation}\label{eq:growth}
+ \sup_{t\in J}\|u[t]\|_Y
+ \le C e^{C\mu}\big(\|u[t_0]\|_Y+\|F\|_{L^1_t L^2_x}\big),
+ \qquad t_0\in J .
+\end{equation}
+The same argument applies to finite systems with $A$ acting
+componentwise and $\|V(t,x)\|_{\op}\le M$ almost everywhere.
+
+For $u''+Au=F$ in the energy space one also has
+\begin{equation}\label{eq:trace}
+ \|\pnu u\|_{L^2(J\times\partial D)}
+ \le C\big(\|u[-b]\|_E+\|F\|_{L^1_tL^2_x}\big).
+\end{equation}
+Indeed extend $\nu$ to a smooth spatial vector field $Z$ and pair the
+equation with $Zu$, taking real parts. The time term gives the endpoint
+pairing $(u_t,Zu)$ and the integral of $(\operatorname{div} Z)|u_t|^2/2$.
+From $-\Delta_g u$ we get $-\int_{\partial D}|\pnu u|^2$, a bulk term
+bounded by $C\int_D|\nabla u|^2$, and $\int_D Z(|\nabla u|^2)/2$.
+The last integral returns half the boundary term with opposite sign.
+Integration in time and the free energy estimate prove
+\eqref{eq:trace} for smooth finite spectral sums. Approximation of
+data and source defines the trace in $L^2$ and gives the Green identity
+by passage to the limit. In \eqref{eq:wave} take $F=-Vu$.
+
+For later use, on any fixed time interval $I\subset J$ of positive
+length, a homogeneous solution of \eqref{eq:wave} satisfies
+\begin{equation}\label{eq:full}
+ \sup_{t\in J}\|u[t]\|_X\le C_I e^{C_I\mu}\|u\|_{L^2(I\times D)} .
+\end{equation}
+For the free wave the Gram matrix on $I$ of
+$\cos(\omega t)$ and $\sqrt{1+\omega^2}\sin(\omega t)/\omega$ is
+uniformly positive. It tends to $|I|\id/2$ at infinity and is positive
+definite and continuous down to zero. Apply this to the free wave
+starting at the left end of $I$ with the same data as $u$. The
+Duhamel displacement from $-Vu$ on $I$ has $L^2$ norm at most
+$C_I M\|u\|_{L^2(I\times D)}$. Now use \eqref{eq:growth}.
+For energy data the corresponding estimate from $H^1(I\times D)$
+follows by averaging \eqref{eq:growth} over $t_0\in I$.
+
+To see the control interpretation, let $y$ solve the equation with
+potential $V^*$ and source $\mathbf1_{\cO}h$ in the energy space, for
+an interior observation $\cO$. The isometric pairing of $E$ with $X$,
+\[
+                  [y,u]=(y_t,u)_{L^2}-\langle y,u_t\rangle ,
+\]
+satisfies $[y,u](b)-[y,u](-b)=(h,u)_{L^2(\cO)}$.
+This follows by projecting the free equations with their full sources
+and passing to the limit. For $y[b]=0$ one must represent the functional
+$u|_{\cO}\mapsto-[y,u](-b)$. Bounded representation for every initial
+energy state with norm cost $C_M$ is equivalent by Hilbert space duality
+to the displacement estimate with that constant. The terminal condition
+then follows by invertibility of the adjoint evolution. Subtracting a
+homogeneous solution with prescribed terminal data gives arbitrary
+two-endpoint control, with the evolution factor from \eqref{eq:growth}.
+
+
+\subsection{Local estimates at a supporting surface}
+The following form of the Carleman argument includes characteristic
+normals. The curvature hypothesis in that case is strict in the
+characteristic direction itself.
+
+\begin{lemma}\label{lem:carleman}
+Let $z_0$ be at an interior time, possibly at the wall. Suppose that
+$S$ is real and $C^2$ near $z_0$, $S(z_0)=0$, $dS(z_0)\ne0$ and
+\begin{equation}\label{eq:strict}
+ \Hess S[k_v,k_v]>0\quad\text{whenever }|v|=1,\ dS(k_v)=0
+ \quad\text{at }z_0 .
+\end{equation}
+There are a smooth $\psi$ with $\psi(z_0)=0$,
+$d\psi(z_0)=dS(z_0)$, $\psi\le S-c|z-z_0|^2$ in local coordinates,
+and a constant $L>0$ such that $\phi=e^{L\psi}$ satisfies
+\begin{equation}\label{eq:carleman}
+ s^{3/2}\|e^{s\phi}w\|_2+s^{1/2}\|e^{s\phi}dw\|_2
+ \le C\|e^{s\phi}Pw\|_2+
+ C s^{1/2}\|e^{s\phi}\pnu w\|_{L^2(\mathrm{wall})}
+\end{equation}
+for all large $s$ and smooth Dirichlet $w$ supported in a sufficiently
+small patch. If $\pnu S(z_0)<0$ at a wall contact the boundary term
+may be omitted.
+\end{lemma}
+
+\begin{proof}
+We first choose the quadratic form that controls the first derivatives,
+then estimate the conjugated operator. All integrals use the product
+volume unless a boundary is indicated.
+
+\step{Step 1. Quadratic forms.}
+For $\psi$ take the quadratic Taylor polynomial of $S$ minus a small
+multiple of $|z-z_0|^2$, retaining \eqref{eq:strict}. Write
+$H(\xi)=\Hess\psi[\xi^\sharp,\xi^\sharp]$,
+$G(\xi)=G(\xi,\xi)$ and $a=G(d\psi)$. On
+$\{\xi:G(d\psi,\xi)=0\}$ at $z_0$ there is $\alpha\in\R$ for
+which $H+\alpha G$ is positive definite. If $G$ is semidefinite on
+this subspace, use positivity of $H$ on its kernel and choose the sign
+and size of $\alpha$ accordingly. Otherwise the minimum of $H+\alpha G$
+on its unit sphere tends to $-\infty$ at both ends of the $\alpha$-axis.
+At a maximizing $\alpha$ the minimizers cannot all have $G$ of the same
+strict sign, by compactness and a small change of $\alpha$. They form
+the unit sphere of the lowest eigenspace. It contains a $G$-null vector,
+on which the minimum is positive by \eqref{eq:strict}.
+
+By compactness, adding $L|G(d\psi,\xi)|^2$ for large $L$ gives positivity
+on the full space. We may take $L$ large enough that on a small patch
+\begin{equation}\label{eq:qform}
+ \begin{aligned}
+ H(\xi)+\alpha G(\xi)+L|G(d\psi,\xi)|^2&\ge c|\xi|^2,\\
+ H(d\psi)-\alpha a+L a^2&\ge c.
+ \end{aligned}
+\end{equation}
+For the second inequality, if $a=0$ at $z_0$, then $(d\psi)^\sharp$
+is a nonzero null tangent there and $H(d\psi)>0$. These inequalities
+apply separately to real and imaginary parts.
+
+\step{Step 2. Conjugation.}
+Write $\varphi=s\phi$, $p=sL e^{L\psi}$, $v=e^\varphi w$. The
+conjugated operator is $\mathcal S+\mathcal T$ with
+\[
+ \mathcal S=P+p^2a,\qquad
+ \mathcal T v=-2G(d\varphi,dv)-(P\varphi)v .
+\]
+For real fields, integration by parts gives
+\begin{equation}\label{eq:commute}
+\begin{aligned}
+ 2(\mathcal S v,\mathcal T v)
+ &=4\int \Hess\varphi[(dv)^\sharp,(dv)^\sharp]
+    +4\int \Hess\varphi[(d\varphi)^\sharp,(d\varphi)^\sharp]v^2\\
+ &\quad-\int (P^2\varphi)v^2-2\int_{\mathrm{wall}}\pnu\varphi\,|\pnu v|^2.
+\end{aligned}
+\end{equation}
+Indeed the part differentiating $dv$ in the first pairing gives
+$2\int G(d\varphi,d(G(dv)))$. Its bulk divergence term cancels that
+from pairing $Pv$ with $-(P\varphi)v$. Its wall term combines with
+$-4\int_{\mathrm{wall}}\pnu v\,G(d\varphi,dv)$ since $dv$ is normal
+there. The multiplication term differentiates $G(d\varphi)$ along
+$2(d\varphi)^\sharp$. This proves \eqref{eq:commute} without commuting
+covariant derivatives of vector fields.
+
+Now $\Hess\varphi=p(\Hess\psi+L\,d\psi\otimes d\psi)$ and
+\[
+ \int pG(dv)=-(\mathcal S v,pv)
+           +\int\big(p^3a+\tfrac12 Pp\big)v^2 .
+\]
+Use the first inequality of \eqref{eq:qform} in \eqref{eq:commute}
+and this identity for $-\alpha\int pG(dv)$. The resulting cubic
+coefficient divided by $4p^3$ is $H(d\psi)+L a^2-\alpha a$.
+The mixed pairing costs at most $\|\mathcal S v\|^2/2+C_L s^2\|v\|^2$,
+and the other lower order terms cost $C_Ls\|v\|^2$. In the expansion
+of $\|(\mathcal S+\mathcal T)v\|^2$ the remaining positive terms
+control $s\|dv\|^2+s^3\|v\|^2$ for large $s$. Since $\pnu v=e^\varphi
+\pnu w$ on the wall, the last term of \eqref{eq:commute} has the
+claimed sign or the stated cost. Returning to $w$ proves
+\eqref{eq:carleman}.
+\end{proof}
+
+
+\subsection{From measured patches to a full time slice}
+Fix the actual windows for the moment. We treat two norms on relative
+open subsets of the slab, $\mathcal B(U)=L^2(U)$ in the displacement
+case and $\mathcal B(U)=H^1(U)$ in the energy case. Let $o$ denote
+the observation norm on the right of \eqref{eq:obs} or
+\eqref{eq:energyobs} without its constant, with the analogous notation
+for moving displacement observation. Put $A_0=\|u\|_{\mathcal B(J\times D)}$.
+
+\begin{definition}\label{def:reached}
+An interior-time point is \emph{reached} if some relative neighborhood
+$U$ of it satisfies
+\begin{equation}\label{eq:reached}
+ \|u\|_{\mathcal B(U)}
+ \le C e^{C s}o+C e^{-cs} A_0,\qquad s\ge C(1+M^{2/3}),
+\end{equation}
+for all potentials of norm at most $M$, all $M\ge0$, all system sizes
+and all corresponding solutions in the stated space.
+\end{definition}
+
+This is an open condition. Compact subsets of the reached region admit
+one estimate by taking a finite cover. Every point of the volume
+observation window is reached, including its relatively interior wall
+points.
+
+\begin{lemma}\label{lem:reach}
+Assume the hypotheses of \lem{lem:carleman} and that $\{S>0\}$
+near $z_0$ is reached. At a wall point suppose $\pnu S<0$, except
+that this sign is unnecessary at a point of the open normal observation
+window in the energy problem. Then $z_0$ is reached.
+\end{lemma}
+
+\begin{proof}
+We localize the errors first. We then give the additional argument
+needed to estimate weak displacements.
+
+\step{Step 1. Localization and energy solutions.}
+In a ball of radius $3r$ in the patch choose a smooth cutoff
+$0\le\chi\le1$ supported in the ball of radius $2r$, equal to one
+on the ball of radius $r$. Choose $\delta>0$ so small that the part
+of the closed annulus $r/2\le |z-z_0|\le3r$ with $\psi\ge-\delta$
+lies in $\{S>0\}$. Let $K_1$ be a compact neighborhood of this part
+in the reached region, and write $a_1=\|u\|_{\mathcal B(K_1)}$
+using the integrals over $K_1$. Empty parts give zero errors. On a
+smaller target $U$ take $\chi=1$ and
+$\phi\ge h_1=e^{-L\delta/2}>h_0=e^{-L\delta}$. Let $h_2$ bound
+$\phi$ on the large ball.
+
+In the energy case apply \eqref{eq:carleman} to $\chi u$.
+The term $M\|e^{s\phi}\chi u\|_2$ is absorbed at the scale of
+\eqref{eq:reached}. The commutator $[P,\chi]u$ costs
+$C(e^{s h_2}a_1+e^{s h_0}A_0)$ in the weighted norm. If a boundary
+term is needed, the patch is chosen within the normal observation
+along the wall and that term costs at most $C s^{1/2}e^{s h_2}o$.
+The estimate extends by finite spectral approximation of data and
+source $-Vu$, smoothing in time and using \eqref{eq:trace}. After
+division by the weight on $U$ we have
+\begin{equation}\label{eq:iterate}
+ \|u\|_{\mathcal B(U)}
+             \le C e^{Cs}(a_1+o)+C e^{-cs}A_0 .
+\end{equation}
+
+
+\step{Step 2. One inverse time derivative.}
+In the displacement problem there is no measured normal term.
+Choose $\zeta\in C^\infty_c((-b,b))$ with $0\le\zeta\le1$, equal to one near the time
+projection of the large ball. Extend $U_0=\zeta u$ by zero. For
+$\lambda=C_0s$ with $C_0$ large and fixed define on the time line
+\[
+ R_\lambda f(t)=\int_0^\infty\lambda e^{-\lambda h}f(t-h)\,dh,
+ \qquad v=R_\lambda U_0 .
+\]
+The weak Dirichlet equations give
+\begin{equation}\label{eq:reg}
+ v_t=\lambda(U_0-v),\qquad
+ Pv=R_\lambda(VU_0)+R_\lambda(\zeta''u-2\partial_t(\zeta'u)).
+\end{equation}
+Here $\partial_t R_\lambda=\lambda(1-R_\lambda)$, so
+$\|Pv\|_2\le C(M+1+\lambda)A_0$. We have
+$\|v\|_2\le A_0$, $\|v_t\|_2\le2\lambda A_0$ and
+\[
+                \|\nabla_x v\|_2^2\le\|v_t\|_2^2+\|Pv\|_2\|v\|_2 .
+\]
+Indeed the last inequality holds on the first $j$ Dirichlet modes
+by integration on the time line, since the scalar projections are
+in $H^2(\R)$. Taking the limit gives $v\in L^2_t H^1_0$.
+Finite projections smoothed in time converge in space-time $H^1$
+with $P$-images converging in $L^2$. Multiplication by $\chi$
+preserves both convergences. Thus \eqref{eq:carleman} applies to $\chi v$.
+
+\step{Step 3. Weighted errors.}
+The last term of \eqref{eq:reg} on the patch is bounded in $L^2$
+by $C(1+\lambda)e^{-c\lambda} A_0$ by separation in time. Near
+$\supp d\chi\cap\{\psi\ge-\delta\}$ short backward time shifts stay
+in $K_1$. Splitting the kernel at such a fixed short length gives
+\[
+ \|v\|_2+\|v_t\|_2+\|Pv\|_2
+       \le C(1+\lambda+M)(a_1+e^{-c\lambda}A_0)
+\]
+on a neighborhood of this compact part. On a slightly smaller
+neighborhood the same bound holds for $\nabla_x v$. In fact for a
+fixed cutoff $\eta$ there, integration against $\eta^2\bar v$ and
+Cauchy's inequality give
+\[
+ \|\eta\nabla_x v\|_2^2\le
+ C\left(\|\eta v_t\|_2^2+\|v\|_{L^2(\supp\eta)}^2+
+                 \|\eta Pv\|_2\|\eta v\|_2\right).
+\]
+The Dirichlet boundary term vanishes. Together with the global bounds,
+and $h_2-c C_0\le h_0$ for large $C_0$, this gives
+\begin{equation}\label{eq:commerrors}
+ \|e^{s\phi}[P,\chi]v\|_2+
+ \|e^{s\phi}\chi_t v\|_2
+ \le C(1+\lambda+M)^2(e^{s h_2}a_1+e^{s h_0}A_0).
+\end{equation}
+
+For the potential term, split at a short length so that shifts of
+$\supp\chi$ stay in the large ball. On these shifts the weight ratio
+is at most $e^{Csh}$, so the weighted kernel has bounded $L^1$ norm
+if $C_0>2C$. On the other shifts the exponential tail again suffices
+after increasing $C_0$. At input points with $\chi\ne1$ in the large
+ball either $\phi\le h_0$ or the point belongs to $K_1$. Consequently
+\begin{equation}\label{eq:poterrors}
+ \|e^{s\phi}\chi R_\lambda(V U_0)\|_2
+ \le CM(\|e^{s\phi}\chi u\|_2+e^{s h_2}a_1+e^{s h_0}A_0).
+\end{equation}
+On the support of $\chi$,
+$\chi u=\chi v+\lambda^{-1}\partial_t(\chi v)-\lambda^{-1}\chi_t v$.
+By \eqref{eq:commerrors} the last term is an error of the indicated
+type. In \eqref{eq:poterrors} the other two terms cost $CM$ and
+$CM/\lambda$ times their respective weighted norms. Both are absorbed
+by \eqref{eq:carleman} for $s\ge C(1+M^{2/3})$. On $U$ use the inverse
+relation again. All polynomial losses are absorbed using $h_1>h_0$,
+which gives \eqref{eq:iterate} for displacement.
+
+\step{Step 4. Propagation.}
+Apply \eqref{eq:reached} on $K_1$ with parameter $Bs$.
+For $B$ fixed sufficiently large the decreasing exponential in that
+estimate absorbs the factor $Ce^{Cs}$ in \eqref{eq:iterate}. This proves
+\eqref{eq:reached} on $U$ in both cases.
+\end{proof}
+
+\begin{proof}[Proof of sufficiency in Theorems~\ref{thm:stationary}
+and~\ref{thm:moving}]
+A certificate remains valid for some subwindows with a margin. Indeed
+take increasing exhaustions by relatively compact open subwindows
+(spatial ones in \thm{thm:stationary}). The new compact sets decrease
+to the sets of the original test. All inequalities persist on some
+member by compactness and strictness.
+
+For those windows close the unreached set from interior times in the
+closed slab. It is contained in the new hidden set. At a test maximum as in \defn{def:cert}, subtract the contact value
+from $S$. Every nearby point with $S>0$ is reached.
+If \eqref{eq:test} fails, \lem{lem:reach} reaches the point, which is
+impossible since the reached set is open. This closed set therefore
+cannot meet the middle, by \prop{prop:altern}. A compactness argument
+gives a full time interval $I$ of positive length about zero with a
+common estimate \eqref{eq:reached}. By \eqref{eq:full} or its energy
+version, the entire left-hand state and $A_0$ are bounded by
+$C e^{C\sqrt{1+M}}\|u\|_{\mathcal B(I\times D)}$.
+Taking $s=B(1+M^{2/3})$ with $B$ sufficiently large allows absorption
+of the $A_0$ term. This proves both norm estimates, and in particular
+the implication from (1) to (2) of \thm{thm:stationary}.
+Its implication from (2) to (3) follows by using $M=\|V\|_\infty$.
+\end{proof}
+

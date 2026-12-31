@@ -1,0 +1,7 @@
+Exact normalized polar operator OK
+ordinary projection, determinant sum of squares OK
+balanced crossing inverse, all 22 pure odd cosines up to order 21 OK
+one-sided crossing inverse, 40 exact basis tests OK
+tangential X^2, X^3 at ordinary or crossing critical point OK
+Exact timelike, spacelike and crossing pairings OK
+n^2 attenuation, n^3 potential scale and axisymmetric lift OK

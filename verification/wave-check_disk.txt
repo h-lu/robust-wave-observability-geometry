@@ -1,0 +1,4 @@
+Rotating cap tangency, inward derivative, light Hessian and leading signs OK
+Radial chord comparison, initial barrier and transverse test Hessians OK
+Contact Hessian with moving origin, wall sign formula and gap arithmetic OK
+Half-disk exclusion, completed square and positive coefficients OK

@@ -1,0 +1,509 @@
+\section{Connected observation on the disk}\label{sec:disk}
+In \thm{thm:convex} both characteristic times are at most twice the
+diameter of the hidden body. A very different scale occurs when
+the hidden set reaches the physical boundary. On the closed unit disk
+$D\subset\R^2$ the largest central disk in the convex hull of the observation
+gives a sharp worst time for connected windows.
+
+We compare $T_{\rm all}(W)$, the infimum for $W$ itself defined
+in \secname{sec:convex}, with the threshold $2\beta(D\setminus W)$
+for observation with a margin. For $0<a<1$ put
+\[
+ \mathcal W_a=\{W\subset D:\ W\text{ relatively open and connected},
+       \ W\cap\partial D\ne\varnothing,\ B_a(0)\subset\operatorname{conv} W\}.
+\]
+Here $B_a(0)$ is the open Euclidean disk and $\operatorname{conv}$
+takes the ordinary convex hull.
+
+\begin{theorem}\label{thm:disk}
+For connected relatively open $W$ in the closed unit disk,
+$\beta(D\setminus W)<\infty$ if and only if $W$ meets the boundary
+and $0\in\operatorname{int}\operatorname{conv}W$. As $a\downarrow0$,
+\begin{equation}\label{eq:disktime}
+ \begin{aligned}
+ \sup_{W\in\mathcal W_a}T_{\rm all}(W)&=\pi/a+O(1),\\
+ \sup_{W\in\mathcal W_a}2\beta(D\setminus W)&=\pi/a+O(1).
+ \end{aligned}
+\end{equation}
+The remainders are absolute. In fact $T_{\rm all}(W)\ge \pi/a-C$
+for all sufficiently small $a$ when $W$ is the union of $B_a(0)$
+and a tube of any radius in $(0,a]$ about a radial segment from
+radius $a/2$ to the boundary, intersected with $D$.
+\end{theorem}
+
+In particular the windows consisting of a disk and a tube as in
+\cite[Theorem~2.4, (2.4)--(2.5)]{LLZZ} have worst time $\pi/(2\rho)+O(1)$ at
+$a=2\rho$. The relative window is obtained by intersecting the
+open disk and tube union with $D$. It is connected, since the arc
+starts in the central disk and the intersection of each ball with
+$D$ is convex. Enlarging the observation preserves the upper bound.
+Neither the tube width nor the length of the arc enters that bound.
+
+There is also a free-wave comparison. Every generalized unit ray
+meets each $W\in\mathcal W_a$ in every open interval of length
+greater than $2\pi+4$. Indeed gliding rays go around the circle.
+For a diameter, a missed chord would put the connected open window
+in one of the two open half-disks, contrary to the hull condition.
+Any other billiard orbit has successive impact points advancing in
+one orientation by a fixed angle $0<\Delta<\pi$, since reflection
+preserves tangential velocity. For a missed chord the window must
+be in the component on the center side. Thus its boundary points
+miss the entire closed short arc of the chord. But
+$\lceil2\pi/\Delta\rceil$ successive short arcs cover the circle.
+Allowing two units to start the first full chord, the total time
+is at most
+\[
+ 2+(2\pi/\Delta+1)\,2\sin(\Delta/2)\le2\pi+4 .
+\]
+Here we use the usual generalized rays on the disk, consisting of
+these reflected chords and their gliding limits. At tangency the
+free line has quadratic contact with the circle, so there is no
+infinite-order contact. Thus for the relative cylinder
+$\R\times W$ the geometric time in
+\cite[Definition~1.6, Remark~1.7(4)]{LRLTT} is at most $2\pi+4$.
+By \cite[Proposition~1.2, (6), Theorem~1.8$'$]{LRLTT} we obtain
+free Dirichlet displacement observation in $X$ for $T>2\pi+4$.
+The Dirichlet energy and inhomogeneous norms are equivalent here
+by Poincar\'e's inequality. This external estimate is used only for
+the free comparison. In particular \eqref{eq:disktime} exhibits an unbounded ratio of the
+two time scales, even among connected windows with finite times.
+
+\subsection{Necessity and a rotating obstruction}
+Suppose first that $\beta(D\setminus W)<\infty$. Take the spatial
+$h$ of \cor{cor:beta}. If the whole wall were unobserved, the second
+derivative of $h$ along the circle with its arclength parameter
+would be $\Hess h[\tau,\tau]-\pnu h>0$ for the unit tangent $\tau$.
+This contradicts periodicity. If zero is outside the interior of
+the convex hull, separation puts $W$ in a closed half-plane through
+zero. Relative openness excludes points of the bounding diameter,
+even at the two ends. Along that entire diameter $h$ would be
+strictly convex with a positive derivative at the starting point
+and a negative derivative at the other end. This too is impossible.
+
+For the lower bound use coordinates $x=(y,z)$ and the radial segment
+from $(0,-a/2)$ to $(0,-1)$. Set
+\[
+ \begin{gathered}
+ A=a+a^2,\qquad q=a+3a^2,\qquad \lambda=a+5a^2,\\
+ n(t)=(\sin(\lambda t),\cos(\lambda t)),\qquad
+ m(t)=(\cos(\lambda t),-\sin(\lambda t)).
+ \end{gathered}
+\]
+Write $Z=x\cdot n(t)$, $Y=x\cdot m(t)$. If $2b<\pi/\lambda$ the set
+\[
+         F=\{(t,x)\in J\times D:\ D_0=Z-A-qY^2\ge0\}
+\]
+is disjoint even from the closure of the observation cylinder.
+Indeed $Z\ge A>a$ and the projection of the radial segment on $n(t)$
+is nonpositive. We check that $F$ is a witness. It meets the middle.
+At a wall point with $D_0=0$ we have $Z=O(a)$ and
+$\pin D_0=qY^2-A>0$, since $Y^2=1-Z^2$. Hence at every wall
+point of $F$ the inward direction enters $F$ and no test with
+$\pnu S<0$ is possible.
+
+At an interior point of $D_0=0$ take a unit direction $v$ tangent
+in the sense
+\[
+          \lambda Y(1+2qZ)+v_Z-2qYv_Y=0 .
+\]
+There is a root on the semicircle $v_Y>0$ by opposite signs at
+its ends, and $v_Z=O(a)$, $v_Y=1+O(a^2)$. Along the straight light
+line in that direction,
+\begin{align*}
+ D_0''&=-\lambda^2 Z+2\lambda v_Y
+       -2q\big((v_Y-\lambda Z)^2+Y(-\lambda^2Y-2\lambda v_Z)\big)\\
+      &=2(\lambda-q)+O(a^3)>0 .
+\end{align*}
+Thus the line lies in $F$ on both sides of the contact for sufficiently
+short travel. This gives \eqref{eq:test}. At interior points with
+$D_0>0$ any direction works. The spatial projection is compact
+in the relative interior of $D\setminus W$. Since the disk is
+convex, this projection belongs to $\mathcal H(D\setminus W)$
+even where it meets the circle. By \prop{prop:raw}(2) we obtain
+exact invisible waves on the original window. This proves
+the required lower bound since $\pi/\lambda=\pi/a-O(1)$.
+
+\subsection{Depth of a witness inside the convex hull}
+The upper bound requires information near a path in $W$ without
+any uniform lower bound on its thickness. We use the winding number
+of the path closed by a chord. Put $C_W=\overline{\operatorname{conv} W}$.
+The following estimate allows a change of spatial scale in just
+one direction.
+
+\begin{lemma}\label{lem:hull}
+Let $W$ be nonempty, relatively open and connected in $D$, and let
+$F$ be a witness in
+$J\times(D\setminus W)$. For every invertible affine map $B$ of
+the plane, $(t,x)\in F$, $|x|<1$, and $l=b-|t|\ge2$,
+\begin{equation}\label{eq:hull}
+ \dist(Bx,\R^2\setminus B C_W)
+ \le C\diam(BW)e^{-l}(1-|x|),
+\end{equation}
+with an absolute $C$.
+\end{lemma}
+
+\begin{proof}
+We prove a bound for one chord and then pass from finitely many
+chords to a supporting half-plane.
+
+\step{Step 1. Closing a path.}
+Join $U,V\in W$ by a polygonal path in $W$ and close it by $[V,U]$.
+Such paths exist by local convexity of the disk in small balls
+contained relatively in $W$ and connectedness. Let $G_0$ be the
+open set off the cycle where its winding number is nonzero.
+Its boundary is on the cycle. It lies in the convex hull of the
+path by separation and the existence of a single angle branch
+in a half-plane. In particular $G_0$ is in the open disk.
+
+Let $\ell$ be affine, nonpositive on $[V,U]$, bounded above on
+the path by $H>0$ and thus by $H$ throughout $\overline G_0$.
+For $|t_*|\le b-1$ maximize
+\[
+    \ell(x)-4H(1-|x|^2)-2H(t-t_*)^2
+\]
+on the part of $F$ with $x\in\overline G_0$ and $|t-t_*|\le1$.
+Any positive maximum is away from the spatial and temporal faces.
+It is impossible since the Hessian on every light direction equals
+$4H$. At a critical point use Step 1 of the proof of \prop{prop:altern},
+which only uses the local strict inequalities. Consequently
+$\ell(x)\le4H(1-|x|^2)$ on that spatial part for $|t|\le b-1$.
+
+For $0<\alpha<1$ put
+\[
+ \phi(r)=e^r(1-r),\qquad w(t)=8H\cosh(\alpha t)/\cosh(\alpha(b-1)).
+\]
+The function $\phi(|x|)$ is $C^2$ at zero. With $r=|x|>0$ and
+$u=x\cdot v/r$ we have
+\[
+  \Hess_x\phi[v,v]+2|d_x\phi(v)|+\phi=-r e^r(1-|u|)^2\le0 .
+\]
+Since $|w'|\le w$, $w''=\alpha^2 w$, the light Hessians of
+$\ell-w\phi$ are strictly positive in the open disk. This function
+is nonpositive on the spatial boundary in $F$ and at the times
+$\pm(b-1)$ by the previous bound. The same maximum argument and
+$\alpha\uparrow1$ give $\ell(x)\le C H e^{-l}(1-|x|)$ in $G_0$.
+For $x\in G_0$ with $Bx$ off the transformed chord, take $\ell$ to
+be the pullback of the affine separator with unit normal pointing
+from the nearest chord point to $Bx$, zero at that chord point.
+With $H=\diam(BW)$ this gives
+\begin{equation}\label{eq:chord}
+      \dist(Bx,[BU,BV])\le C\diam(BW)e^{-l}(1-|x|)=:\varepsilon .
+\end{equation}
+If $Bx\in[BU,BV]$, \eqref{eq:chord} holds with zero left side.
+
+
+\step{Step 2. Bearings from one point.}
+For finitely many $U_i\in W$ take paths from one base in $W$ to
+each $U_i$. Lift the angles of $BU_i-Bx$ to real numbers $\theta_i$
+along the transformed paths with the same initial angle. If
+$|\theta_i-\theta_j|>\pi$, then \eqref{eq:chord} holds for that
+pair. Indeed a chord avoiding $Bx$ subtends an angle of absolute
+value less than $\pi$, so closing the two paths by the chord gives
+nonzero winding, unchanged up to sign by the affine map.
+
+Discard the points at distance $r_i=|BU_i-Bx|\le20\varepsilon$.
+Put $\delta_i=\arcsin(\varepsilon/r_i)<0.051$ for those left.
+A lift difference of absolute value greater than $\pi$ must be
+within $\delta_i+\delta_j$ of an odd multiple of $\pi$. By
+\eqref{eq:chord}, moving $Bx$ to a point of the chord at distance
+at most $\varepsilon$ changes the two bearings by at most their
+respective $\delta$'s and makes them opposite.
+
+We can choose representatives $\vartheta_i$ with
+$|\vartheta_i-\vartheta_j|\le\pi+\delta_i+\delta_j$ for every pair.
+This already holds for spread less than $2\pi$. Otherwise shift the
+minimum to zero. The maximum is within $0.102$ of $(2m+1)\pi$ for
+an integer $m\ge1$. No lift can be farther than $\pi$ from both
+extremes, since the two differences would sum to within $0.204$
+of an even multiple of $\pi$. A lift within $\pi$ of either extreme
+is within $0.204$ of it by comparison with the other extreme. Thus
+all differences between the two groups are close to the same odd
+multiple $(2m+1)\pi$, with individual errors at most
+$\delta_i+\delta_j$. Subtract $2m\pi$ from the upper group.
+
+The intervals $[\vartheta_i-\pi-\delta_i,\vartheta_i+\delta_i]$
+intersect pairwise, hence jointly. The middle direction $n$ of
+a semicircle starting at a common point satisfies
+$n\cdot(BU_i-Bx)\ge-\varepsilon$ for the retained points and
+$\ge-20\varepsilon$ for every point in the list. If all points
+were discarded any direction suffices. By compactness of the
+unit circle, one direction satisfies the latter bound throughout
+$BW$, hence throughout $B C_W$. This proves \eqref{eq:hull}.
+\end{proof}
+
+\subsection{A moving origin for the angular coordinate}
+The estimate \eqref{eq:hull} removes most of the central disk after
+a logarithmic time. To keep a bounded error in \eqref{eq:disktime}
+we use the transverse width of $W$ twice. It controls the loss of
+time in \eqref{eq:hull}, and it shortens the interval of available
+angles on one side of a radius.
+
+Fix $W\in\mathcal W_a$, $a$ sufficiently small, and suppose a
+witness $F$ exists at half-time $b$. Rotate so that $P_0=(0,-1)\in W$
+and put $h=\sup_W|y|\ge a$. After a possible reflection choose
+$(u,v)\in W$ with $u\ge h/2$. For this angular argument fix the constants
+\[
+       \mu=2^{-18},\qquad \kappa=\mu/1000,\qquad \delta=\mu^2/1000 .
+\]
+Set $d=b-C_0-\log(h/a)-4$ for a large absolute $C_0$.
+Here $d$ denotes a time. The symbols $H,D_0$ below denote a time
+weight and the displacement of the origin towards $P_0$. If $d<1/a$, then $2b\le\pi/a+C$ already.
+We may thus take $d\ge1/a>10\pi$.
+For $|t|\le d$ put $s=d-|t|$ and
+\begin{equation}\label{eq:shift}
+ H=\frac{\cosh(\kappa t)}{\cosh(\kappa d)},\qquad
+ D_0=\delta\frac{a}{h}\frac{\cosh(t/2)}{\cosh(d/2)},\qquad
+ R=|x-D_0 P_0| .
+\end{equation}
+We have $H\ge e^{-\kappa s}/2$ and
+$\delta(a/h)e^{-s/2}/2\le D_0\le2\delta(a/h)e^{-s/2}$.
+
+Use \lem{lem:hull} with $B(y,z)=(y/h,z)$, so $\diam(BW)\le3$.
+On $|t|\le d+4$, if $(t,x)\in F$ with $|x|<1$, the rectangle
+\begin{equation}\label{eq:rectangle}
+ |y'-y|\le h\varepsilon,\qquad |z'-z|\le\varepsilon,\qquad
+ \varepsilon=\delta^2(a/h)e^{-s}(1-|x|),\qquad s=d-|t|,
+\end{equation}
+cannot be contained in $C_W$. Indeed otherwise the transformed
+hull contains the disk of radius $\varepsilon$ about $Bx$,
+contradicting \eqref{eq:hull} for $C_0$ large.
+
+For $(t,x)\in F$ we claim
+\begin{equation}\label{eq:polarclear}
+ \begin{aligned}
+ R&\ge a(1-H/10) &&\text{for } |t|\le d,\\
+ |y|&\ge(a/3)(1+z) &&\text{for } |t|\le d\ \text{and }z\le-D_0 .
+ \end{aligned}
+\end{equation}
+If the first bound fails the point is interior. For any point of
+\eqref{eq:rectangle} put $D'=D_0-(z'-z)$. Since
+$\varepsilon\le2\delta D_0$, one has $0<D'<1$ and, by
+\eqref{eq:shift}, $D'+h\varepsilon/a<H/10$. The distance from
+$(y',z')$ to $D'P_0$ is at most $R+h\varepsilon<(1-D')a$.
+Thus every such point belongs to $C_W$ by convexity, a contradiction.
+If the second bound fails, $z>-1$ and $|x|<1$ by the alleged
+bound on $|y|$. Throughout the rectangle we have $-1<z'<0$ and
+$|y'|<(a/2)(1+z')$ since $h\varepsilon\le\delta^2 a(1+z)$.
+This would place the rectangle in the triangle with vertices
+$P_0,(\pm a/2,0)$, also in $C_W$. For $z\le-1/2$ the second
+bound holds even on $|t|\le d+4$ by the same argument, using
+$e^4\delta^2$ in place of $\delta^2$.
+
+
+We need a stronger bound for $y>0$. For $-1/2\le z\le-D_0$
+we have $y\ge a/6$ and in fact $y\ge h(-z)/16$. To prove the latter inequality by contradiction, consider
+the three interior signs of the triangle $(-a/2,0),(u,v),P_0$,
+\[
+ y+(a/2)(1+z),\qquad u(1+z)-(1+v)y,\qquad
+                        v(y+a/2)-(u+a/2)z .
+\]
+The first exceeds $a/6$, the second is at least $3h/16$ since
+$y<h/32$, and the third is greater than $7y-a/2\ge4y$.
+Each changes by at most $4h\varepsilon$ on \eqref{eq:rectangle}.
+This again places a forbidden rectangle in $C_W$. At $z=-1/2$
+the bound $y\ge h/32$ holds even for $|t|\le d+4$ by the same
+estimates.
+
+For $|t_*|\le d$ maximize on $F$ with $|t-t_*|\le4$, $z\le-1/2$,
+$y\ge0$ the function
+\[
+        -y+\frac h{256}
+          \big(1+(1+z)+(1+z)^2-(t-t_*)^2/4\big).
+\]
+The time faces and $z=-1/2$ give negative values, and $y=0$ is
+excluded. At the circle the outward derivative is negative. Along
+a tangent light direction with spatial part $\xi$ we have
+$|\xi_y|\le4/256$, so the light Hessian
+$(h/256)(2\xi_z^2-1/2)$ is positive. Thus there is no positive
+maximum and $y\ge h/256$ at $t_*$. Since $R\le |y|+|z|$ for
+$z\le-D_0$, the combined bounds yield
+\begin{equation}\label{eq:angularclear}
+ \begin{aligned}
+ y&\ge(a+hR)/1024 &&(z\le-D_0,\ y>0),\\
+ -y&\ge a/6 &&(-1/2\le z\le-D_0,\ y<0).
+ \end{aligned}
+\end{equation}
+At fixed time we measure the angle from the upward vertical at
+$D_0P_0=(0,-D_0)$, positively towards $y>0$,
+\[
+ (y,z+D_0)=R(\sin\Theta,\cos\Theta),\qquad -\pi<\Theta<\pi .
+\]
+By \eqref{eq:polarclear} and $P_0\in W$, the downward cut
+$\{y=0,\ z\le-D_0\}$ misses $F$ on $|t|\le d$. Hence $\Theta$
+is smooth near this compact part of $F$. Figure~\ref{fig:angles}
+shows why the $y>0$ bound in \eqref{eq:angularclear} gives an
+angular saving proportional to $h$ all the way to the circle.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[line cap=round,line join=round,>=stealth]
+ \definecolor{bearing}{RGB}{27,104,179}
+ \definecolor{cut}{RGB}{191,70,11}
+ \coordinate (O) at (0,0);
+ \coordinate (Q) at (0,-0.46);
+ \coordinate (P) at (0,-2.40);
+ \coordinate (X) at ([shift={(-35:1.60)}]Q);
+ \draw[black!60] (O) circle (2.40);
+ \draw[->,black!70] (-2.54,0)--(2.68,0) node[right] {$y$};
+ \draw[->,black!70] (Q)--(0,2.62) node[above] {$z$};
+ \draw[cut,densely dashed,line width=1pt] (Q)--(P);
+ \draw[bearing,line width=1pt] (Q)--(X) node[pos=.75,above right] {$R$};
+ \draw[bearing,->,thick] ([shift={(90:.68)}]Q)
+                   arc[start angle=90,end angle=-35,radius=.68];
+ \draw[cut,thick] ([shift={(-35:1.12)}]Q)
+                   arc[start angle=-35,end angle=-90,radius=1.12];
+ \node[bearing] at (1.02,.30) {$\Theta$};
+ \node[cut] at (.66,-1.77) {$\pi-\Theta$};
+ \fill (O) circle (1.35pt) node[above left] {$0$};
+ \fill (Q) circle (1.65pt) node[left] {$D_0P_0$};
+ \fill (P) circle (1.65pt) node[below] {$P_0$};
+ \fill[bearing] (X) circle (1.65pt) node[right] {$x$};
+ \node[cut,left] at (0,-1.43) {cut};
+ \node[anchor=west,align=left] at (3.25,1.55)
+  {On $F$ at fixed $|t|\le d$, with $z\le-D_0$};
+ \node[anchor=west,align=left] at (3.25,.54)
+  {$y>0$ up to the circle\\
+   $\displaystyle\pi-\Theta\ge\frac{y}{R}\ge\frac{a/R+h}{1024}$};
+ \node[anchor=west,align=left] at (3.25,-.96)
+  {$y<0$ with $z\ge-1/2$\\
+   $\displaystyle\pi+\Theta\ge\frac{-y}{R}\ge\frac{a}{6R}$};
+\end{tikzpicture}
+\caption{Angles about $D_0P_0$ with the displacement exaggerated.
+The dashed cut misses $F$ at this time.}
+\label{fig:angles}
+\end{figure}
+
+
+\subsection{A bound on the remaining angles}
+We finish the upper bound by two moving quadratic tests. At the
+first contact of a test with $F$ only the component of the center
+shift in the direction of the rotating linear functional enters the
+calculation.
+This permits a shift much larger than $a$ close to the time faces.
+
+\begin{proof}[Completion of the proof of \thm{thm:disk}]
+We decrease the available angle on both sides and then exclude
+confinement in a half-disk for a fixed time.
+
+\step{Step 1. The angle inequalities.}
+For $0\le\lambda\le1$ define
+\begin{align*}
+ A_\lambda&=(1-\lambda)\mu a+
+       \lambda a(1-8a^2)(1-(1-\mu)H),\\
+ q_\lambda&=(1-\lambda)\mu a/2+
+       \lambda a(1-10a^2)(1-(1-3\mu/4)H),\\
+ J_1&=a(1-12a^2)(1-(1-\mu/2)H),\\
+ p_\lambda&=A_\lambda+q_\lambda|x|^2,\qquad
+ f(t)=\int_t^d J_1(u)\tanh(u/4)\,du,\qquad
+ \chi_\lambda=\pi-\sigma+a-\lambda f(t).
+\end{align*}
+We take $\sigma=h/2048$ for $+\Theta$ and $\sigma=0$ for
+$-\Theta$, in accordance with \eqref{eq:angularclear}. The function $f$ is even with $0\le f\le as$.
+At both endpoints of the parameter interval, and hence throughout,
+\begin{equation}\label{eq:diskgaps}
+       A_\lambda-q_\lambda\ge(\mu/8)aH,\qquad
+              q_\lambda-\lambda J_1\ge(\mu/8)aH .
+\end{equation}
+Indeed at $\lambda=1$ consecutive factors involving $H$ differ
+by $\mu H/4$ and the constant factors are decreasing.
+
+On $F$ with $|t|\le d$ we have $0<p_\lambda<R$. For $\lambda=1$
+use $|x|^2\le2R^2+2D_0^2$. The expression
+$R-A_1-2aR^2-2aD_0^2$ increases for $R\le1+D_0$ and is at least
+$a(6a^2+H/2)$ at $R=a(1-H/10)$ by $D_0^2\le8\delta^2H$.
+For $\lambda=0$ use $p_0\le2\mu a$ and then interpolate.
+We claim that on this part of $F$,
+\begin{equation}\label{eq:chibound}
+              \pm\Theta+\arcsin(p_\lambda/R)<\chi_\lambda.
+\end{equation}
+At $\lambda=0$, and also at $t=\pm d$ for all $\lambda$,
+$\arcsin(p_\lambda/R)\le4\mu a/R$ and $\chi_\lambda=\pi-\sigma+a$.
+For $\Theta\ge\pi/2$ use
+$\pi-\Theta\ge y/R\ge(a/R+h)/1024$ from \eqref{eq:angularclear}.
+For $-\Theta\ge\pi/2$ and $z\ge-1/2$ use
+$\pi+\Theta\ge -y/R\ge a/(6R)$. If $-\Theta\ge\pi/2$ and
+$z<-1/2$, use $R>1/3$ and $12\mu a<a$. These give
+\eqref{eq:chibound} in the specified cases, since an angle
+less than $\pi/2$ already satisfies the bound there.
+
+\step{Step 2. First contact.}
+If \eqref{eq:chibound} fails, increase $\lambda$ to the first equality.
+Reflect $y$ for the minus sign. Abbreviate $\chi=\chi_\lambda$,
+$q=q_\lambda$, $A=A_\lambda$, $p=p_\lambda$, and write
+\[
+ n=(\sin\chi,\cos\chi),\quad m=(\cos\chi,-\sin\chi),\quad
+ Y=x\cdot m,\quad Z=x\cdot n,\qquad E=-D_0\sin\chi .
+\]
+At contact $G_1=Y+E+A+q|x|^2$ has a local maximum zero on $F$.
+Indeed $G_1=R\sin(\Theta-\chi)+p$ in these coordinates, with
+$\Theta-\chi\in(-\pi/2,0)$ at equality, where the sine is increasing.
+The time is interior and the spatial gradient has length at least
+$1-2a$. On the wall $\pnu G_1=-A+q-E$.
+
+The displacement term satisfies
+\begin{equation}\label{eq:Eshift}
+                      |E|+|E''|\le200\delta aH .
+\end{equation}
+In fact $|\sin\chi|\le h/2048+a+as\le h(2+s)$, while
+$|\chi'|,|\chi''|\le a$, $|D_0'|\le D_0/2$, $D_0''=D_0/4$.
+The product rule bounds the left side by
+$D_0(5h(2+s)/4+3a)$, which gives \eqref{eq:Eshift} by
+\eqref{eq:shift}. Therefore the wall derivative is strictly negative
+by \eqref{eq:diskgaps}. On every straight light line with spatial
+velocity $\xi$ the Hessian at contact is
+\[
+ -\chi'' Z-2\chi'\xi\cdot n+(\chi')^2(p+E)
+                   +E''+A''+q''|x|^2+4q'x\cdot\xi+2q .
+\]
+Here $p+E>0$, and differentiation gives
+\[
+ |A''|+|q''|+4|q'|\le(2\kappa^2+4\kappa)a H,\qquad
+ |\chi''|\le\kappa aH+(\lambda J_1-|\chi'|)/2 .
+\]
+The latter uses $(1-\tanh^2 u)/4\le(1-|\tanh u|)/2$.
+The Hessian is positive by
+$2(q-\lambda J_1)\ge(\mu/4)aH$ and
+$2\kappa^2+5\kappa+200\delta<\mu/4$. This contradicts
+\eqref{eq:test} and proves \eqref{eq:chibound}.
+
+\step{Step 3. Exclusion of a half-disk.}
+On $|t|\le B=10\pi$ a witness meeting the middle cannot be contained
+in $\{z>0\}$, in any rotated coordinates. Otherwise put
+$k=1/20$, $g(t)=\cos^2(kt)$ and $\alpha=1/40$. Let $q_*>0$ be
+the minimum on $F\cap\{|t|< B\}$ of $z/(g(t)(1+\alpha |x|^2))$.
+It is attained away from the ends since $z$ has a positive minimum
+and $g$ vanishes at the ends. At a maximizing point of
+$S=q_*g(t)(1+\alpha |x|^2)-z$, its spatial gradient is nonzero
+since $q_*g\le1$, and $\pnu S=q_*g(\alpha-1)<0$ at a wall contact.
+The light Hessian divided by $q_*$ is bounded below by
+\begin{align*}
+ 2\alpha g-8\alpha k\sqrt g+2k^2(1-2g)-2\alpha k^2
+ &\ge(\alpha-4k^2)g+(2-18\alpha)k^2>0 .
+\end{align*}
+We used $8\alpha k\sqrt g\le\alpha g+16\alpha k^2$.
+This contradicts \eqref{eq:test}.
+
+Take $\lambda=1$ in \eqref{eq:chibound}. For $|t|\le B$,
+\[
+ f(t)\ge a(1-12a^2)(d-B-4-1/\kappa)
+\]
+since $\int_0^d H\le1/\kappa$ and
+$\int_0^\infty(1-\tanh(u/4))\,du<4$. On this slab $d\ge1/a$
+gives $D_0\le2\delta e^{-(1/a-B)/2}$ and $R\ge0.9a$, so returning
+to angles about zero costs less than $a$ in circular distance.
+All these angles are therefore in the projection of one interval
+of length at most
+\[
+     2\pi-h/2048+4a-2a(1-12a^2)(d-B-4-1/\kappa).
+\]
+Its length must be at least $\pi$ by the half-disk exclusion. Hence
+\[
+ b\le\frac{\pi}{2a}+C+\log(h/a)-\frac{h}{4096a}
+                                      \le\frac{\pi}{2a}+C' .
+\]
+This bounds $2\beta(D\setminus W)$ and thus $T_{\rm all}(W)$.
+If the central hull condition holds for any radius, it holds for
+a sufficiently small one. This proves sufficiency for finite time
+as well as \eqref{eq:disktime}.
+\end{proof}
+

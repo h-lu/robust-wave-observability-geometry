@@ -1,0 +1,93 @@
+\section{The second derivative test on two closed sets}\label{app:sums}
+We justify the special case \eqref{eq:cil} of
+\cite[Theorem~3.2]{CIL} used in \prop{prop:game}. We give a
+derivation for zero functions on closed sets by estimating the
+gradient on a set of upper contacts. Thus we can work directly with
+the displacement definition of a jet, including at the physical wall.
+
+Translate the contact to $0=(0,0)$ and restrict the two sets
+$E_1,E_2$ to small closed balls. Put $p=(p_1,p_2)=d\Phi(0)$,
+$H=D^2\Phi(0)$ in these coordinates. Fix $\tau>0$. For $0<\delta<1$
+take the balls small enough that with $A=H+\delta\id$,
+\[
+      -p\cdot z\le \tfrac12 z^\top A z
+           \qquad(z=(z_1,z_2)\in E_1\times E_2).
+\]
+Choose $\epsilon>0$ so small that
+$\epsilon(\|H\|+1)<1/2$ and $2\epsilon\le\tau$. Define
+\[
+ u_i(y_i)=\max_{z_i\in E_i}
+       \left\{-p_i\cdot z_i-\frac{|y_i-z_i|^2}{2\epsilon}\right\},
+ \qquad U(y)=u_1(y_1)+u_2(y_2).
+\]
+Completing the square in the unrestricted maximum of
+$z^\top A z/2-|y-z|^2/(2\epsilon)$ gives
+\[
+        U(y)\le \tfrac12 y^\top B y,\qquad
+             B=A(\id-\epsilon A)^{-1}\le A+\tau A^2 .
+\]
+At $y=0$ equality with the quadratic holds and the maximizing
+$z$ is uniquely zero, since $\id-\epsilon A$ is positive definite.
+Thus all maximizing points tend to zero with $y$. Also
+$U(y)+|y|^2/(2\epsilon)$ is convex as a supremum of affine functions.
+
+\step{Upper contacts.}
+Put $W=U-y^\top B y/2-\delta|y|^2$. On the unit ball,
+$W+C|y|^2/2$ is convex for a fixed $C$ and $W$ has a strict maximum
+at zero. For any $0<r<1/8$, maxima of $W(y)-q\cdot y$ on the closed
+unit ball lie in $|y|<r$ when $|q|\le q_r$ for some $q_r>0$.
+Their union $\Gamma$ over this closed slope ball is compact.
+At such a point $x$ a supporting affine function from below for
+$W+C|y|^2/2$ and the upper affine bound imply differentiability
+with $DW(x)=q$. In particular for $|y|\le1$,
+\begin{equation}\label{eq:contact}
+ -\tfrac12 C|y-x|^2
+       \le W(y)-W(x)-DW(x)\cdot(y-x)\le0 .
+\end{equation}
+The gradient is Lipschitz on $\Gamma$. Indeed for $x,x'\in\Gamma$
+use the lower bound based at $x$ and the upper bound based at $x'$
+at $y=x'+|x-x'|e$ for each unit $e$, together with the upper
+bound based at $x$ evaluated at $x'$. We get
+$(DW(x)-DW(x'))\cdot e\le 2C|x-x'|$. Since its image contains a
+ball, $\Gamma$ has positive Lebesgue measure.
+
+Extend the gradient from $\Gamma$ by the Lipschitz extension of each
+component (the infimum of its cones of slope $2C$).
+By Rademacher's theorem and the density theorem there is a density
+point $x\in\Gamma$ where the extension is differentiable, with
+derivative $D_0$. We claim
+\[
+ W(x+h)=W(x)+DW(x)\cdot h+\tfrac12 h^\top D_0 h+o(|h|^2).
+\]
+For a fixed integer $m$, approximate $x+jh/m$, $0<j<m$, by points
+of $\Gamma$ within $o(|h|)$ as $h\to0$. A missing ball of radius
+comparable to $|h|$ would contradict density at $x$. Keep the
+two endpoints $x,x+h$ unchanged. Sum \eqref{eq:contact} on the
+successive displacements. The sum of the errors is bounded by
+$C|h|^2/(2m)+o_m(|h|^2)$. The constant gradient term telescopes.
+Using differentiability of the extension in the remaining sum gives
+$\frac{m-1}{2m}h^\top D_0 h+o_m(|h|^2)$. Taking $h\to0$ and then
+$m\to\infty$ proves the claim. The quadratic term is nonpositive
+by the upper bound in \eqref{eq:contact}.
+
+\step{Transfer to the original sets.}
+It follows that $U$ has a second order Taylor expansion at $x$.
+Its matrix is block diagonal by separability, say
+$\operatorname{diag}(X_1,X_2)$. By convexity and the upper contact,
+\[
+ -\epsilon^{-1}\id\le\operatorname{diag}(X_1,X_2)
+                              \le B+2\delta\id .
+\]
+Let $z_i$ attain the maximum for $u_i(x_i)$. Differentiation at
+contact gives $Du_i(x_i)=(z_i-x_i)/\epsilon$. For any small $h_i$
+with $z_i+h_i\in E_i$, using that competitor at $x_i+h_i$ leaves
+the distance penalty unchanged. Hence
+\[
+ 0\le (p_i+Du_i(x_i))\cdot h_i+\tfrac12 h_i^\top X_i h_i+o(|h_i|^2).
+\]
+For fixed $\delta$, take $r\downarrow0$ so that $x,z$ tend to zero,
+the latter lying strictly inside the truncation balls. Then take
+$\delta\downarrow0$. Compactness of the matrices at fixed $\epsilon$
+and a diagonal subsequence give exactly the two closed upper jets
+and the inequality in \eqref{eq:cil}.
+

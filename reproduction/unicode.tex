@@ -1,0 +1,35 @@
+% Copy-and-search mappings for large Latin Modern math glyphs in pdfTeX.
+% They do not change the printed symbols or their metrics.
+\ifdefined\pdfglyphtounicode
+  \def\MapDelimiters#1{%
+    \pdfglyphtounicode{parenleft#1}{0028}%
+    \pdfglyphtounicode{parenright#1}{0029}%
+    \pdfglyphtounicode{bracketleft#1}{005B}%
+    \pdfglyphtounicode{bracketright#1}{005D}%
+    \pdfglyphtounicode{braceleft#1}{007B}%
+    \pdfglyphtounicode{braceright#1}{007D}%
+    \pdfglyphtounicode{angbracketleft#1}{27E8}%
+    \pdfglyphtounicode{angbracketright#1}{27E9}%
+    \pdfglyphtounicode{ceilingleft#1}{2308}%
+    \pdfglyphtounicode{ceilingright#1}{2309}%
+    \pdfglyphtounicode{floorleft#1}{230A}%
+    \pdfglyphtounicode{floorright#1}{230B}%
+    \pdfglyphtounicode{radical#1}{221A}%
+  }
+  \MapDelimiters{big}\MapDelimiters{Big}
+  \MapDelimiters{bigg}\MapDelimiters{Bigg}
+  \def\MapOperators#1{%
+    \pdfglyphtounicode{integral#1}{222B}%
+    \pdfglyphtounicode{summation#1}{2211}%
+    \pdfglyphtounicode{product#1}{220F}%
+    \pdfglyphtounicode{union#1}{22C3}%
+    \pdfglyphtounicode{intersection#1}{22C2}%
+  }
+  \MapOperators{text}\MapOperators{display}
+  \pdfglyphtounicode{hatwide}{005E}
+  \pdfglyphtounicode{hatwider}{005E}
+  \pdfglyphtounicode{hatwidest}{005E}
+  \pdfglyphtounicode{tildewide}{007E}
+  \pdfglyphtounicode{tildewider}{007E}
+  \pdfglyphtounicode{tildewidest}{007E}
+\fi

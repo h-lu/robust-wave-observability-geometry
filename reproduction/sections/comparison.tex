@@ -1,0 +1,296 @@
+\section{Construction of the two comparison functions}\label{app:profiles}
+We prove \lem{lem:profiles}. The purpose of the two different time
+profiles is to obtain strict comparison in arbitrarily small spatial
+neighborhoods for either sign of sectional curvature. Only short
+geodesics in a fixed extension of $D$ are used.
+
+\subsection{Relative velocity and a scalar inequality}
+Let $n_x,n_y$ be the initial and final unit tangents of the short
+minimizing segment from $x$ to $y$, of length $R>0$. Denote parallel
+transport by $\mathcal T$ and transverse projection at either end
+by a subscript $\perp$. For endpoint velocities $V,W$ we have
+\begin{equation}\label{eq:dist2}
+ \Hess R[(V,W),(V,W)]\le
+ \frac{|W_\perp-\mathcal T V_\perp|^2}{R}
+     +C_gR(|V_\perp|^2+|W_\perp|^2).
+\end{equation}
+Indeed vary the segment by exponentiating the linear interpolation
+of the velocities in a parallel frame. Its length bounds the distance
+from above with equality at the initial parameter, and the endpoints
+move on geodesics. For the unit speed segment $\gamma$ with variational
+field $Y$ the second derivative of this length is
+\[
+ \int_0^R\big(|\nabla_{\dot\gamma}Y_\perp|^2-
+ \langle\operatorname{Riem}(Y,\dot\gamma)\dot\gamma,Y\rangle\big)\,dr .
+\]
+In differentiating the speed twice the squared tangential derivative
+is subtracted, and commuting the variation derivatives gives the
+curvature term and a total derivative of the acceleration, zero here.
+The curvature term depends only on $Y_\perp$. Integration gives
+\eqref{eq:dist2} with a uniform constant $C_g$.
+
+We construct $\rho$ through a function $\cF(s,a)$ strictly convex
+in $a$. Use
+\begin{equation}\label{eq:legendre}
+ t=\cF_a,\qquad \rho=\cF-a\cF_a,\qquad
+ \rho_t=-a,\quad \rho_s=\cF_s,\quad
+ D^2\rho[(\lambda,1)^2]=\cF_{ss}
+                -\frac{(\lambda-\cF_{as})^2}{\cF_{aa}} .
+\end{equation}
+Here $Q[\xi^2]$ abbreviates $Q[\xi,\xi]$. At $R=\rho$ with
+$d_1(R-\rho)(k_v)=0$ we have $a=\langle v,n_x\rangle$.
+Put $\beta=\cF_s$, $u=\sqrt{1-a^2}$ and $z=\sqrt{1-\beta^2}$.
+We shall ensure $|\beta|<1$ for $|a|\le1$. Choose a unit $w$ with
+$\langle w,n_y\rangle=\beta$ and transverse part of length $z$
+aligned with $\mathcal T v_\perp$ (arbitrary if $u=0$).
+This is possible for $d\ge2$ and gives $d_2(R-\rho)(k_w)=0$.
+
+The two velocity losses are
+$(\lambda-\cF_{as})^2/\cF_{aa}+(z-\lambda u)^2/\rho$.
+Minimizing their sum and using \eqref{eq:dist2}, it suffices to prove
+\begin{equation}\label{eq:scalarcomp}
+\begin{aligned}
+ D_*&=\rho+u^2\cF_{aa},\qquad
+ \lambda=\frac{\rho\cF_{as}+\cF_{aa}uz}{D_*},\\
+ \mathcal D&=\cF_{ss}-\frac{(z-u\cF_{as})^2}{D_*}
+                   > C_g\rho(\lambda^2u^2+z^2).
+\end{aligned}
+\end{equation}
+In the second construction we use this formula for $a\ge0$. By
+evenness in $a$ one may reverse the sign of $\lambda$ and use the
+oppositely aligned transverse component for $a<0$.
+
+Both constructions start from
+\begin{equation}\label{eq:ellipse}
+ F=\sqrt{u^2 w(s)^2+a^2 H(s)^2},\qquad 0<w<H .
+\end{equation}
+Here $w$ now denotes a scalar width. Direct differentiation gives
+\begin{equation}\label{eq:ellipseid}
+ R_0=F-aF_a=w^2/F,\quad F_{aa}=\frac{w^2(H^2-w^2)}{F^3},
+ \qquad D_0=R_0+u^2 F_{aa}=R_0 H^2/F^2 .
+\end{equation}
+We first work with $|a|\le1$. This is the entire range needed for
+the second derivative test.
+
+
+\subsection{Comparison close in time}
+We prove part (1) of \lem{lem:profiles} in three steps, controlling
+first the transverse directions, then the longitudinal ones, then
+the time endpoints.
+
+\step{Step 1. Transverse directions.}
+Fix $B>b$ and $K>1$ with $K^2>100(1+C_g)$. Choose $r>0$ small,
+\[
+ w(s)=r\frac{\cosh(Ks)}{\cosh(Kb)},\quad
+ r<H\le2r,\quad L=w'/w ,
+\]
+with $H$ constant. Work on $|s|\le b_1\le B$, $w(b_1)<H$.
+The bounds denoted by $O_*(\cdot)$ are uniform as $H\downarrow r$
+and $b_1\downarrow b$, with $B,K,b$ fixed. We have
+$cr\le R_0\le Cr$, $0<F_{aa}\le Cr$, and $1\le H^2/F^2\le C$.
+In particular $c=1/(2\cosh^2(Kb))$ works for the first lower
+bound since $w\ge r/\cosh(Kb)$ and $F\le H\le2r$.
+The initial choice $\cF=F+as$ has
+\begin{equation}\label{eq:nearbase}
+ \begin{aligned}
+ F_s&=u^2LR_0,\qquad F_{as}=-aLR_0(1+H^2/F^2),\\
+ F_{ss}&=u^2 R_0(K^2+a^2L^2H^2/F^2).
+ \end{aligned}
+\end{equation}
+For $\beta_0=a+u^2LR_0$,
+\[
+ z_0=\sqrt{1-\beta_0^2}=u\sqrt{1-2aLR_0-u^2 L^2R_0^2}
+                         =u(1-a LR_0+O_*(r^2)).
+\]
+Consequently
+\begin{equation}\label{eq:cancelnear}
+ \frac{(z_0-u(1+F_{as}))^2}{D_0}
+         =u^2R_0\big(a^2 L^2 H^2/F^2+O_*(r)\big).
+\end{equation}
+The $L^2$ term cancels the second term of $F_{ss}$ in
+\eqref{eq:nearbase}. By \eqref{eq:scalarcomp} the initial speed
+is $1+O_*(r)$. Choose $r$ so small that the error inside the
+parentheses of \eqref{eq:cancelnear} has magnitude at most one,
+the speed lies between $3/4$ and $5/4$, and $|LR_0|<1/8$.
+We may also impose any fixed upper bound on $Cr$ needed for
+localization.
+
+\step{Step 2. The two longitudinal directions.}
+Set
+\[
+ \cF=F+l(s)+a c(s),\quad
+ c(s)=s-\eps\sinh(As)/A,\qquad l(s)=\eps(\cosh(As)-1)/A ,
+\]
+where $A$ is large and then $\eps>0$ small. Write
+$d_0=1-c'=\eps\cosh(As)$, $j=l'=\eps\sinh(As)$, $D=d_0-aj$.
+Then
+\[
+ \rho=R_0+l,\qquad \beta=\beta_0+j-a d_0,\quad
+ \cF_{as}=1+F_{as}-d_0,\qquad \cF_{ss}=F_{ss}+AD .
+\]
+For $d_0<1/4$,
+\[
+ 1\mp\beta=(1\mp a)(1-d_0\mp(1\pm a)LR_0)+d_0\mp j>0.
+\]
+Since $|j-a d_0|\le D$ and $d_0u^2\le2D$, we have
+$z^2\le2u^2+2D$ and $|z-z_0+d_0u|^2\le8D$.
+The bounds $D_*\ge D_0\ge cr$ and $F_{aa}/R_0\le C$ permit us
+to keep the speed in $(1/2,2)$ and $l\le R_0$ by decreasing $\eps$.
+
+Choose $\xi>0$ small with $\xi(a^2 L^2 H^2/F^2+1)\le1$ uniformly.
+Estimating the square in \eqref{eq:scalarcomp} by $1+\xi$ times
+the old square plus $1+1/\xi$ times the squared change gives
+\[
+ \mathcal D\ge u^2R_0(K^2-2)
+        +\left(A-\frac{8(1+1/\xi)}{cr}\right)D .
+\]
+The right side of the desired strict inequality in
+\eqref{eq:scalarcomp} is at most $12C_gR_0 u^2+4C_g R_0D$.
+In particular we may first fix
+$A>8(1+1/\xi)/(cr)+8C_g r+1$, using $R_0\le H\le2r$.
+Then take $\eps$ small as required.
+The gap is uniform since $D\ge\eps e^{-AB}$.
+
+\step{Step 3. The input times.}
+For $|a|\le1$,
+\[
+             t=c(s)+F_a,\qquad
+ |F_a|\le (H^2-w^2)/H\le2(H-w).
+\]
+Both functions $c(s)\pm(H^2-w(s)^2)/H$ are strictly increasing
+by $c'>3/4$ and $2|ww'|/H\le Cr$. At $s=b$ we have
+$b-c(b)>0$. Choose $H>r$ so close to $r$ that
+$2(H-r)<(b-c(b))/4$. Then take $b_1>b$ sufficiently close to
+$b$ with $w(b_1)<H$. By symmetry and monotonicity the full range
+has $|t|<b$ with strict clearance. By the original smallness of
+$r$ and then $\eps$ we can ensure $|t-s|<\eta/4$ and
+$\rho<\eta/4$ on this range. At $s=t=0$ the radius is $w(0)>0$.
+
+
+\subsection{Comparison increasing in the output time}
+For part (2) of \lem{lem:profiles}, choose $c_0>0$ with
+$b+4c_0<b_+$, let $s\in[-c_0,b+c_0]$ and put
+\[
+          \cF=F,\qquad w(s)=\delta e^{Ks},\quad H=s+2c_0
+\]
+initially. We keep $H$ in a fixed interval $[H_-,H_+]\subset(0,b_+)$
+containing $[c_0,b+3c_0]$ in its interior. The crucial point is
+uniformity when $w/H$ is very small. We work at $0\le a\le1$.
+
+\step{Step 1. Cancellation for unequal axes.}
+At any given value of $H$, first use the derivatives $H'=1$, $H''=0$.
+Set
+\[
+ v_0=w/F,\quad q=aH/F,\quad e=w/H,\quad B=KH-1,\qquad
+ q^2+u^2v_0^2=1 .
+\]
+We have $D_*=D_0$, $\rho=R_0$ and $\rho D_*=v_0^4H^2$.
+Differentiating \eqref{eq:ellipse} gives
+\begin{equation}\label{eq:incr}
+\begin{aligned}
+ F_s&=(F/H)(1+u^2v_0^2 B),\\
+ F_{as}&=q\{1-e^2-[2e^2+(1-e^2)u^2v_0^2]B\},\\
+ F_{ss}&=u^2\rho(K^2+q^2 B^2/H^2),\\
+ z^2&=u^2\{1-e^2(1+2B+u^2 v_0^2 B^2)\}.
+\end{aligned}
+\end{equation}
+Take $K$ large so $B\ge0$, then $\delta$ sufficiently small. Denote
+the positive square root of the last brace by $Z_0$, also at $u=0$.
+Write $A_0=F^2/H^2=a^2+u^2e^2=e^2/v_0^2$. Using
+$1-q=u^2v_0^2/(1+q)$ and rationalizing $Z_0-1$ gives
+\begin{equation}\label{eq:cancelinc}
+\begin{aligned}
+ \frac{Z_0-F_{as}}{v_0^2}
+  &=\frac{u^2}{1+q}+qA_0+q\{2A_0+(1-e^2)u^2\}B\\
+  &\quad-\frac{A_0(1+2B+u^2v_0^2 B^2)}{1+Z_0}.
+\end{aligned}
+\end{equation}
+Replacing $1+Z_0$ by $2$ costs $O_K(e^2)$ uniformly. The quadratic
+term in $B$ then costs $O_K(e^2)$ as well, by $A_0 v_0^2=e^2$.
+The linear coefficient differs from $q$ by $(q-1)A_0$, of magnitude
+at most $e^2$. The remaining terms have sum of absolute values at
+most $5/2$. Thus $|Z_0-F_{as}|/v_0^2\le qB+3$ for small $\delta$.
+By \eqref{eq:incr},
+\begin{equation}\label{eq:incbound}
+ \mathcal D\ge u^2\rho(K^2-6K/H_- -9/H_-^2).
+\end{equation}
+Moreover $\lambda=A_0 F_{as}+(1-A_0)Z_0$. The contribution of $B$
+in $A_0 F_{as}$ is $O_K(e^2)$, so $|\lambda|\le3/2$. We choose $K$
+so that the parenthesis in \eqref{eq:incbound} exceeds $40(1+C_g)$,
+then $\delta$ small for all these bounds and $w<\eta/4$.
+
+\step{Step 2. Strict inequalities at $a=1$.}
+Replace $H$ by $s+2c_0+\omega/A$, with $\omega=\eps e^{-As}$,
+so $H'=1-\omega$ and $H''=A\omega$. Compare with \eqref{eq:incr}
+at the same value of $H$. The change in $F_s$ is $-a q\omega$,
+that in $F_{as}$ has magnitude at most $Ca\omega$, and
+\[
+ F_{ss}\ge (F_{ss})_{\rm old}+aqA\omega-Ca^2\omega .
+\]
+For the last estimate use
+\[
+ F_{ss}=\frac{u^2 w w''+a^2 H H''}{F}
+                 +\frac{u^2a^2(w'H-wH')^2}{F^3}.
+\]
+Constants may now depend on the fixed $\delta,K$. We have
+$0<F_s<1$, $z^2\le u^2+Ca^2\omega$ and
+$|z-u Z_0|^2\le Ca^2\omega$ for small $\omega$. We may keep
+$|\lambda|\le2$, since $D_*$ is bounded below after fixing $\delta$.
+By \eqref{eq:cancelinc} the old loss in \eqref{eq:scalarcomp} is
+at most $C u^2\rho$. Bound the new loss by $1+\xi$ times the old
+one plus $C_\xi a^2\omega$. Take $\xi$ so the extra multiple of the
+old loss is at most $u^2\rho$. Since $q\ge a$, we can choose $A$
+large enough to absorb all multiples of $a^2\omega$ on both sides
+of \eqref{eq:scalarcomp} strictly, and then take $\eps>0$ sufficiently
+small. This proves the strict comparison, including $a=1$. The
+symmetry specified after \eqref{eq:scalarcomp} gives $a<0$.
+
+For $|a|\le1$ the input time satisfies $|t|\le H-w^2/H<b_+$, and the
+radius has maximum $w(s)$ at $t=0$, positive even when $s=-c_0$.
+
+
+\subsection{Extension and stability}
+It remains to extend \eqref{eq:legendre} to all required input times,
+including those admitting no tangent. Continue each formula a short
+distance beyond $|a|=1$. On the next short interval interpolate
+$\cF_{aa}$ smoothly to a small positive constant $\gamma$ using a
+cutoff independent of $s$, then keep it constant. Integrate with
+matching value and first derivative. For the second construction use
+even extension at the two ends. There $\cF_s>0$ has positive derivative
+in $|a|$ at $|a|=1$. Indeed at the positive tip in \eqref{eq:incr}
+this derivative is $1-e^2-2e^2 B>1/2$ before the small perturbation.
+The $s$ derivative of the interpolated second derivative is bounded
+independently of the short transition length. Thus $\cF_s$ stays
+positive with positive slope in $|a|$ on the extension, and is affine
+thereafter.
+
+In both constructions $t_a=\cF_{aa}>0$, $\rho_a=-a\cF_{aa}$ in
+the parametrization \eqref{eq:legendre}. Choose the short intervals
+so that $t$ changes by less than a quarter of the strict clearance
+at the time endpoints, and less than $\eta/8$ in part (1). On the
+constant part the radius falls below $-1$ within a further change
+of $t$ of order $\sqrt\gamma$, and then keeps decreasing. Choose
+$\gamma$ sufficiently small. The parametrization is globally invertible
+in $t$ with $\rho_{tt}=-1/\cF_{aa}<0$ and all required localization
+properties.
+
+Finally, on $|a|\le1$ the radius has a positive minimum $\rho_*$.
+Smooth the distance below $\rho_*/2$ by convolving the absolute
+value on the line with a nonnegative even smooth mollifier supported
+in $(-\rho_*/4,\rho_*/4)$. The resulting even function of distance
+is smooth at the diagonal, with value at zero less than $\rho_*/2$.
+Saturate well above the largest positive radius, within the normal
+neighborhood, keeping radial derivative between zero and one.
+We took the radii sufficiently small for this purpose. At a zero
+with a first tangent, $|\rho_t|\le1$, hence $R=\rho$ is in the
+unchanged region. At any zero with $\rho_t=0$ the spatial differential
+therefore has length one. This proves nonvanishing at every zero.
+To verify stability, pass to a limit of hypothetical exceptional
+contacts and their first tangents. At the limiting contact use a
+successful $w,\lambda$. The strict spacelike inequality for the second
+covector gives nearby exact tangents converging to $w$. The strict
+Hessian inequality persists. This compactness argument also gives a
+uniform negative upper bound in \eqref{eq:pair} for a suitable choice
+at each tangent. Localization and the strict signs at the specified
+central pairs persist by compactness. This proves \lem{lem:profiles}.
+

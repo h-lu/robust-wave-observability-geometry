@@ -1,0 +1,375 @@
+\section{Sharp cost for a missed Euclidean ball}\label{sec:cost}
+In geometries where the observation estimate holds, a further question
+is the dependence on the potential bound. The logarithmic growth
+$M^{2/3}$ in \thm{thm:stationary} is optimal in Euclidean space as
+soon as an interior ball is missed. The lower bound already holds for
+one real component, including in dimension two, and on either of two
+one-sided ranges of the coefficient.
+
+\begin{theorem}\label{thm:cost}
+Let $\Omega\subset\R^d$, $d\ge2$, be a smooth bounded domain with
+Dirichlet condition, and let $\omega\subset\Omega$ be open.
+Suppose $\Omega\setminus\overline\omega$
+contains a ball. Fix $T>0$, $0<\theta<1$, and $\sigma\in\{1,-1\}$.
+For all sufficiently large $M$,
+\begin{equation}\label{eq:costlower}
+       \sup_{\theta M\le\sigma V(t,x)\le M}
+                  \log\mathfrak C(V;\omega,T)\ge c M^{2/3}
+\end{equation}
+for a constant $c>0$ independent of $M$. It suffices to take real
+restrictions of entire scalar potentials, periodic in time with any
+one fixed period. The same lower bound holds for the norm cost in
+\eqref{eq:energyobs} if the volume window misses a fixed spatial
+ball for the whole time, with any normal observation, including
+the whole boundary.
+\end{theorem}
+
+The assertion is a lower bound whether or not observation holds for
+all potentials. Combined with the upper bounds on the actual
+subwindows in Theorems~\ref{thm:stationary} and~\ref{thm:moving},
+it gives matching orders when those subwindows miss a ball.
+For example, take any fixed connected disk window as in
+\thm{thm:disk} missing a ball and $T>2\beta(D\setminus W)$.
+The upper estimate passes from the smaller window to $W$ by
+monotonicity. Thus for each sign the supremum in
+\eqref{eq:costlower} on $W\cap\operatorname{int}D$ has order
+$M^{2/3}$. This includes the disk and tube of
+\cite[Theorem~2.4]{LLZZ} whenever the complement contains a ball.
+
+Duyckaerts, Zhang and Zuazua \cite[Theorem~1.2 and Remark~1.2]{DZZ}
+proved the corresponding sharp lower exponent for at least two
+components in even space dimension with time-independent potentials.
+They use squared norms in (1.14) and ask about the scalar case after
+Remark~1.2.
+
+In dimensions $d\ge3$, Frank and Ivanisvili
+\cite[Theorem~1, (1)--(2)]{FI} construct smooth real functions
+$g\not\equiv0$ and $U$ on $\R^d$ with $\Delta g=Ug$, $U$ bounded
+and $|g(x)|\le Ce^{-c|x|^{4/3}}$. This also gives the wave lower
+exponent by scaling. Center coordinates in the missed ball and
+take a smooth cutoff $\chi$ supported there and equal to one near
+zero. Put $s=\eps\sqrt M$ with $\eps>0$ fixed so small that
+$\eps^2\|U\|_\infty<(1-\theta)/2$. For
+$\lambda=\sqrt{(1+\theta)M/2}$ use
+\[
+ V(x)=s^2U(sx)+\sigma\lambda^2,\qquad
+ w(t,x)=\chi(x)g(sx)
+ \begin{cases}
+  \cos(\lambda(t+b)) & \sigma=1,\\
+  \cosh(\lambda(t+b)) & \sigma=-1 .
+ \end{cases}
+\]
+Then $\theta M\le\sigma V\le M$. Both time factors equal one at
+$-b$, so $\|w(-b)\|_{L^2(\Omega)}\ge c s^{-d/2}$ by integrating
+$|g|^2$ on a fixed bounded set of positive mass in the scaled
+coordinates. Only derivatives of $\chi$ contribute to $(P-V)w$.
+On the transition annulus, $g(sx)$ and its spatial gradient have
+$L^2$ norm $O(e^{-c_\eps M^{2/3}})$ after decreasing $c_\eps$.
+For the gradient, test the rescaled equation against $g(sx)$ times
+the square of a slightly wider annular cutoff. The time factor
+and the passage to the exact wave with the same data cost at most
+$e^{C_T\sqrt M}$ by \eqref{eq:growth} and \eqref{eq:trace}.
+
+Our proof of \thm{thm:cost} starts in the plane and uses time-dependent
+multiplication to change angular and temporal frequencies.
+
+\subsection{A transition between two real modes}
+Translate the observation interval from $[-b,b]$ to $[0,T]$.
+Use polar coordinates in a fixed planar annulus of positive inner
+radius. On a layer put
+\[
+ s=\eps K(r-r_*),\quad 0\le s\le1,\qquad
+ y=(\alpha,\beta)=(m_1\varphi+\tau_1 t,\ m_2\varphi+\tau_2 t),
+\]
+where $\varphi$ is polar angle, $m_i$ are integers and $\tau_i$ are
+multiples of the fixed temporal frequency. Here $K>0$ is a frequency
+scale and $G$ denotes the matrix of the two phase pairings.
+Let $a=e^\ell>0$. For the rest of this section and
+Appendix~\ref{app:layer}, $b(s)=-\ell'(r)/K$ denotes the scaled
+radial decay rate. We write
+\begin{equation}\label{eq:angular}
+ G_{ij}=\frac{m_i m_j/r^2-\tau_i\tau_j}{K^2}.
+\end{equation}
+Treat $y$ first on the auxiliary torus $(\R/2\pi\Z)^2$. Direct
+differentiation, using $P=\Delta-\partial_t^2$, gives
+\begin{equation}\label{eq:radial}
+\begin{aligned}
+ \mathcal P h:=\frac{P(ah)}{K^2 a}
+ &=\eps^2 h_{ss}+\eps(-2b+1/(Kr))h_s\\
+ &\quad+(b^2-\eps b_s-b/(Kr))h+
+                      \sum_{i,j=1}^2 G_{ij}\partial_{y_i y_j}h .
+\end{aligned}
+\end{equation}
+Fix a smooth decreasing cutoff $A(s)$ from one to zero, constant
+on end neighborhoods and with $A'<0$ wherever $0<A<1$.
+Put $B=1-A$ and $h_0=A\cos\alpha+B\cos\beta$.
+
+\begin{lemma}\label{lem:layer}
+Assume $b,G$ are uniformly smooth, $(Kr)^{-1}=O(\eps)$, and one of
+the following two sets of hypotheses holds as $\eps\downarrow0$.
+\begin{enumerate}
+\item $G=\mu\left(\begin{smallmatrix}1&c\\c&1\end{smallmatrix}\right)
++O(\eps)$, with $c>1$ fixed irrational and $\mu$ constant on a
+layer in a fixed compact subset of $\R\setminus\{0\}$.
+\item $b=1+O(\eps)$, $G_{11}=-\eps+O(\eps^2)$,
+$G_{22}=\eps+O(\eps^2)$, $G_{12}=c_*+O(\eps)$ with $c_*\ne0$ fixed.
+\end{enumerate}
+Bounds on coefficients and remainders hold in each fixed $C^l_s$
+norm, also on small extensions of the layer. For small $\eps$ there
+are a smooth real field $u$ and potential $V$, periodic in the phase
+variables, with $Pu=Vu$, $u/a=h_0+O_{C^1(s,y)}(\eps)$ and
+\begin{equation}\label{eq:layercost}
+ \frac V{K^2}=
+ \begin{cases} b^2-\mu+O(\eps)&\text{in (1)},\\
+                1+O(\eps)&\text{in (2)} .
+ \end{cases}
+\end{equation}
+On fixed smaller end neighborhoods the field is exactly $a\cos\alpha$
+and $a\cos\beta$, respectively, with potential
+$K^2(b^2-\eps b_s-b/(Kr)-G_{ii})$ for the corresponding mode.
+\end{lemma}
+
+We use the first transition repeatedly to increase the radial
+decay rate. For $V>0$ we also need the second transition, from
+a mode with $G_{11}<0$ to one with $G_{22}>0$. The matrix $G$
+remains indefinite throughout this transition.
+Appendix~\ref{app:layer} proves the lemma, including the real
+correction at zeros of the two-mode sum.
+
+
+\subsection{An annulus of increasing decay rates}
+In the plane choose a closed disk of radius $R_0$ inside the
+missed ball. We construct a real trial $w$ there, with initial
+time $t=0$. Fix $r_0,L>0$ with $r_0+3L<R_0$.
+Given $0<\eta<1/10$, the target potential has
+\begin{equation}\label{eq:signband}
+             |V-\sigma P_0|\le\eta P_0,\qquad P_0=\Lambda n^3
+\end{equation}
+where $\Lambda$ is a large fixed constant and then $n$ is a large
+integer. We first prescribe ideal frequency pairs
+$v_i=(m_i/r_i,\tau_i)$ at interface radii $r_i$. At each interface
+round $m_i$ to the nearest integer and $\tau_i$ to a multiple of
+$2\pi$ divided by the prescribed period. The shifts of the pairs
+are bounded independently of $n$, since the annulus stays away from
+zero. All radii are chosen before rounding. Neighboring layers use
+the very same rounded mode at their common interface.
+
+Prescribe $-\ell'$ at each interface and interpolate it on each layer
+between the two values with a fixed smooth step in $s$, constant near
+both ends. Use $\ell(r_0)=0$ and a common primitive. Thus the pure
+fields and their potentials from \lem{lem:layer} agree in neighborhoods
+of all internal interfaces, even when the layer scales change.
+
+Set $\gamma=\eta/20$. For $\sigma=-1$ let $k_{\rm in}^2=\gamma P_0$.
+For $\sigma=1$ use $k_{\rm in}^2=(1+\delta)P_0$ for a small fixed
+$\delta\in(0,\gamma)$ to be chosen below. Put
+\begin{equation}\label{eq:rates}
+ j_0=\lceil k_{\rm in}/n\rceil,\quad j_1=j_0+\lfloor Ln\rfloor,
+ \quad k_j=nj,\quad
+ \mu_j=1-\sigma P_0/k_j^2,\quad d_j=(k_j^2-\sigma P_0)^{1/2}.
+\end{equation}
+The main layers have width $1/n$, going from rate $k_j$ to $k_{j+1}$,
+with $K=k_j$ and $\eps=1/j$.
+Start at $r_0$ for the negative sign and at $r_0+o(1)$ after a short
+preparation for the positive sign. Choose the interface pairs
+\[
+                  v_j=d_j(\cosh a_*,\,\pm\sinh a_*)
+\]
+with alternating temporal signs. For the negative sign only take
+$v_{j_0}=(d_{j_0},0)$ instead. Choose $a_*>0$ with $\cosh a_*$
+and $\cosh(2a_*)$ irrational. For the positive sign we take
+$\sinh a_*=1/\sqrt\delta$ and the first time sign negative.
+
+The numbers $\mu_j$ lie in a fixed compact positive interval depending
+only on $\gamma,\delta$. On each layer the normalized diagonal entries
+of \eqref{eq:angular} are $\mu_j+O(1/j)$, the off-diagonal entry
+is $\mu_j\cosh(2a_*)+O(1/j)$ except for the negative first layer
+where the factor is $\cosh a_*$. Indeed
+$k_{j+1}/k_j=1+1/j$, $d_{j+1}/d_j=1+O(1/j)$, and the radial variation
+$1/n$ is at most $C_L/j$ for all these $j$ once $n$ is large relative
+to $\Lambda$. Rounding costs $O(1/k_j)$ in the normalized pairings.
+These bounds hold in every fixed $s$ derivative by the affine change
+of radius. Also $b=1+O(1/j)$ in the same norms.
+Consequently part (1) of \lem{lem:layer} gives
+\[
+              |V-\sigma P_0|\le C k_j^2/j=Cn^2 j .
+\]
+Here $C$ is independent of $\Lambda$ for $n$ sufficiently large
+relative to $\Lambda$. For fixed $\Lambda$ we have $j_0=O_\Lambda(\sqrt n)$.
+After fixing $\gamma,\delta$ and the phases, choose $\Lambda$ so that
+$C(L+1)\le\eta\Lambda/4$. Then $Cn^2j\le\eta P_0/4$ for
+$j_0\le j<j_1$ and all sufficiently large $n$.
+The total decrease of $\ell$ is at least
+\begin{equation}\label{eq:attenuation}
+             \sum_{j=j_0}^{j_1-1} k_j/n=\sum_{j=j_0}^{j_1-1}j
+                                      \ge c_L n^2 .
+\end{equation}
+
+
+\subsection{Matching the interior of the disk}
+We give the two initializations for \eqref{eq:rates}. They must
+start with appreciable mass and join the increasing rates without
+leaving the interval in \eqref{eq:signband}.
+
+\step{Case 1. Negative potentials.}
+Let $m$ be the initial angular integer nearest
+$r_0\sqrt{k_{j_0}^2+P_0}$ and let $k=k_{j_0}$. Inside $r_0$ use the
+first Robin eigenfunction in angular sector $m$,
+\[
+ -f''-r^{-1}f'+m^2 r^{-2} f=\lambda f,\qquad
+                         f'(r_0)+k f(r_0)=0 .
+\]
+The eigenfunction regular at zero is obtained by minimizing the
+Dirichlet integral plus $k$ times the squared boundary norm in the
+closed angular sector at unit $L^2$ norm. Compact embedding gives
+existence, and the angular decomposition and elliptic regularity give
+a smooth field $f(r)\cos(m\varphi)$. We may normalize $f(r_0)=1$,
+since zero value there would give both Cauchy data zero.
+The angular energy gives the lower bound and a radial bump compactly
+inside a layer of width $P_0^{-1/3}$ just below $r_0$ gives the upper
+bound
+\[
+          m^2/r_0^2\le\lambda\le m^2/r_0^2+C P_0^{2/3}.
+\]
+Indeed both the inverse width squared and the variation of $m^2/r^2$
+have order at most $P_0^{2/3}$. Hence
+$\lambda/P_0=1+\gamma+o(1)$. Take $V=-\lambda$ in the disk.
+The field agrees to first order with the initial pure angular wave
+at $r_0$. A bounded jump of potential produces no distributional
+surface source.
+
+\step{Case 2. Positive potentials.}
+Put $K=\sqrt{P_0}$ for the preparation. At $r_0$ start with rate
+$\sqrt\gamma K$ and purely temporal pair $(0,\sqrt{1-\gamma}\,K)$.
+In the disk keep the rounded temporal cosine and take
+$\ell'=-\sqrt\gamma K\chi(r)$ with $0\le\chi\le1$, zero near the
+origin and one near $r_0$. Its exact potential
+$(\ell')^2+\ell''+\ell'/r+\tau^2$ differs from $P_0$ by at most
+$\gamma P_0+O(K)$.
+
+The last preparation interface before the transition to a mode
+with positive diagonal pairing will have rate $\sqrt{1-\delta}\,K$ and
+$v_-=K(1,\sqrt{1+\delta})$. The first interface in
+\eqref{eq:rates} has
+\[
+ k_{j_0}/K=\sqrt{1+\delta}+o(1),\qquad
+               v_{j_0}/K=(\sqrt{1+\delta},-1)+o(1).
+\]
+Join these two by a layer of width $1/(\delta K)$, $\eps=\delta$.
+The diagonal pairings of \eqref{eq:angular} are $-\delta,+\delta$
+up to $O(\delta^2)$, and the cross pairing is $2+O(\delta)$.
+The rate satisfies $b=1+O(\delta)$. In these statements choose $n$
+large at each fixed $\delta,\Lambda$ so that the errors from rounding,
+radius change and $k_{j_0}/K-\sqrt{1+\delta}$, including their
+effect on the pairs, are at most $\delta^2$ in the needed norms.
+This is possible since $n/K\to0$ and the normalized interface pairs
+stay bounded. Thus the constants of part (2) of \lem{lem:layer} with
+$c_*=2$ can be used uniformly as $\delta$ decreases. Take $\delta$
+small enough that $|V-P_0|\le C\delta P_0\le\eta P_0/4$ on this
+layer by \eqref{eq:layercost}. We can also require both
+$\sqrt{1+1/\delta}$ and $1+2/\delta$ to be irrational, since
+each condition excludes only countably many values.
+
+To reach $v_-$, interpolate the normalized rates $b_i$ from
+$\sqrt\gamma$ to $\sqrt{1-\delta}$ in finitely many steps of size
+at most $\eps_0$, using width $1/(\eps_0 K)$ per layer. After the
+initial temporal mode take
+\[
+           v_i=K\sqrt{1-b_i^2}\,(\pm\sinh a_*,\,\cosh a_*)
+\]
+with alternating spatial signs ending positive. The last pair is
+exactly $v_-$ before rounding. Here part (1) of \lem{lem:layer}
+applies with $\eps=\eps_0$, $\mu=b_i^2-1$ at the left endpoint
+and the cross factor $\cosh a_*$ for the first layer, $\cosh(2a_*)$
+thereafter. The normalized errors from rate changes are
+$O_\delta(\eps_0)$, and width and rounding errors are smaller for
+large $n$. Since $|\mu|\ge\delta$, choose $\eps_0$ small after
+$\delta$ to give $|V-P_0|\le\eta P_0/4$ on these layers. The number
+of preparation layers is now fixed and their total length tends to
+zero. These choices precede the final choice of $\Lambda$ in the
+main layers.
+
+
+\subsection{Passage to exact solutions}
+On the final annulus we return to the constant potential and cut
+the trial field off to zero. We estimate the residual from both
+operations before applying \eqref{eq:growth}.
+
+\begin{proof}[Proof of \thm{thm:cost}, using \lem{lem:layer}]
+Continue the final mode across an annulus of fixed width inside
+$R_0$. Write $k=k_{j_1}$, $\Gamma=m\varphi+\tau t$ for its phase
+and $a'=-ka$ for its continued envelope. Take a smooth radial cutoff
+$\chi$ equal to one near the inner edge and zero near the outer edge,
+with bounded derivatives independent of $n$. On the annulus set
+$w=\chi a\cos\Gamma$ and from its inner edge onwards set $V=\sigma P_0$.
+The field and its first derivatives match at the join, so there is
+no surface term. Direct differentiation gives
+\[
+ (P-V)w=a\cos\Gamma\left[
+ \chi''+(r^{-1}-2k)\chi'
+ +\chi\big(k^2-k/r-m^2/r^2+\tau^2-\sigma P_0\big)\right].
+\]
+The last coefficient has derivative $k/r^2+2m^2/r^3>0$ and
+thus contributes even on the interval where $\chi=1$.
+Since $k,|m|,|\tau|=O(n^2)$ and $r\ge r_0$, the bracket is
+$O(n^4)$. By \eqref{eq:attenuation}, $a\le e^{-c_L n^2}$
+throughout the annulus. The residual vanishes elsewhere, so
+after decreasing the exponent we have
+\begin{equation}\label{eq:trial}
+  \|(P-V)w\|_{L^\infty_t L^2_x}\le e^{-c n^2},\qquad
+                       \|w(0)\|_2\ge c P_0^{-1/4}.
+\end{equation}
+For the lower bound use a shell just beyond $r_0$ of width a small
+fixed multiple of $P_0^{-1/2}$ in the initial pure region. The
+envelope is bounded below there. The angular cosine has a fixed
+positive squared integral, and the initial temporal cosine equals
+one at time zero. The bounded potential constructed so far is
+periodic in time, with room in \eqref{eq:signband}.
+
+In dimension $d>2$, use $x=(x',x_d)$, $\rho=|x'|$, after a translation.
+Place the planar disk in $(\rho,x_d)$ away from $\rho=0$, with its
+rotation compact in the missed ball, choosing $R_0$ sufficiently
+small at the outset. Put $\alpha=(d-2)/2$. Replace $w$ by
+$\rho^{-\alpha}w(t,\rho,x_d)$ and add $\alpha(1-\alpha)/\rho^2$
+to the potential near its support, cutting off this addition before
+the axis. Indeed
+\[
+  (\partial_\rho^2+2\alpha\rho^{-1}\partial_\rho)(\rho^{-\alpha}w)
+   =\rho^{-\alpha}\big(\partial_\rho^2 w+\alpha(1-\alpha)\rho^{-2}w\big).
+\]
+The extra term is bounded independently of $n$, and the volume
+density cancels the squared power of $\rho$. Therefore
+\eqref{eq:signband} and \eqref{eq:trial} hold also in higher
+dimensions.
+
+Take the exact wave with the same potential and data as $w$ at zero.
+The difference has zero data and source of size bounded in
+\eqref{eq:trial}. By \eqref{eq:growth} its energy norm is at most
+\[
+           C e^{C\sqrt{1+P_0}}e^{-c n^2}\le e^{-c' n^2}.
+\]
+By \eqref{eq:trace} with the potential term in the source, its normal
+trace satisfies the same estimate with a possibly smaller $c'$.
+The trial vanishes near the observation and near the entire physical
+boundary. This gives the required ratio of norms for both experiments.
+
+To fit every large $M$, choose $0<\eta<1/10$ at the outset
+so that $\theta(1+\eta)<1-\eta$ and take
+$n=\lfloor(M/((1+\eta)\Lambda))^{1/3}\rfloor$.
+Then $(1-\eta)P_0\ge\theta M$ eventually, $(1+\eta)P_0\le M$,
+and $n^2\asymp M^{2/3}$. For each fixed $n$ extend $V$ by
+$\sigma P_0$ outside the spatial domain and periodically in time.
+Let $V_j$ be its convolution with the positive space-time Gaussian
+of integral one and variance $j^{-2}$ in each coordinate.
+The bounds and period persist, and $V_j$ extends to an entire
+function by local uniform domination of the complex Gaussian
+integral. For the fixed exact wave $u$ we have
+$(V_j-V)u\to0$ in $L^2$ by almost everywhere convergence and
+boundedness of the multipliers. By \eqref{eq:growth} and
+\eqref{eq:trace} the solutions for $V_j$ with the same data
+converge to $u$ in energy and in normal trace. Choosing a small
+enough width at each $n$ preserves the exponential observation bound
+after reducing its exponent. No uniform derivative scale for the
+entire potentials is asserted.
+\end{proof}
+

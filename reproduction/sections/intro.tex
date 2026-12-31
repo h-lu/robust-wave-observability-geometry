@@ -1,0 +1,317 @@
+\section{Introduction}\label{sec:intro}
+An observation region may meet every geometric ray and still miss a nonzero
+wave for all time. The distinction between ray propagation and uniqueness
+in the observability problem goes back to Bardos, Lebeau and Rauch
+\cite{BLR}. See also the historical account in \cite[Section~1.1]{FLL}.
+For smooth time-dependent potentials the distinction is
+essential, as shown by Liao, L\"u, Zhang and Zheng \cite{LLZZ} and
+Filippas, Laurent and L\'eautaud \cite{FLL}. We ask which open regions
+admit an observation estimate that survives both a small loss of the
+region and arbitrary bounded changes of the potential. We give a necessary
+and sufficient condition on a single function of space and time. The
+condition consists of strict linear inequalities and allows critical
+points of the function.
+
+Let $(D,g)$ be a smooth compact connected Riemannian manifold of dimension
+$d\ge2$. If there is a boundary, assume that it is smooth and weakly
+convex, that is, $\II(v,v)=\langle\nabla_v\nu,v\rangle\ge0$ for
+$v\in T\partial D$, where $\nu$ is the outward normal. Write
+$J=[-b,b]$, $b>0$, and $T=2b$. We consider
+\begin{equation}\label{eq:wave}
+ u_{tt}-\Delta_g u+V(t,x)u=0,\qquad u|_{J\times\partial D}=0.
+\end{equation}
+For displacement observation the state is
+$u[t]=(u(t),u_t(t))\in X=L^2(D)\times H^{-1}(D)$,
+where $H^{-1}$ is the dual of $H^1_0$, with the inhomogeneous norm.
+Boundary conditions are understood through the Dirichlet Laplacian. We take the field and the multiplier
+to be real. In systems $V$ acts by matrix multiplication, with no
+symmetry assumption, and we observe every component.
+
+Let $W$ be relatively open in $D$ and $K=D\setminus W$.
+Observation \emph{with a margin} means that we can use one relatively
+open $W_0$ with $\overline{W_0}\subset W$. All closures here are in
+$D$, and $\subset$ allows equality. We integrate only over the
+interior with volume measure. In particular an observation collar
+may include the wall. For a unit spatial vector
+$v$ put $k_v=(1,v)$, a light direction. Hessians use the product connection.
+Consider the following inequalities for a smooth real function $f$ defined
+on a neighborhood of $J\times D$.
+\begin{equation}\label{eq:static}
+\begin{aligned}
+ \Hess f[k_v,k_v]&>0 &&\text{on } J\times K,\quad |v|_g=1,\\
+ \pnu f&<0 &&\text{on }J\times(K\cap\partial D),\\
+ f(0,\cdot)&>0 &&\text{on }K,\\
+ f(\pm b,\cdot)&<0 &&\text{on }K.
+\end{aligned}
+\end{equation}
+The signs on the two time faces separate them from the middle.
+The first inequality is strict convexity along unit speed geodesics
+traversed in physical time, tested only at the indicated points.
+For instance a broken unit geodesic hidden throughout $J$ with
+finitely many specular reflections rules out \eqref{eq:static}.
+At a reflection with incident velocity $v_-$ the derivative of $f$
+along the path jumps by $-2\langle v_-,\nu\rangle\pnu f\ge0$.
+Thus $f$ would be convex along the whole path, contrary to the
+three time-slice signs.
+
+\begin{theorem}\label{thm:stationary}
+The following conditions are equivalent.
+\begin{enumerate}
+\item There is an $f$ satisfying \eqref{eq:static}.
+\item There is a $W_0$ with a margin such that for every $M<\infty$,
+$M\ge0$, some $C_M<\infty$ satisfies
+\begin{equation}\label{eq:obs}
+ \|u[-b]\|_X\le C_M\|u\|_{L^2(J\times W_0)}
+\end{equation}
+for all real measurable $V$ with $\|V\|_\infty\le M$ and all solutions
+of \eqref{eq:wave}.
+\item There is a $W_0$ with a margin such that for every smooth real
+scalar $V$, the only smooth real solution of \eqref{eq:wave} vanishing
+on $J\times W_0$ is zero.
+\end{enumerate}
+In the affirmative case one can take $C_M=C\exp(CM^{2/3})$, also
+for systems of any finite size with the same Laplacian in every
+component, full observation and the matrix operator norm bound $M$.
+The constant $C$ is independent of the size of the system.
+
+If the conditions fail, fix any compact $Z\subset W$ and integer $k\ge0$.
+There exist $c>0$, $N_0<\infty$ and $\sigma>0$ such that for every real
+$N\ge N_0$ there are a smooth real scalar potential and a nonzero smooth
+real solution on $J_\sigma=[-b-\sigma,b+\sigma]$ with
+\begin{equation}\label{eq:upperfailure}
+ V=N^2+R,\qquad
+ \|R\|_{C^k(J_\sigma\times D)}\le e^{-cN},\qquad
+ u=0\quad\text{near }J_\sigma\times Z .
+\end{equation}
+\end{theorem}
+
+The order of the quantifiers in \eqref{eq:obs} is important. The
+subregion is chosen before the potential bound. The estimate is
+equivalent to uniform exact null control by an internal $L^2$ source
+in $H^1_0\times L^2$ for the adjoint potential, with the coefficient
+known to the controller. In \eqref{eq:upperfailure} the family and $c$
+may depend on $Z$ and $k$. There is a complementary stability estimate.
+If the free wave is observable on a fixed spatial region at time $T$,
+then so is the wave with any potential
+\begin{equation}\label{eq:lowerintro}
+ V=C(t)+R(t,x),\qquad
+ \|C\|_\infty\le N^2,\qquad \|R\|_\infty\le e^{-C_*N},
+ \qquad N\ge1,
+\end{equation}
+with cost at most $e^{C_*N}$ for a sufficiently large $C_*$.
+This holds at the same time even for noncommuting matrices.
+Under the boundary hypothesis of \thm{thm:stationary}, suppose
+\eqref{eq:static} fails and a fixed $W_0$ with a margin observes
+the free wave. Then the logarithm of the reciprocal $L^\infty$
+distance from $N^2$ to loss of observation on $W_0$ has order $N$.
+
+There is an exact time threshold for \eqref{eq:static}. Write
+$\beta(K)$ for the supremum of the positive $b$ for which it fails,
+with $\sup\varnothing=0$. We prove that the times in
+\thm{thm:stationary} are exactly $T>2\beta(K)$, allowing
+$\beta(K)=\infty$. We describe the threshold by closed sets
+satisfying a local maximum principle and by positive measures.
+It is finite exactly when $K$ admits a smooth function with positive
+definite spatial Hessian on $K$ and negative outward derivative on
+$K\cap\partial D$. For moving observation we test the differential
+inequalities on the space-time complement. We can include a measurement
+of the normal derivative by relaxing the sign condition there.
+\thm{thm:moving} gives the precise boundary hypotheses, norms and
+time margins for this extension.
+
+One can sometimes remove the margin, with a change at equality.
+Here is a computation in which the two characteristic lengths can differ.
+
+\begin{theorem}\label{thm:convex}
+Let $\Omega\subset\R^d$, $d\ge2$, be any smooth bounded domain, and
+$K\Subset\Omega$ a compact convex body with nonempty interior.
+Write $L=\diam K$ and $R=\min_{p\in\R^d}\max_{x\in K}|x-p|$.
+For displacement observation on the full $\Omega\setminus K$ the
+free estimate holds precisely for $T>L$. Uniform observation on
+each finite ball of real potentials holds precisely for
+\[
+                          T>L,\qquad T\ge 2R.
+\]
+With a margin in $\overline\Omega\setminus K$ the latter condition
+becomes $T>2R$. Here closures are taken in $D=\overline\Omega$,
+so the subwindow may include the physical wall.
+For $T<2R$ the waves in \eqref{eq:upperfailure} can
+be supported in a fixed compact subset of the interior of $K$.
+\end{theorem}
+
+Thus a range of times can separate robust observability from free
+observability even for observation of a full exterior collar. A
+balanced collection of radii of the smallest enclosing ball accounts
+for this range. In particular the obstruction need not contain a
+single ray through the whole time interval.
+
+There is a different geometric effect for connected relatively open
+windows $W$ on the closed unit disk. Observation with a margin is
+possible in finite time precisely when $W$ meets the circle and zero
+is interior to its convex hull. If the hull contains the open disk
+of radius $a$ about zero and $W$ meets the circle, the worst
+threshold over these windows is $\pi/a+O(1)$ as $a\downarrow0$.
+The same asymptotic holds for the worst infimum time without a
+margin. Free observation holds on each of the original windows for
+$T>2\pi+4$. The costs may depend on the window.
+
+For the cost on a Euclidean domain, suppose the observation misses
+an interior ball. Fix $\sigma\in\{-1,1\}$ and $0<\theta<1$. The worst
+norm constant in \eqref{eq:obs} over $\theta M\le\sigma V\le M$ is
+at least $\exp(c M^{2/3})$ for all large $M$. In \thm{thm:cost}
+we obtain this lower bound with real scalar potentials that are
+entire and periodic in time. On windows with the upper estimate
+of \thm{thm:stationary} this determines the logarithmic order.
+
+
+\subsection{Relation to earlier work}
+The geometric control condition concerns the incidence of generalized
+rays with the observation region. For boundary control the classical
+result of \cite{BLR} uses non-diffractive incidence. For a time-dependent
+interior observation, Le Rousseau, Lebeau, Terpolilli and Tr\'elat
+\cite[Proposition~1.2 and Theorems~1.8, 1.8$'$]{LRLTT} give free-wave
+observability under their geometric condition and the exclusion of
+infinite-order contact. For bounded \emph{spatial} potentials,
+Laurent and L\'eautaud \cite[Theorem~1.5]{LLuniform} give explicit
+uniform bounds under geometric control, in particular for energy
+data and observation in $L^2_t H^1_x$ on a closed manifold.
+Our test allows measurable dependence on time and has no restriction
+on the order of contact with a weakly convex wall.
+Even when all free rays are observed,
+one needs to exclude solutions supported away from observation.
+
+Liao, L\"u, Zhang and Zheng \cite[Theorem~2.1]{LLZZ} exhibit, in each
+dimension $d\ge2$, a star-shaped analytic domain and separated observation
+balls satisfying geometric control for the free wave. On that geometry they construct
+real periodic invisible waves and real potentials of every prescribed
+joint Gevrey order greater than one. On the unit disk they prove
+uniform observation on each bounded potential ball for times above
+a geometric threshold \cite[Theorem~2.4, (2.4)--(2.6)]{LLZZ}.
+Their region contains $B_{2\rho}(0)$, $0<\rho<1/4$, and the part
+of an open tube about a $C^3$ embedded arc inside the open unit disk.
+The arc joins the two circles of $\rho\le |x|\le1$ and meets them
+only at its ends. The sufficient time can depend on $\rho$, the arc
+and the tube width.
+They ask about classification, observation time and cost.
+Filippas, Laurent and L\'eautaud
+\cite[Theorems~1.3 and 1.5, Corollary~1.6]{FLL} construct invisible
+waves for finitely many disks with disjoint closures inside smooth
+planar domains. They obtain geometries with geometric control under
+their non-trapping boundary assumption. Their wave construction allows
+complex waves and potentials, with time Gevrey estimates and prescribed
+support. In \thm{thm:stationary} the physical boundary, when present,
+is weakly convex. Within this class we treat any given time and
+arbitrary open windows with the indicated margin. The conclusion
+concerns smooth real waves on a finite interval. It does not assert
+Gevrey regularity or periodicity.
+
+For local continuation across a regular hypersurface, strong
+pseudoconvexity suffices \cite[Theorem~2.2]{LL}. For a
+noncharacteristic hypersurface, Alinhac's local nonuniqueness
+construction \cite[Th\'eor\`eme~2]{Alinhac} allows complex coefficients
+under the opposite strict curvature condition along a null tangent.
+We refer to the specialization in \cite[Theorem~2.23, (45)]{LL}. A local
+failure across one hypersurface leaves the problem of realizing
+an entire support with the required geometry, time extent and
+Dirichlet condition.
+
+Duyckaerts, Zhang and Zuazua already obtain the power $2/3$
+for bounded zeroth-order potentials in their interior estimate
+\cite[Theorem~2.2(ii), (2.15) with $p=\infty$]{DZZ}.
+Here the first-order terms vanish. Their hypotheses include a
+weight satisfying their convexity condition without critical points,
+a collar of the positive flux boundary and $T>T_0$ as in
+\cite[(H2)--(H3), (2.12)]{DZZ}.
+Their lower bound in even dimensions uses systems with at least
+two components. We discuss this comparison
+and the scalar elliptic construction of Frank and Ivanisvili \cite{FI}
+in \secname{sec:cost}. The large positive
+constants in \eqref{eq:upperfailure} also lead to a different question
+from uniform control as a fixed positive spatial potential is multiplied
+by an unbounded parameter. Yax \cite[Theorem~1.5]{Yax} treats the latter
+problem on closed manifolds, with weighted velocity observation and
+a criterion involving trajectories in the potential. In
+\eqref{eq:upperfailure} a very small space-time variation can give
+exact invisibility on a subwindow where the constant potential is observable.
+
+\subsection{Idea of the proof}
+If \eqref{eq:static} has no solution, we obtain a closed set
+$F\subset J\times K$ meeting the middle slice. Let an ambient real
+$C^2$ function $S$ have a relative local maximum on $F$ at $z=(t,x)$
+with $|t|<b$ and $dS(z)\ne0$. On the constrained wall
+$\cE=J\times(K\cap\partial D)$ we admit only tests with
+$\pnu S(z)<0$. For each such test some unit $v\in T_xD$ satisfies
+$dS(z)(k_v)=0$ and $\Hess S(z)[k_v,k_v]\le0$.
+In the moving problem the normal sign is required only on the
+hidden wall outside the normal observation region.
+
+Neither time face is tested. For example, let $\gamma:J\to K$
+be a unit speed geodesic avoiding the wall and take $F$ to be
+its space-time graph. At an interior-time maximum of
+$t\mapsto S(t,\gamma(t))$, differentiation gives both conditions
+with $v=\dot\gamma(t)$. At the top endpoint $S=t$ has a strict
+maximum on $F$ and $dS(k_v)=1$ for every $v$.
+
+For sufficiency we propagate a quantitative bound by a local
+Carleman estimate. The closure of the unreached points at interior
+times satisfies the same maximum test. The strict inequalities
+therefore prevent this set from meeting the middle slice.
+One inverse time derivative permits the use of displacement alone
+for rough potentials.
+
+For the converse, the closed set $F$ obtained when the inequalities
+fail may have empty interior. In the moving problem we construct
+a smooth real wave supported in a prescribed space-time
+neighborhood of $F$. For the near-constant potentials
+in \eqref{eq:upperfailure} we prescribe a neighborhood of its spatial
+projection. We select short geodesic segments near the closed set by
+the rule in \eqref{eq:game}. Space-time points at or beyond the
+terminal times are retained automatically. At each other retained
+point one direction must give two retained successors, obtained by
+stepping forward and backward and projecting back to the domain if
+necessary. After thickening a finite selection
+of segments, a nearby branch strictly dominates each nonnegative
+endpoint candidate in \eqref{eq:tubes}. The comparison on pairs of
+space-time points gives strict curvature on the exposed sides of
+a small enlargement. In a stationary region a second comparison gives
+nested spatial fronts. This permits use of a spatially localized
+solution of the massive wave equation in the interior of the support.
+
+Along the sides we superpose real oscillations with very small defects.
+Dividing the defect by the field would introduce singularities at its
+zeros. We use four differential expressions, a quantitative choice of
+coefficients in the superposition, and two successive corrections to
+obtain a smooth scalar potential across all zeros. We estimate the
+defects of the reflected waves near the wall. At interior points
+arbitrarily close to it we prove full row rank for the matrix of
+their values and derivatives through order two, with one pure
+spatial second derivative omitted.
+
+\step{Organization.}
+\secname{sec:alt} gives the geometric alternatives, including the
+space-time statement with normal observation. \secname{sec:prop}
+proves sufficiency and the control assertion. Sections~\ref{sec:game}
+and~\ref{sec:fronts} construct the fronts. Appendices~\ref{app:sums}
+and~\ref{app:profiles} give the second derivative argument on closed
+sets and the two comparison functions needed for that construction. Sections~\ref{sec:corr}--\ref{sec:assembly}
+turn the fronts into solutions and finish the converses.
+\secname{sec:transfer} proves \eqref{eq:lowerintro}.
+\secname{sec:convex} proves \thm{thm:convex}. In \secname{sec:disk}
+we use connectedness to constrain the angles occupied by a closed
+set satisfying the maximum test. In \secname{sec:cost} and Appendix~\ref{app:layer} we construct waves with small observations
+by transferring amplitude between angular and temporal modes.
+\secname{sec:scope} discusses the limits of the classification.
+
+\step{Conventions and notation.}
+We use the sign $\Delta_g=\operatorname{div}_g\nabla_g$ and write
+$A=-\Delta_g$ with Dirichlet realization, $P=\Delta_g-\partial_t^2$,
+and $G=g^{-1}-\partial_t\otimes\partial_t$ on covectors. Thus
+$Pu=Vu$. Raising a covector by $G$ is denoted by $\sharp$.
+Absolute values of tensors and norms of derivatives use the positive
+product metric $dt^2+g$. We write $H^1_0=H^1$ on closed manifolds and
+$E=H^1_0(D)\times L^2(D)$. All spatial norms of vectors use the Euclidean
+norm on the components. Smoothness up to a face is understood in local
+extensions. Constants may depend on the fixed geometry, windows and
+time interval. We denote by $C,c$ positive constants whose values may
+change from one estimate to the next.
+

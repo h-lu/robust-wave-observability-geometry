@@ -1,0 +1,151 @@
+\section{Stability near spatially constant potentials}\label{sec:transfer}
+If the free wave is observable, \eqref{eq:stability} gives a radius
+of stability about each bounded matrix time profile on the same
+observation set and time interval. We first compare the profile
+with zero potential. The integral
+transformation uses the classical Goursat construction for
+Sturm--Liouville transmutations. The scalar model in
+\cite[Section~4, (4.3)--(4.4)]{KT} has
+$H_{uv}=q(u+v)H$, $H(u,0)=\tfrac12\int_0^u q(s)\,ds$ and $H(0,v)=0$.
+We derive both kernels with their respective multiplication
+orders and the estimates for measurable matrix coefficients.
+
+Let $\omega$ be a fixed measurable spatial observation set and let
+$\mathfrak C(V;\omega,T)$ be the least norm constant in
+\eqref{eq:obs} for that coefficient and region, with value $\infty$
+if no finite constant works. For the following analytic comparison
+$D$ may have any smooth Dirichlet boundary. We retain compactness,
+connectedness and $d\ge2$.
+
+\begin{theorem}\label{thm:profile}
+For any measurable matrix $C(t)$ with $\|C\|_\infty\le N^2$, $N\ge1$,
+the two costs $\mathfrak C(C;\omega,T)$ and $\mathfrak C(0;\omega,T)$
+are finite together. When finite, each is bounded by $C_b e^{C_b N}$
+times the other. If the free cost is finite there is $C_*>0$ such that
+\begin{equation}\label{eq:stability}
+  \sup_{\|C(t)\|_\infty\le N^2,\ \|R(t,x)\|_\infty\le e^{-C_*N}}
+           \mathfrak C(C+R;\omega,T)\le e^{C_*N}.
+\end{equation}
+The constants are independent of the number of components and $R$
+is any measurable matrix multiplication.
+\end{theorem}
+
+\begin{proof}
+We first preserve the middle data exactly and then return to the
+left endpoint.
+
+\step{Step 1. The two transformations.}
+For $0\le t\le b$, $-t\le s\le t$, put $r=(t+s)/2$, $q=(t-s)/2$.
+Use the integral equation
+\begin{equation}\label{eq:goursat}
+ K(r,q)=\frac12\int_0^r C(v)\,dv+
+                   \int_0^r\!\int_0^q K(p,l)C(p-l)\,dl\,dp .
+\end{equation}
+On the triangle $r,q\ge0$, $r+q\le b$, successive integration in
+each variable gains a factorial. Consequently the Picard series
+converges uniquely and
+\[
+ \|K\|_\infty\le\tfrac12 bN^2\sum_{j\ge0}
+             \frac{(b^2N^2)^j}{(j!)^2}\le\tfrac12 bN^2e^{2bN}.
+\]
+Equation \eqref{eq:goursat} also gives a Lipschitz bound
+$C_b e^{C_b N}$. For $k(t,s)=K(r,q)$ we have
+\[
+ k_{tt}-k_{ss}=k(t,s)C(s),\quad
+ k(t,t)=\tfrac12\int_0^t C(v)\,dv,\quad k(t,-t)=0 .
+\]
+If $u_{tt}+Au+C(t)u=0$, define
+\begin{equation}\label{eq:trans}
+                 v(t)=u(t)+\int_{-t}^t k(t,s)u(s)\,ds .
+\end{equation}
+On the negative half apply the same rule to $u(-t),C(-t)$ and
+reflect back. We obtain $v_{tt}+Av=0$ with $v[0]=u[0]$.
+Indeed for smooth coefficients and finite modes, applying
+$\partial_t^2+A$ to the integral and integrating twice in $s$
+gives the boundary terms
+\[
+  2\frac{d}{dt}k(t,t)u(t)+2\frac{d}{dt}k(t,-t)u(-t)
+\]
+and the interior integrand $(k_{tt}-k_{ss}-k C(s))u(s)$.
+The boundary terms sum to $C(t)u(t)$ and the integral term vanishes.
+The integral and its derivative are zero at $t=0$.
+
+Conversely, to map a free wave to the profile equation, change the
+first term in \eqref{eq:goursat} to its negative and the integrand to
+$-C(p+l)K(p,l)$. This gives $k_{tt}-k_{ss}=-C(t)k(t,s)$ and the
+same bounds. The multiplication order in the two formulas permits
+noncommuting coefficients.
+
+For measurable $C$ approximate in $L^1$ with the same uniform bound.
+The inhomogeneous error in the equation for the difference of kernels
+is bounded by $C_b(1+\|K\|_\infty)\|C-C_j\|_1$, by integration
+in either $p-l$ or $p+l$. The same Picard bound gives uniform
+convergence. Continuous dependence of the finite mode solutions
+and then spectral approximation in $X$ prove the transformations
+for all weak solutions.
+
+\step{Step 2. Observation and perturbation.}
+The transformations commute with restriction in space and have
+$L^2(J)$ operator norm at most $C_b e^{C_b N}$ by the kernel bound.
+Since they preserve the middle data, the costs measured there
+are comparable in both directions. Use \eqref{eq:growth} to move the
+data back to $-b$. The free vector cost is the scalar cost by summing
+the squared component estimates.
+
+For a unit initial state the difference between the $C+R$ and the
+$C$ solutions has zero initial data and source $-Ru_{C+R}$ in the
+profile equation. For $\|R\|_\infty\le1$, \eqref{eq:growth} twice
+gives an observation difference at most
+$C_b e^{C_b N}\|R\|_\infty$. The observation for $C$ is bounded
+below by $c e^{-C N}$ when the free cost is finite. Taking $C_*$
+large compared with both exponents and constants proves
+\eqref{eq:stability}.
+\end{proof}
+
+For scalar potentials set
+\[
+ \mathcal I=\{V\in L^\infty(J\times D;\R):
+                          \mathfrak C(V;\omega,T)=\infty\}.
+\]
+Let $\mathcal Z$ consist of the smooth real scalar potentials on
+$J\times D$ for which \eqref{eq:wave} has a nonzero smooth real
+solution vanishing almost everywhere on $J\times\omega$. Define
+\[
+ r_\infty(N)=\inf_{V\in\mathcal I}\|V-N^2\|_\infty,\qquad
+ r_k^{\,\mathrm{sm}}(N)=\inf_{V\in\mathcal Z}\|V-N^2\|_{C^k}.
+\]
+Empty infima are infinite. The $C^k$ norm includes the supremum of
+the function itself. We keep the \emph{same} observation throughout.
+Stability gives a lower bound for the distance. The upper bound
+requires a geometric construction.
+
+\begin{corollary}\label{cor:distance}
+Let $W_0,W$ be relatively open with $\overline{W_0}\subset W$.
+Suppose \eqref{eq:static} fails for $K=D\setminus W$ at $b=T/2$
+and $\omega=W_0$ observes the free wave at $T$. Fix an integer
+$k\ge0$. For any smooth wall or none there is $C>0$ such that
+for all sufficiently large real $N$,
+\[
+ e^{-CN}\le r_\infty(N)\le r_k^{\,\mathrm{sm}}(N).
+\]
+If in addition $\partial D$ is empty or weakly convex, there is
+$c_k>0$ such that for all sufficiently large real $N$,
+\[
+ r_k^{\,\mathrm{sm}}(N)\le e^{-c_k N}.
+\]
+\end{corollary}
+\begin{proof}
+By \eqref{eq:stability} with $C(t)=N^2$, the closed $L^\infty$
+ball of radius $e^{-C_*N}$ about $N^2$ misses $\mathcal I$.
+A nonzero invisible smooth wave has nonzero initial state by
+uniqueness. Hence $\mathcal Z\subset\mathcal I$, which gives the
+second inequality by comparison of norms. These two steps use only
+free observation on the fixed set $\omega$ at time $T$.
+
+For the last bound, the wall assumption permits us to apply
+\thm{thm:stationary} to
+$W$. Choose $Z=\overline{W_0}$ in \eqref{eq:upperfailure}.
+Restriction to $J$ gives a member of $\mathcal Z$ for each
+sufficiently large real $N$, proving the upper bound.
+\end{proof}
+

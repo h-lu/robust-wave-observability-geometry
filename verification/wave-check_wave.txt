@@ -1,0 +1,6 @@
+Tent moments, degrees 0 through 10, and balanced triangle geometry OK
+Integrated Carleman identity and auxiliary multiplier on a flat polynomial test OK
+Full four-generator product rule, two-row transformation and exponential gauge OK
+Noncommuting normal Taylor rows through order five and odd-data matrices OK
+Frozen trace rows at two tangential variables have exact rank 9 OK
+Forward and reverse matrix kernels through Picard order four with order controls OK

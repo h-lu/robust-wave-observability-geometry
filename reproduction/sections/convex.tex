@@ -1,0 +1,377 @@
+\section{The original observation region and the convex-body time}\label{sec:convex}
+Under the hypotheses of \thm{thm:stationary}, a witness in
+$J\times K$ obstructs uniform observation on each compact subregion
+of $W$ when we require estimates for every finite potential bound.
+The solution constructed near the witness can still meet $W$.
+We now give criteria for observation on $W$ itself. For the exterior
+of a convex body they decide the endpoint exactly.
+
+\subsection{A compactness argument for each potential bound}
+Fix a stationary volume observation $\omega$ and a finite number of
+components. We use $X$ for the initial data. The next lemma holds
+on a compact $D$ with arbitrary smooth Dirichlet boundary or none.
+It reduces a uniform estimate to uniqueness in the energy space.
+
+\begin{lemma}\label{lem:compact}
+Assume $\mathfrak C(0;\omega,T)<\infty$. On a ball
+$\|V\|_\infty\le M$ the observation constants are uniformly bounded
+if and only if no potential in the ball admits a nonzero invisible
+energy solution.
+\end{lemma}
+
+\begin{proof}
+We first obtain an exact invisible weak solution from failure of
+uniformity. Write $\mathcal D F$ for the displacement of the free
+response with zero initial data. The map
+$\mathcal D:L^2(J\times D)\to C(J;L^2(D))$ is compact. The tail
+above frequency $R$ costs at most $\sqrt T/R$ by the free sine
+formula, and low modes are equicontinuous by the velocity estimate.
+For a sequence of unit initial states with observations tending
+to zero, \eqref{eq:growth} bounds $F_j=-V_j u_j$ in $L^2$.
+Pass to a subsequence with $\mathcal D F_j$ convergent. The free
+observations of the initial states are Cauchy, so the initial states
+are Cauchy by free observability. Hence $u_j\to u$ in $C(J;L^2)$.
+On a further subsequence $V_j$ tends weak star to a potential $V$ in
+the ball, by separability of $L^1$. Then $V_j u_j\rightharpoonup Vu$
+in $L^2$ by testing against $L^2$ functions. The Duhamel formula
+gives an invisible weak wave with unit initial state.
+
+We show that this wave has energy data. Removing a sufficiently
+short terminal interval preserves free displacement observability,
+since the lost squared observation is at most $C\eps$ times the
+squared initial norm by the free group bound. Put $F=-Vu$ and
+$v=u-\mathcal D F$. On the observation cylinder $v=-\mathcal D F$,
+whose first time derivative is in $L^2$. The forward difference
+quotients of $v$ are free waves with uniformly bounded observations
+on the shortened fixed interval. Thus their initial states are
+bounded in $X$. On each finite spectral block the limit of the
+initial states is $(v_t,-Av)$ at the initial time. Summing the
+bounds gives $v_t\in L^2$, $Av\in H^{-1}$ there, whence
+$v\in H^1_0$ since $v\in L^2$. The response is already an energy
+wave. This proves the required regularity. Conversely a nonzero
+invisible energy wave contradicts any finite uniform estimate.
+\end{proof}
+
+Let $W\subset D$ be relatively open, $K=D\setminus W$ and
+$D^\circ=D\setminus\partial D$. Put
+\[
+ B_b(K)=\{x\in K:(0,x)\text{ belongs to some witness in }J\times K\}.
+\]
+This is compact by the closed-set limit argument of
+\cor{cor:beta}. The proof of \prop{prop:altern} works unchanged with
+$\cK_0$ in the middle sign and measure replaced by any compact
+subset of that slice, requiring $F$ to meet this subset. In particular
+$x\in B_b(K)$ exactly when \eqref{eq:meas} is possible with
+$m=\delta_{(0,x)}$. Equivalently, $\vol B_b(K)=0$ means that
+for almost every $x\in K$ one can solve \eqref{eq:static} with
+the middle sign required only at $x$. The function may depend on
+$x$. All other inequalities retain their full index sets.
+
+To construct an invisible wave on $W$ we need room to enlarge a
+witness. A compact subset of the relative interior of $K$ is
+separated from $\overline W$, but it can meet the physical wall.
+For the construction define
+\[
+ \mathcal H(K)=
+ \begin{cases}
+ \{H\subset\operatorname{int}_D K:H\text{ compact}\},
+     &\partial D=\varnothing\text{ or }\II\ge0\text{ on }\partial D,\\
+ \{H\subset (\operatorname{int}_D K)\cap D^\circ:H\text{ compact}\},
+     &\text{otherwise}.
+ \end{cases}
+\]
+
+\begin{proposition}\label{prop:raw}
+At $T=2b$ the following assertions hold.
+\begin{enumerate}
+\item For any smooth wall or none, if the free estimate on $W$
+holds and $\vol B_b(K)=0$, observation on $W$ is uniform on each
+finite potential ball for each fixed finite number of components.
+\item Suppose $J\times H$ contains a witness for some
+$H\in\mathcal H(K)$. Thus wall contact by $H$ is allowed only
+for a weakly convex wall. For every integer $k\ge0$ there are
+a compact $L_0\subset\operatorname{int}_D K$, $c,\sigma>0$ and
+$N_0<\infty$ such that for every real $N\ge N_0$ there are a smooth
+real scalar potential $V$ and a nonzero smooth real solution $u$
+of \eqref{eq:wave} on $J_\sigma$ with
+\[
+    \|V-N^2\|_{C^k(J_\sigma\times D)}\le e^{-cN},
+    \qquad \supp u\subset J_\sigma\times L_0 .
+\]
+In particular $u=0$ near $J_\sigma\times\overline W$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+\textbf{(1)}
+For a nonzero invisible energy wave let $F$ be the closure in
+$J\times D$ of its support at open times. Then $F\subset J\times K$.
+Suppose a test $S$ as in \defn{def:cert} violates \eqref{eq:test}
+at $z_0=(t_0,x_0)$ with $|t_0|<b$. Near $z_0$ we have $u=0$ on
+$\{S>S(z_0)\}$ by the relative maximum on $F$. At a wall contact
+the test satisfies $\pnu S(z_0)<0$. The proof of \lem{lem:reach}
+now gives $u=0$ in a neighborhood of $z_0$ by letting $s\to\infty$
+in \eqref{eq:iterate} with $a_1=o=0$, a contradiction.
+Thus $F$ satisfies \eqref{eq:test}, and uniqueness of evolution
+implies that it meets the middle. Outside $B_b(K)$ the wave vanishes
+in space-time neighborhoods of the middle points. Both middle data
+are therefore supported on $B_b(K)$. They are $L^2$ functions and
+hence zero, a contradiction. Apply \lem{lem:compact}.
+
+\step{(2)}
+Choose a relatively open $O\supset H$ with
+$L_0=\overline O\subset\operatorname{int}_D K$.
+For an empty or weakly convex wall, apply \prop{prop:front}(2)
+to the witness with hidden set $H$ and neighborhood $O$.
+Take $0<\sigma<a/4$ in \prop{prop:realize}(2).
+By \eqref{eq:spatialfront}, the support projects into
+$\{m\ge-b-a\}\subset O$, and the positive region meets the middle.
+
+For any other wall, $H$ is compact in $D^\circ$ by definition.
+Choose $O$ so that $L_0\subset D^\circ$. In a collar disjoint
+from $L_0$, interpolate the metric by a smooth cutoff to a product
+$dr^2+g_{\partial D}$ near $r=0$, where $r$ is inward distance.
+Gluing two copies along the wall gives a smooth closed manifold
+with the original metric near $L_0$ in the first copy. The witness
+test on $J\times H$ is unchanged, since it uses only local
+derivatives there. Apply the preceding construction on this closed
+manifold with the same $O$. Restrict the wave to the first copy.
+It vanishes near the modified collar, so it solves the equation for
+the original metric and satisfies the Dirichlet condition.
+The restricted potential retains the exponential estimate, since
+the two fixed $C^k$ norms are equivalent and we may decrease $c$.
+\end{proof}
+
+For the fixed number of components let $T_{\rm all}(W)$ be the
+infimum of the times $T>0$ at which \eqref{eq:obs} holds on $W$
+itself for every finite bound $M\ge0$. The constant $C_M$ may
+depend on $M$ and the component count. Use $\inf\varnothing=\infty$.
+With $\beta(H)$ defined by \eqref{eq:static} for hidden set $H$, put
+\[
+ \beta_-(K)=\sup_{H\in\mathcal H(K)}\beta(H).
+ \qquad\text{Then}\qquad
+ 2\beta_-(K)\le T_{\rm all}(W)\le 2\beta(K).
+\]
+Indeed, for $0<b<\beta_-(K)$ choose $H\in\mathcal H(K)$ with
+$\beta(H)>b$. By \cor{cor:beta} and \prop{prop:altern} there is
+a witness there. A single pair from \prop{prop:raw}(2) defeats
+the estimate for $M=\|V\|_\infty$. In a system take $V$ times
+the identity and put the wave in one component. For $b>\beta(K)$
+the certificate
+gives observation even with a margin by \secname{sec:prop}.
+The alternative in \secname{sec:alt}, its closed-set limit argument
+and this sufficient estimate use no convexity of the wall.
+The two bounds leave attainment at equality to be decided separately.
+
+The same localization explains the interior case of the distance
+estimate. Suppose $K\subset D^\circ$, $\overline{W_0}\subset W$
+and \eqref{eq:static} fails for $K$. With $W_0$ relatively open,
+$K\in\mathcal H(D\setminus W_0)$ even for a nonconvex wall.
+A witness in $J\times K$ exists by \prop{prop:altern}. Applying
+\prop{prop:raw}(2) to $W_0$ with $H=K$ gives the smooth upper
+bound of \cor{cor:distance} on $W_0$ whenever the free estimate
+there holds.
+
+\subsection{The length seen by the free wave}
+We compute the free time for the geometry of \thm{thm:convex}
+without using hypotheses on tangency to the ambient boundary.
+
+\begin{lemma}\label{lem:freebody}
+For a compact convex body $K\Subset\Omega$ the free displacement
+estimate on $\Omega\setminus K$ holds if and only if $T>\diam K$.
+\end{lemma}
+
+\begin{proof}
+Translate the time interval to $[0,T]$. We prove the ray obstruction,
+then compactness and uniqueness for longer times.
+
+\step{Step 1. Short segments.}
+For $T<\diam K$ contract a diameter slightly about an interior point.
+A straight segment of length $T$ in direction $e$ now fits in
+$K^\circ$ with clearance. Choose a nonzero smooth bump $a$ so that
+$a(x-te)$ stays compactly inside $K^\circ$ through this time.
+The fields
+\[
+                a(x-te)e^{in(x\cdot e-t)}
+\]
+have free defects of size $O(n^{-1})$ in $L^1_t H^{-1}_x$.
+The quadratic and linear powers of $n$ cancel, and for the remaining
+smooth amplitude integrate once by parts in direction $e$. The
+zero-data free correction has displacement $O(n^{-1})$ in $C_tL^2_x$
+whereas the initial displacement norm is fixed. This contradicts
+observability, also for real waves by taking real and imaginary
+parts. At equality use openness under deletion of a short terminal
+interval, proved in \lem{lem:compact} directly from the free group.
+
+\step{Step 2. Compactness for $T>\diam K$.}
+Consider a bounded sequence of free initial states with observations
+tending to zero. Subtract a weak limit along a subsequence. We now
+have weakly null data and observations still tending to zero, since
+the limit is invisible. Choose $\chi\in C^\infty_c(\Omega)$ equal to
+one on a neighborhood of $K$ with $\diam(\supp\chi)<T$.
+Extend $\chi u_j$ by zero to $\R^d$. Its free source tends to zero
+in $L^1_tH^{-1}(\R^d)$, since
+\[
+          [\Delta,\chi]u_j
+         =2\operatorname{div}(u_j\nabla\chi)-(\Delta\chi)u_j
+\]
+involves only the observed displacement. The localized data remain
+weakly null in $L^2\times H^{-1}(\R^d)$ by duality with multiplication
+by $\chi$. The free Fourier formula on $\R^d$ therefore represents the
+localized displacement up to $o(1)$ in $C_tL^2_x$.
+
+Choose a closed time interval of positive length strictly between
+$\diam(\supp\chi)$ and $T$. There the whole-space cosine and
+sine-over-frequency kernels are smooth on a neighborhood of the
+product of the two spatial supports. Indeed at high radial frequency
+$\rho$ the phases are $\rho((x-y)\cdot\theta\pm t)$ with the factor
+in parentheses bounded away from zero. After cutting out low
+frequencies, repeated radial integration by parts on dyadic annuli
+gives summability with every fixed number of spatial and temporal
+derivatives. The low frequency kernels are smooth directly.
+Localizing these kernels on both sides by smooth cutoffs with
+slightly larger supports thus gives compact maps even from the
+negative index into local space-time $L^2$, by uniform bounds on
+kernel derivatives and compact embedding. Consequently $\chi u_j$
+tends strongly to zero there. The observation controls $(1-\chi)u_j$.
+Full displacement on this interval controls the data by the free
+Gram estimate in \eqref{eq:full}. Thus the weakly null remainder
+converges strongly to zero.
+
+\step{Step 3. Uniqueness.}
+In particular at every length strictly above $\diam K$ the kernel
+of free observation is finite dimensional, since its unit ball is
+precompact. Take the nested kernels of initial states on intervals
+$[0,S]$ with $\diam K<S<T$. There is a nonempty open subinterval of
+lengths on which they equal a fixed finite-dimensional subspace $L_0$,
+by monotonicity of dimension starting at any such shorter length.
+For two lengths in that subinterval a sufficiently small positive
+free time shift maps the common space into itself, by restriction
+from the longer interval. This restriction of the group is injective,
+hence onto. It follows by iteration and inversion that $L_0$ is
+invariant under the group. If nonzero, its complexification contains
+a generator eigenvector, since a continuous finite-dimensional group
+is a matrix exponential. The displacement $f\ne0$ of this eigenvector
+is supported in $K$ and solves $-\Delta f=-\lambda^2 f$ for the
+generator eigenvalue $\lambda$. Extension by zero solves the same
+equation on $\R^d$ because the support is compact in $\Omega$.
+The Fourier transform of this $L^2$ function is supported on the
+zero set of $|\xi|^2+\lambda^2$, of measure zero. This is impossible.
+The kernel at $T$ is therefore zero. Step 2 applied to a hypothetical
+sequence of unit states with vanishing observation proves the estimate.
+\end{proof}
+
+\subsection{The circumradius and the endpoint}
+The measure in \eqref{eq:meas} gives an upper bound on all possible
+middle points for a Euclidean body away from the wall. A finite
+collection of light segments realizes the limiting geometry.
+
+\begin{proof}[Proof of \thm{thm:convex}]
+Take $D=\overline\Omega$ and $W=D\setminus K$. Its volume norm
+is that on $\Omega\setminus K$. The free assertion is
+\lem{lem:freebody}. Let $p$ be a center of a smallest enclosing
+ball of $K$, of radius $R>0$. Such a center exists by coercivity.
+For $x_0\in B_b(K)$, use \eqref{eq:meas} with middle
+mass at $(0,x_0)$ and $h=|x-p|^2$. There is no wall measure and
+\eqref{eq:marginal} gives
+\begin{equation}\label{eq:moment}
+                b^2+|x_0-p|^2=\int |x-p|^2\,de\le R^2 .
+\end{equation}
+Thus for $b>R$ no witness exists, and for $b=R$ the middle set
+is contained in a singleton. For $b>R$ one can also take the direct
+certificate $|x-p|^2-\alpha t^2+\eps$ with
+$R^2/b^2<\alpha<1$ and small $\eps>0$. By \secname{sec:prop}
+this suffices for observation with a margin on any such $\Omega$.
+At $b=R$ with $2R>L$, \lem{lem:compact} gives both middle data
+of a putative invisible limit in $L^2$. Neither can be nonzero
+on a singleton. Thus \prop{prop:raw}(1) gives observation on the
+entire exterior. If $2R=L$ even the free estimate fails.
+
+For the reverse bound, zero belongs to the convex hull of the contact
+directions $(x-p)/R$ for $x\in K$ with $|x-p|=R$. Otherwise strict
+separation of this compact set from zero in one direction permits
+a small displacement of $p$ in that direction, decreasing all contact
+distances and, by compactness, the maximum distance. To justify the
+compactness used here, affine dependence reduces any convex
+combination to at most $d+1$ points. The hull is therefore compact.
+Choose unit vectors $v_i$ among the contacts and positive weights
+$\lambda_i$ with $\sum_i\lambda_i=1$, $\sum_i\lambda_i v_i=0$.
+Then $p\in K$. For $b\le R$ consider
+\begin{equation}\label{eq:star}
+ F=\bigcup_i\{(t,p+|t|v_i):-b\le t\le b\}\subset J\times K .
+\end{equation}
+For $0<|t|<b$ the local maximum test follows by restriction
+to a straight light segment. At the vertex both one-sided derivatives
+$\pm S_t+d_xS(v_i)$ are nonpositive for every $i$.
+Taking the weighted sums shows $S_t=0$, then $d_xS(v_i)=0$ for
+every $i$. The one-sided second derivatives are therefore nonpositive,
+which proves \eqref{eq:test}. Hence $F$ is a witness, including at
+$b=R$.
+
+When $b<R$, contract the star about an interior point of $K$ by a
+ratio $\theta<1$ with $\theta R>b$. With the new center, the same
+directions and unit speeds give \eqref{eq:star} compactly inside
+$K^\circ$. Its spatial projection belongs to $\mathcal H(K)$, so
+\prop{prop:raw}(2) gives the exact invisible waves with the
+exponential bound on the full exterior.
+
+At $b=R$ fix any relatively open $W_0$ with
+$\overline{W_0}\subset W$. For $K'=D\setminus W_0$ we have
+\[
+        K\subset(\operatorname{int}_D K')\cap D^\circ
+            =(D\setminus\overline{W_0})\cap\Omega .
+\]
+Hence $K\in\mathcal H(K')$. Apply \prop{prop:raw}(2) to $W_0$
+with $H=K$ and the uncontracted witness \eqref{eq:star}.
+The wave may depend on $W_0$. In both constructions the required
+neighborhood of $H$ has closure inside $\Omega$. Equivalently one
+can construct the wave in a large Euclidean ball containing
+$\overline\Omega$ and restrict it to $\Omega$, since it vanishes
+near $\partial\Omega$. This proves the asserted time sets.
+\end{proof}
+
+
+For instance take an equilateral triangle of side $L$ inside a smooth
+planar domain. Its circumradius is $L/\sqrt3$. The longest chord
+has length $L$, whereas the three radii in Figure~\ref{fig:star} are
+balanced and support \eqref{eq:star} up to time $2L/\sqrt3$.
+For $L<T<2L/\sqrt3$ the original exterior has free observability
+and admits the exact invisible waves of \eqref{eq:upperfailure}.
+On this exterior, free observation gives
+$e^{-CN}\le r_\infty(N)\le r_k^{\,\mathrm{sm}}(N)$ by
+\thm{thm:profile} and $\mathcal Z\subset\mathcal I$, as in the proof
+of \cor{cor:distance}. The contracted construction itself
+gives $r_k^{\,\mathrm{sm}}(N)\le e^{-c_k N}$ for large $N$,
+independently of the convexity of $\partial\Omega$.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[line cap=round,line join=round]
+ \definecolor{tri}{RGB}{27,104,179}
+ \definecolor{star}{RGB}{199,78,13}
+ \coordinate (P) at (0,0);
+ \coordinate (A) at (90:2.35);
+ \coordinate (B) at (210:2.35);
+ \coordinate (C) at (330:2.35);
+ \draw[tri,densely dashed,thick] (P) circle (2.35);
+ \filldraw[draw=tri,fill=tri!8,line width=0.9pt]
+        (A)--(B)--(C)--cycle;
+ \draw[star,line width=1.2pt] (B)--(P)--(C) (P)--(A);
+ \node[right] at (0,1.13) {$R$};
+ \node[below] at (0,-1.175) {$L$};
+ \node[above left] at (P) {$p$};
+ \foreach \x in {A,B,C,P} \fill[star] (\x) circle (1.7pt);
+\end{tikzpicture}
+\caption{The spatial projection of the balanced light segments for a triangle.}
+\label{fig:star}
+\end{figure}
+
+At $T=2R>L$ there is a further distinction between a fixed bound
+and all finite bounds. For each fixed $M$ the estimate on the full
+exterior persists after deleting a short final time interval.
+Extend any potential on the shorter interval by zero and bound the
+lost observation using \eqref{eq:growth}. Hence the infima for the
+individual balls are strictly below $2R$, and increase to $2R$
+as $M\to\infty$ by the counterexamples at every smaller time and
+monotonicity in time. In particular the endpoint on the full exterior
+does not follow by finding a single finite worst potential bound.
+

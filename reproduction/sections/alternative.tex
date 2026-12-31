@@ -1,0 +1,261 @@
+\section{A geometric alternative on the hidden set}\label{sec:alt}
+We give two alternatives to solvability of \eqref{eq:static}.
+The first uses a local maximum test. The support of a nonzero
+energy wave invisible on a stationary window must pass this test,
+as we show in \secname{sec:convex}. The converse construction allows room to enlarge
+a set passing the test. The second alternative is a linear dual
+problem. Both allow the unobserved set to vary with time.
+
+Let $\cK\subset J\times D$ be compact, with
+$\cE\subset\cK\cap(J\times\partial D)$ compact. Write
+$\cK_0=\cK\cap\{t=0\}$ and $\cK_e=\cK\cap\{|t|=b\}$.
+For the stationary problem take $\cK=J\times K$ and
+$\cE=J\times(K\cap\partial D)$. We will use the following two
+conditions on general pairs.
+
+\begin{definition}\label{def:cert}
+A \emph{certificate} for $(\cK,\cE)$ is a smooth real function $f$
+on a neighborhood of $J\times D$ satisfying
+\begin{equation}\label{eq:cert}
+ \begin{gathered}
+ \Hess f[k_v,k_v]>0\quad\text{over }\cK,\quad |v|_g=1,
+ \qquad \pnu f<0\quad\text{on }\cE,\\
+ f>0\quad\text{on }\cK_0,\qquad f<0\quad\text{on }\cK_e .
+ \end{gathered}
+\end{equation}
+A \emph{witness} is a closed $F\subset\cK$ meeting $\cK_0$ with the
+following property. Let an ambient real $C^2$ function $S$ have a local
+maximum on $F$ at $z=(t,x)$, $|t|<b$, with $dS(z)\ne0$.
+If $z\in\cE$, require also $\pnu S(z)<0$. Then
+\begin{equation}\label{eq:test}
+ \text{some }v\in T_xD,\quad |v|_g=1,\qquad
+ dS(k_v)=0,\qquad \Hess S[k_v,k_v]\le0 .
+\end{equation}
+\end{definition}
+
+The normal sign is a restriction on the tests at points of $\cE$.
+At other boundary points all noncritical tests are allowed.
+In particular a test with no tangent light direction violates
+\eqref{eq:test}. There is no test at the time faces.
+
+\begin{proposition}\label{prop:altern}
+Exactly one of a certificate and a witness exists. Existence of a
+witness is also equivalent to existence of probability measures $m,e$ on
+$\cK_0,\cK_e$ and finite nonnegative measures $q,\ell$ on the spatial
+unit tangent bundle over $\cK$ and on $\cE$, respectively, such that
+for every smooth real $h$
+\begin{equation}\label{eq:meas}
+ \int h\,de-\int h\,dm
+ =\int\Hess h[k_v,k_v]\,dq-\int\pnu h\,d\ell .
+\end{equation}
+The measure $\ell$ may vanish. The time marginals satisfy
+\begin{equation}\label{eq:marginal}
+ e(\{t=b\})=e(\{t=-b\})=\tfrac12,\qquad
+ (\pr_t)_*q=\tfrac12(b-|t|)\,dt .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+We prove mutual exclusion, construct a certificate in the absence of a
+witness, and then separate the linear inequalities.
+
+\step{Step 1. A critical maximum.}
+If both objects exist, $f$ has a positive maximum on $F$ at an
+interior time. A nonzero differential contradicts \eqref{eq:test}.
+At a critical maximum $z_0$ we have $z_0\notin\cE$. In a chart centered
+there, subtract $\delta|z|^2$ with $\delta>0$ small and generic.
+The maximum is now strict. The Hessian $H$ at zero is invertible and
+has a positive eigenvalue, since strict positivity on light directions
+persists. Let $a$ be a unit eigenvector for such an eigenvalue.
+After adding $\tau a\cdot z$, the only nearby ambient critical point is
+$-\tau H^{-1}a+o(\tau)$, by the inverse function theorem. Its value is
+\[
+ f(z_0)-\tfrac12\tau^2 a\cdot H^{-1}a+o(\tau^2)<f(z_0)
+\]
+for small nonzero $\tau$. Relative maxima on $F$ in a small closed
+ball converge to $z_0$ and have value at least $f(z_0)$. They are
+noncritical, and the ball can be chosen disjoint from $\cE$.
+This again contradicts \eqref{eq:test}.
+
+\step{Step 2. Patching local functions.}
+Consider all smooth ambient functions $u\ge0$, zero near the time
+faces, satisfying the Hessian and normal signs of \eqref{eq:cert} on
+their respective index sets wherever $u>0$. They form a cone closed
+under addition. Indeed at an ambient zero of $u$ its differential
+vanishes and its Hessian is positive semidefinite. Let $F$ be their
+common zero set in $\cK$.
+
+We claim that $F$ satisfies the maximum test. Otherwise subtract the
+contact value from a violating test $S$, and replace it in coordinates
+by its quadratic Taylor polynomial minus a small positive multiple of
+$|z-z_0|^2$. Denote the result by $\psi$. Then $\psi<0$ on $F$
+near $z_0$ except at $z_0$, and its Hessian is still positive on all
+tangent light directions. For some $L>0$, the function
+$H=e^{L\psi}-1$ has positive Hessian on \emph{all} light directions
+in a small patch. In fact at $z_0$ the desired inequality is
+\[
+ \Hess\psi[k_v,k_v]+L\,d\psi(k_v)^2>0.
+\]
+It follows by compactness of the unit sphere, and persists locally.
+We have $\pnu H<0$ wherever required in the patch, by closedness
+of $\cE$ and the sign of the test if $z_0\in\cE$.
+
+Take a nonnegative smooth cutoff $\chi$, equal to one in a ball about
+$z_0$, zero outside a slightly larger ball in the patch. Both balls
+avoid the time faces. On the closed intervening annulus the set
+$\cK\cap\{H\ge-\alpha\}$ is disjoint from $F$ for some $\alpha>0$.
+By compactness a finite sum $u_*$ from the cone is positive on that
+set. Use $u_*=0$ for the empty set. Let $p$ be smooth and convex,
+zero on $(-\infty,0]$ with $p'>0$ on $(0,\infty)$, for instance
+the double primitive from zero of $\mathbf1_{s>0}e^{-1/s}$. Then
+\[
+                         C u_*+\chi p(H+\alpha)
+\]
+belongs to the cone for large $C$. On the indicated compact annular
+set all required strict inequalities for $u_*$ have a uniform margin.
+Elsewhere the added function is either flat or the convex increasing
+composition in the inner ball. It is positive at $z_0$, a contradiction.
+
+If no witness exists, $F\cap\cK_0=\varnothing$. Another finite sum
+$u$ is positive on $\cK_0$. Let $\psi_0$ be a smooth extension of
+the signed distance, negative inside near the wall, and set it to
+zero in the absence of a wall. With $B$ large,
+$H_0=Bt^2-\psi_0$ satisfies both differential inequalities everywhere
+they are required. The function
+\[
+                u+\eps(H_0-\max_{J\times D}H_0-1)
+\]
+satisfies \eqref{eq:cert} for all sufficiently small $\eps>0$.
+
+\step{Step 3. Positive measures.}
+The image of the linear map
+\[
+ h\longmapsto\big(\Hess h[k_v,k_v],-\pnu h,h|_{\cK_0},-h|_{\cK_e}\big)
+\]
+in the product of the four spaces of continuous functions on the
+respective compact sets misses the open positive cone precisely when
+there is no certificate. In this case Hahn--Banach separation gives a
+nonzero functional annihilating the image and nonnegative on the
+closed nonnegative cone. By the Riesz representation theorem it has the
+four measure components of \eqref{eq:meas}. The test $1$ gives equal
+middle and end masses. If these vanish, testing with $H_0$ gives
+$q=\ell=0$, impossible. Normalize the common mass to one. Conversely
+\eqref{eq:cert} is inconsistent with \eqref{eq:meas}. Testing with
+$t$ gives the first assertion of \eqref{eq:marginal}. For a function
+of $t$ alone the left side of \eqref{eq:meas} is
+$\frac12\int_{-b}^b(b-|t|)h''(t)\,dt$. Since $h''$ can be any smooth
+function, this proves the second.
+\end{proof}
+
+
+\subsection{The time threshold and its finiteness}
+For a stationary hidden set, passage to closed-set limits in
+\eqref{eq:test} decides the time endpoint. Averaging a certificate
+in \eqref{eq:cert} gives a spatial test for finiteness of the threshold.
+
+\begin{corollary}\label{cor:beta}
+For compact $K\subset D$, \eqref{eq:static} is solvable exactly for
+$b>\beta(K)$. The number $\beta(K)$ is finite if and only if there is a
+smooth spatial function $h$ with $\Hess_g h>0$ on $K$ and
+$\pnu h<0$ on $K\cap\partial D$.
+\end{corollary}
+
+\begin{proof}
+A witness restricts to a witness at any smaller positive half-time.
+If $b_j\to b>0$, witnesses on the corresponding slabs have a subsequence
+converging in Hausdorff distance in a common compact slab. The limit
+lies in $J\times K$ and meets the middle. To check \eqref{eq:test},
+a violating test can be made strict by subtracting a small squared
+distance. Its maxima on the approximating sets in a fixed closed
+patch approach the contact. They are at interior times and satisfy the
+required normal sign at wall contacts. Nonvanishing of the differential
+and strict positivity on all null tangents persist by compactness, a
+contradiction. This proves the time assertion by \prop{prop:altern}.
+
+Given a certificate, set
+$h(x)=\int_{-b}^b (b-|t|) f(t,x)\,dt$. Averaging the two directions
+$v,-v$ and integrating by parts gives, for $x\in K$ and $|v|=1$,
+\[
+ \Hess_g h[v,v]>-\int_{-b}^b(b-|t|)f_{tt}(t,x)\,dt
+               =2f(0,x)-f(b,x)-f(-b,x)>0 .
+\]
+The outward derivative has the required sign. Conversely, add a
+constant so $h>0$ on $K$. For all small fixed $\alpha>0$ and then
+large $b$, $h(x)-\alpha t^2$ satisfies \eqref{eq:static}.
+\end{proof}
+
+In Euclidean space a certificate can be taken polynomial with rational
+coefficients. A compactly supported smooth extension, followed by
+Gaussian convolution, Taylor approximation and coefficient approximation,
+gives $C^2$ convergence on the slab. All inequalities have strict
+margins. For stationary data we may also average in $t$ and $-t$.
+
+\subsection{Moving observations and a measured boundary}
+The distinction between $\cK$ and $\cE$ allows an observation of the
+normal derivative at the wall. In this problem we impose a time margin
+as well. Let $\cW\subset(-b,b)\times D$ and
+$\cG\subset(-b,b)\times\partial D$ be relatively open. Either can be
+empty. Take
+\begin{equation}\label{eq:movingK}
+ \cK=(J\times D)\setminus\cW,\qquad
+ \cE=\big(\cK\cap(J\times\partial D)\big)\setminus\cG .
+\end{equation}
+Assume that at each $(t,p)\in\cG$ the second fundamental form at $p$
+is positive definite, or, for a Euclidean convex body $D$, that the
+supporting plane at $p$ meets $D$ only at $p$. Subwindows with a margin
+are open $\cW_0,\cG_0$ with compact closures in $\cW,\cG$, respectively.
+The hidden part of the time faces in \eqref{eq:movingK} is the entire
+pair of faces.
+
+\begin{theorem}\label{thm:moving}
+For \eqref{eq:movingK}, a certificate exists if and only if some fixed
+subwindows with a margin give, for each $M\ge0$, a finite $C_M$ such
+that all real potentials with $\|V\|_\infty\le M$ satisfy
+\begin{equation}\label{eq:energyobs}
+ \|u[-b]\|_E\le C_M\big(
+    \|u\|_{H^1(\cW_0)}+\|\pnu u\|_{L^2(\cG_0)}\big)
+\end{equation}
+for all energy solutions. The volume norm $H^1(\cW_0)$ on the right
+includes all space and time derivatives of order at most one.
+When $\cG=\varnothing$, existence of a certificate is also equivalent
+to the following condition. There is a fixed $\cW_0$ with a margin
+such that for each $M\ge0$ some $C_M<\infty$ gives
+\[
+             \|u[-b]\|_X\le C_M\|u\|_{L^2(\cW_0)}
+\]
+for every real potential with $\|V\|_\infty\le M$ and every weak
+solution with data in $X$.
+In the affirmative case $C_M=C\exp(CM^{2/3})$ suffices, uniformly
+for full finite systems as in \thm{thm:stationary}.
+
+If no certificate exists, fix compact sets $Z\subset\cW$ and
+$Z_\partial\subset\cG$. For some $\sigma>0$ there
+are a smooth real scalar potential and a nonzero smooth real
+Dirichlet solution on $J_\sigma\times D$. The solution vanishes
+in a relative neighborhood of $Z\cup Z_\partial$.
+\end{theorem}
+
+The additional wall hypothesis is needed here for the construction
+from a witness. In fact
+\begin{equation}\label{eq:avoids}
+                        F\cap\cG=\varnothing .
+\end{equation}
+At a point of positive definite $\II$, the signed distance $\psi_0$
+used in \prop{prop:altern} has a relative maximum zero and a positive
+Hessian on every tangent light direction. There is no sign restriction
+at that point. In the Euclidean case, if $(t_0,p)\in F\cap\cG$,
+maximize on $F$ the function
+\[
+ (x-p)\cdot\nu(p)+\eps\big(|x-p|^2-\tfrac12(t-t_0)^2\big).
+\]
+Its maximum is nonnegative. The supporting plane condition implies
+$x\to p$ at maximizing points as $\eps\downarrow0$, and then
+$|t-t_0|\le\sqrt2|x-p|\to0$. Such points avoid $\cE$ for small $\eps$.
+The gradient is nonzero and the Hessian on every $k_v$ equals $\eps$,
+which contradicts \eqref{eq:test}.
+
+For the converse in \thm{thm:moving} we will need a solution
+supported in an arbitrary neighborhood of $F$. In
+\thm{thm:stationary} it suffices to localize in a neighborhood
+of the spatial projection of $F$.
+
