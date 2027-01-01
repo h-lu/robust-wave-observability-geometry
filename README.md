@@ -1,3 +1,5 @@
+[![Lean CI](https://github.com/h-lu/robust-wave-observability-geometry/actions/workflows/lean.yml/badge.svg)](https://github.com/h-lu/robust-wave-observability-geometry/actions/workflows/lean.yml)
+
 # Robust wave observability for time-dependent potentials and the geometry of invisible solutions
 
 **Haibo Lu · Shanghai Institute of Technology**
@@ -17,6 +19,20 @@ A free wave can be observable under the geometric control condition and yet beco
 
 The main equivalence is a classification **with a measurement margin**; arbitrary fixed open windows without a margin, general nonconvex physical walls, and some individual optimal observation times remain open.
 
+## Lean formalization
+
+All five numbered principal theorems have complete Lean proofs, using the original audited statements:
+
+| Paper | Formalized result | Lean target |
+| --- | --- | --- |
+| 1.1 | Robust stationary observation with a fixed margin, quantitative upper cost and exact smooth invisible-solution failure | `RobustWave.theorem_1_1` |
+| 1.2 | Exact exterior thresholds and critical-time behavior for convex bodies | `RobustWave.theorem_1_2` |
+| 2.4 | Moving observation, measured-wall energy estimates and invisible-solution realization | `RobustWave.theorem_2_4` |
+| 13.1 | Worst-case time asymptotics in the disk, including the uniform lower bound | `RobustWave.theorem_13_1` |
+| 14.1 | Sharp logarithmic cost lower bound for both signed potential bands and their entire periodic subclass | `RobustWave.theorem_14_1` |
+
+The exact five-target export passed the local standard Comparator, Lean kernel, Con-Ron (83,875 declarations), and NanoDa, with only the three standard axioms. Hosted CI status is shown above; local replay is not a claim of registry acceptance. See the [Lean project](formalization/README.md), [frozen comparison input](formalization/Challenge.lean), and [proof root](formalization/Solution.lean). The article's stated limitations are unchanged.
+
 ## Reproduction
 
 The analytical arguments are accompanied by finite local symbolic and numerical consistency tests. They are not a PDE simulation or independent formal verification. From the repository root:
@@ -30,6 +46,6 @@ The analytical arguments are accompanied by finite local symbolic and numerical 
     python3 -B scripts/check_changes.py
     python3 -B scripts/check_r2.py
 
-Dependencies are listed in reproduction/requirements.txt. The frozen internal three-stage review had no mandatory revisions. The disclosure was standardized with the scientific statements unchanged; the paper has not undergone external peer review. Lean formalization is not included yet.
+Dependencies are listed in reproduction/requirements.txt. The frozen internal three-stage review had no mandatory revisions. The disclosure was standardized with the scientific statements unchanged; the paper has not undergone external peer review.
 
-See [license and scope](LICENSE.md).
+See [license and scope](PAPER-LICENSE.md).

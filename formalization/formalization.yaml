@@ -1,0 +1,36 @@
+version: v0.4
+project:
+  name: Robust wave observability for time-dependent potentials and the geometry of invisible solutions
+  description: Complete Lean proofs of the five principal theorems 1.1, 1.2, 2.4, 13.1 and 14.1 in the frozen 56-page preprint.
+  authors: [Haibo Lu]
+  responsible_maintainers: [Haibo Lu]
+  license: Apache-2.0
+repository:
+  role: substantive-development
+classification:
+  arxiv: [math.AP, math.OC]
+  msc2020: ['35L05', '35R01', '93B07', '93C20']
+sources:
+  - title: Robust wave observability for time-dependent potentials and the geometry of invisible solutions
+    authors: [Haibo Lu]
+    type: paper
+    relationship: formalizes
+    license: CC-BY-4.0
+    location: https://github.com/h-lu/robust-wave-observability-geometry/blob/2ce87326f903a9f6a25f4277bf3acec689cd8d65/paper.pdf
+    note: Theorems 1.1, 1.2, 2.4, 13.1 and 14.1 on pages 2, 7, 39 and 44.
+automation:
+  methods:
+    - method: agent
+      framework: OpenAI Codex
+      tool_setup: Lean 4.36.0, pinned Mathlib, verified exports
+  notes: AI-assisted proof development and local verification. Hosted CI is tracked separately.
+review:
+  status: Local proof verification completed
+  notes: Independent semantic review of frozen statements; local Lean kernel, Con-Ron, NanoDa and Comparator accepted the exact five-target export. Hosted CI is pending.
+alignment:
+  statements:
+    - {source: Theorem 1.1, lean: RobustWave.theorem_1_1, module: Solution, status: proved}
+    - {source: Theorem 1.2, lean: RobustWave.theorem_1_2, module: Solution, status: proved}
+    - {source: Theorem 2.4, lean: RobustWave.theorem_2_4, module: Solution, status: proved}
+    - {source: Theorem 13.1, lean: RobustWave.theorem_13_1, module: Solution, status: proved}
+    - {source: Theorem 14.1, lean: RobustWave.theorem_14_1, module: Solution, status: proved}
